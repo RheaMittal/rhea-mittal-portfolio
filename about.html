@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=playabout2">
 <style>
 /* ─── RESET & BASE ─── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -131,16 +131,13 @@ body {
   max-width: 480px; margin-bottom: 40px;
 }
 
-.hero-tags {
-  display: flex; flex-wrap: wrap; gap: 8px;
+.hero-bio a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.hero-tag {
-  background: var(--white); border: 1px solid var(--border);
-  padding: 8px 16px; border-radius: 100px;
-  font-size: 12px; font-weight: 500; color: var(--muted);
-  transition: border-color .2s, color .2s;
-}
-.hero-tag:hover { border-color: var(--ink); color: var(--ink); }
+.hero-bio a:hover { color: var(--green); }
 
 .hero-right {
   position: relative;
@@ -181,25 +178,6 @@ body {
 }
 .hero-photo-ph-ico { font-size: 64px; opacity: .3; }
 .hero-photo-ph-txt { font-size: 13px; letter-spacing: 0.01em; text-transform: none; color: var(--muted); opacity: .6; }
-
-/* Floating stat pills */
-.hero-float {
-  position: absolute; bottom: 40px; left: -20px;
-  display: flex; flex-direction: column; gap: 12px;
-}
-.hero-pill {
-  background: var(--white); border: 1px solid var(--border);
-  border-radius: 100px; padding: 12px 20px;
-  display: flex; align-items: center; gap: 12px;
-  font-size: 13px; font-weight: 500; color: var(--ink);
-  box-shadow: 0 4px 24px rgba(0,0,0,.09);
-}
-.hero-pill-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--green);
-    flex-shrink: 0;
-}
-@keyframes lp { 0%,100%{opacity:1}50%{opacity:.35} }
 
 /* ─── SECTION LABEL ─── */
 .sec-label {
@@ -342,7 +320,7 @@ body {
 /* Hover overlay on image */
 .col-overlay {
   position: absolute; inset: 0; z-index: 2;
-  background: rgba(12,12,12,.88);
+  background: linear-gradient(to top, rgba(12,12,12,.78) 0%, rgba(12,12,12,.32) 55%, rgba(12,12,12,.06) 100%);
   display: flex; flex-direction: column;
   justify-content: flex-end;
   padding: 24px;
@@ -369,9 +347,9 @@ body {
    3. QUOTES
 ────────────────────────────────── */
 .quotes-section {
-  padding: 100px 0;
+  padding: 80px 0;
   border-bottom: 1px solid var(--border);
-  background: #071A0E;
+  background: var(--bg);
   width: 100%;
 }
 .quotes-inner {
@@ -381,64 +359,77 @@ body {
 }
 
 .quotes-kicker {
-  font-size: 11px; text-transform: none; letter-spacing: 0.01em;
-  color: rgba(255,255,255,.65); margin-bottom: 48px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.9vw, 52px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-transform: none;
+  color: var(--ink);
+  margin: 0 0 36px;
+}
+.quotes-kicker em {
+  color: var(--green);
+  font-style: normal;
+  font-weight: 600;
 }
 
 .quotes-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
-  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  overflow: hidden;
 }
 
 .quote-card {
-  padding: 48px 40px;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 16px;
+  padding: 40px 36px;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
   position: relative;
-  background: rgba(255,255,255,.08);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: 0 8px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
-  transition: background .3s, transform .35s cubic-bezier(.25,.46,.45,.94), box-shadow .35s, border-color .3s;
-  z-index: 1;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: none;
+  transition: background .2s;
 }
-.quote-card:hover {
-  background: rgba(255,255,255,.14);
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 24px 64px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
-  border-color: rgba(255,255,255,.28);
-  z-index: 2;
-}
-.quote-card:hover .q-mark {
-  color: rgba(255,255,255,.18);
-}
-.quotes-grid { gap: 12px; }
-.quote-card:first-child,
-.quote-card:last-child { border-radius: 16px; }
+.quote-card:last-child { border-right: none; }
+.quote-card:hover { background: #FAF9F6; }
 
 .q-mark {
+  position: absolute;
+  top: 16px;
+  left: 28px;
   font-family: 'Lato', sans-serif;
-  font-size: 62px; line-height: 1;
-  color: rgba(255,255,255,.07);
-  position: absolute; top: 16px; left: 32px;
+  font-weight: 600;
+  font-size: 94px;
+  line-height: 1;
+  color: rgba(0,0,0,.05);
+  pointer-events: none;
+  margin: 0;
 }
 
 .q-text {
   font-family: 'Lato', sans-serif;
-  font-size: 16px; line-height: 1.7;
-  color: rgba(255,255,255,.88);
-  margin-bottom: 24px;
   font-style: normal;
-  position: relative; z-index: 1;
-  transition: color .3s;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0 0 28px;
+  position: relative;
+  z-index: 1;
 }
 
 .q-author {
-  font-size: 12px; color: rgba(255,255,255,.6);
-  text-transform: none; letter-spacing: 0.01em;
-  position: relative; z-index: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  text-transform: none;
+  letter-spacing: 0;
+  position: relative;
+  z-index: 1;
 }
 
 /* ──────────────────────────────────
@@ -471,68 +462,62 @@ body {
 }
 .resume-link-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
 
-/* Accordion */
-.accordion { display: flex; flex-direction: column; gap: 2px; }
+/* Accordion — open columns, light chrome */
+.accordion { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
 
 .acc-item {
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
   overflow: hidden;
-  transition: border-color .2s;
 }
-.acc-item.open { border-color: rgba(0,0,0,.18); }
+.acc-item.open { border-bottom-color: var(--border); }
 
 .acc-trigger {
-  width: 100%; background: none; border: none;
-  padding: 28px 36px;
+  width: 100%; background: transparent; border: none;
+  padding: 28px 0;
   display: flex; align-items: center; justify-content: space-between;
   cursor: pointer; text-align: left;
-  background: var(--white);
-  transition: background .2s;
+  transition: opacity .2s;
 }
-.acc-trigger:hover { background: #F0EFE9; }
-.acc-item.open .acc-trigger { background: var(--ink); }
+.acc-trigger:hover { opacity: .72; }
+.acc-item.open .acc-trigger { background: transparent; }
 
 .acc-left { display: flex; align-items: center; gap: 20px; }
 
 .acc-num {
   font-family: 'Lato', sans-serif;
   font-weight: 600; font-size: 12px;
-  color: var(--muted); letter-spacing: 0.01em;
-  transition: color .2s;
+  color: var(--green); letter-spacing: 0.01em;
 }
-.acc-item.open .acc-num { color: rgba(255,255,255,.3); }
 
 .acc-title {
   font-family: 'Lato', sans-serif;
   font-weight: 600; font-size: 20px; letter-spacing: 0;
-  color: var(--ink); transition: color .2s;
+  color: var(--ink);
 }
-.acc-item.open .acc-title { color: #fff; }
 
 .acc-meta {
   font-size: 13px; color: var(--muted); margin-top: 4px;
-  transition: color .2s;
 }
-.acc-item.open .acc-meta { color: rgba(255,255,255,.4); }
 
 .acc-arrow {
   font-size: 22px; color: var(--muted);
   transition: transform .3s ease, color .2s;
   flex-shrink: 0;
 }
-.acc-item.open .acc-arrow { transform: rotate(45deg); color: rgba(255,255,255,.45); }
+.acc-item.open .acc-arrow { transform: rotate(45deg); color: var(--green); }
 
 .acc-body {
   max-height: 0; overflow: hidden;
   transition: max-height .45s ease;
-  background: var(--white);
+  background: transparent;
 }
 .acc-item.open .acc-body { max-height: 1100px; }
 
 .acc-inner {
-  padding: 40px 36px 48px;
-  border-top: 1px solid var(--border);
+  padding: 8px 0 48px;
+  border-top: none;
 }
 
 .acc-desc {
@@ -618,12 +603,9 @@ body {
 }
 .beyond-item:hover { transform: scale(1.02); }
 
-.beyond-item:nth-child(1) { grid-column: span 2; background: #E2EAE0; }
-.beyond-item:nth-child(2) { background: #E8E0D5; }
-.beyond-item:nth-child(3) { background: #DDE5F0; }
-.beyond-item:nth-child(4) { grid-column: span 2; background: #F0E8E0; }
-.beyond-item:nth-child(5) { background: #E5DFF0; }
-.beyond-item:nth-child(6) { background: #E8F0E2; }
+.beyond-item:nth-child(1) { grid-column: span 2; background: #EDE9E3; }
+.beyond-item:nth-child(4) { grid-column: span 2; background: #EDE9E3; }
+.beyond-item { background: #EDE9E3; }
 
 .beyond-ph {
   width: 100%; height: 100%;
@@ -664,20 +646,42 @@ body {
   transition: border-color .2s, color .2s;
 }
 .contact-email:hover { color: var(--green); border-color: var(--green); }
-.contact-right {}
-.contact-socials { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 32px; }
-.social-row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 24px; border-bottom: 1px solid var(--border);
-  text-decoration: none; color: var(--ink);
-  background: var(--white);
-  transition: background .2s, padding-left .2s;
+.contact-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
 }
-.social-row:last-child { border-bottom: none; }
-.social-row:hover { background: #F0EFE9; padding-left: 32px; }
-.social-row-name { font-size: 14px; font-weight: 500; }
-.social-row-arrow { font-size: 18px; color: var(--muted); transition: transform .2s, color .2s; }
-.social-row:hover .social-row-arrow { transform: translate(3px,-3px); color: var(--ink); }
+.contact-socials {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.social-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: currentColor;
+}
+.social-icon:hover {
+  background: #FFFFFF;
+  border-color: rgba(12,12,12,0.16);
+  transform: translateY(-2px);
+}
 
 .footer-bar {
   border-top: 1px solid var(--border); padding: 24px 56px;
@@ -797,7 +801,8 @@ body {
   .hero-right { min-height: 360px; }
   .hero-left { padding: 56px 24px; }
   .achievements { padding: 72px 24px; }
-  .quotes-section { padding: 72px 24px; }
+  .quotes-section { padding: 72px 0; }
+  .quotes-inner { padding: 0 24px; }
   .journey { padding: 72px 24px; }
   .beyond { padding: 72px 24px; }
   .collage { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; }
@@ -808,6 +813,9 @@ body {
   .col-item:nth-child(5) { grid-column: 1; grid-row: 3; }
   .col-item:nth-child(6) { grid-column: 2; grid-row: 3; }
   .quotes-grid { grid-template-columns: 1fr; }
+  .quote-card { border-right: none; border-bottom: 1px solid var(--border); padding: 36px 28px; }
+  .quote-card:last-child { border-bottom: none; }
+  .q-text { font-size: 16px; }
   .beyond-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .beyond-item:nth-child(1), .beyond-item:nth-child(4) { grid-column: span 1; }
   .beyond-item { height: 180px; }
@@ -817,8 +825,8 @@ body {
   .contact-section { margin: 0 24px; padding: 72px 0 60px; }
   .contact-inner { grid-template-columns: 1fr; gap: 40px; }
   .footer-bar { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
-  .acc-trigger { padding: 20px 24px; }
-  .acc-inner { padding: 28px 24px 36px; }
+  .acc-trigger { padding: 20px 0; }
+  .acc-inner { padding: 8px 0 36px; }
   .acc-imgs.cols-3 { grid-template-columns: 1fr; }
   .acc-imgs.cols-2 { grid-template-columns: 1fr; }
 }
@@ -834,7 +842,7 @@ body {
   .col-item:nth-child(6) { grid-column: 1; grid-row: 6; }
 }
 </style>
-<link rel="stylesheet" href="styles/nav.css">
+<link rel="stylesheet" href="styles/nav.css?v=playabout2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -873,17 +881,8 @@ body {
   ────────────────────────────────── -->
   <section class="hero-about">
     <div class="hero-left">
-      <p class="hero-kicker fade-up fd1">MS-HCI · Indiana University · Product designer</p>
-      <h1 class="hero-h1 fade-up fd2">Hi, I’m<br><em>Rhea.</em></h1>
-      <p class="hero-bio fade-up fd3">From pretty early on in my career I believed that designers are everywhere, and what that means to me is that you don’t stop being a designer when you close your laptop. You don’t stop observing, noticing friction, asking why things are the way they are. Being a designer is a personality trait. It’s how I move through the world, not just how I work in it.</p>
-      <div class="hero-tags fade-up fd4">
-        <span class="hero-tag">UX research</span>
-        <span class="hero-tag">Product design</span>
-        <span class="hero-tag">Design systems</span>
-        <span class="hero-tag">Vibe coding</span>
-        <span class="hero-tag">Motion graphics</span>
-        <span class="hero-tag">3D modelling</span>
-      </div>
+      <h1 class="hero-h1 fade-up fd1">Hi, I’m<br><em>Rhea.</em></h1>
+      <p class="hero-bio fade-up fd2">I believe “Design is Everywhere.” What that means for me is that you never stop being a designer, as a designer can gain inspiration from anywhere. Based in SF, my journey as a <a href="playground.html">transdisciplinary designer</a> to my current work as a <a href="work.html">product designer</a> truly showcases that.</p>
     </div>
 
     <div class="hero-right">
@@ -898,12 +897,10 @@ body {
        2. ACHIEVEMENTS / COLLAGE
   ────────────────────────────────── -->
   <section class="achievements reveal">
-    <div class="sec-label">Communities &amp; milestones</div>
     <div class="ach-header">
       <div>
         <h2 class="ach-h2">Things I’ve<br>been part <em>of.</em></h2>
       </div>
-      <p class="ach-sub">Click any card to learn the full story.</p>
     </div>
 
     <div class="collage">
@@ -913,7 +910,7 @@ body {
         data-img="assets/About Me/Thingspart of./Open Doors — Junior Portfolio Showcase.png"
         data-tag="Newsletter feature"
         data-title="Open Doors, Junior Portfolio Showcase"
-        data-body="I was featured on the Open Doors newsletter Junior Portfolio Showcase, a write-up of my B2B-focused portfolio and how I present work I have shipped."
+        data-body="I was featured on the Open Doors Newsletter by Florian Boelter, for my work across B2B clients and my personal AI projects."
         data-link="https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal"
         data-link-label="Read the feature">
         <div class="col-img-wrap is-logo has-photo">
@@ -922,7 +919,7 @@ body {
           <div class="col-overlay">
             <div class="col-ov-tag">Newsletter feature</div>
             <div class="col-ov-title">Open Doors, Junior Portfolio Showcase</div>
-            <div class="col-ov-desc">I was featured on the Open Doors newsletter Junior Portfolio Showcase, a write-up of my B2B-focused portfolio and how I present work I have shipped.</div>
+            <div class="col-ov-desc">I was featured on the Open Doors Newsletter by Florian Boelter, for my work across B2B clients and my personal AI projects.</div>
             <a href="https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal" target="_blank" rel="noopener noreferrer" class="card-link" onclick="event.stopPropagation();">Read the feature ↗</a>
           </div>
         </div>
@@ -1052,26 +1049,26 @@ body {
   ────────────────────────────────── -->
   <section class="quotes-section">
     <div class="quotes-inner">
-    <div class="quotes-kicker reveal" style="transition-delay:.0s;">Words I keep coming back to</div>
+    <h2 class="quotes-kicker reveal" style="transition-delay:.0s;">Words I keep coming <em>back to</em></h2>
     <div class="quotes-grid">
 
-      <div class="quote-card reveal" style="transition-delay:.1s;">
-        <div class="q-mark">“</div>
+      <article class="quote-card reveal" style="transition-delay:.1s;">
+        <div class="q-mark" aria-hidden="true">“</div>
         <p class="q-text">Design is not just what it looks like and feels like. Design is how it works.</p>
         <div class="q-author">Steve Jobs</div>
-      </div>
+      </article>
 
-      <div class="quote-card reveal" style="transition-delay:.2s;">
-        <div class="q-mark">“</div>
+      <article class="quote-card reveal" style="transition-delay:.2s;">
+        <div class="q-mark" aria-hidden="true">“</div>
         <p class="q-text">The faster we make our ideas tangible, the sooner we will be able to evaluate them, refine them, and zero in on the best solution.</p>
-        <div class="q-author">Tim Brown (Change by Design)</div>
-      </div>
+        <div class="q-author">Tim Brown · Change by Design</div>
+      </article>
 
-      <div class="quote-card reveal" style="transition-delay:.3s;">
-        <div class="q-mark">“</div>
+      <article class="quote-card reveal" style="transition-delay:.3s;">
+        <div class="q-mark" aria-hidden="true">“</div>
         <p class="q-text">Being in a curiosity mindset means being fascinated by your customers and their reactions.</p>
-        <div class="q-author">Jake Knapp (Sprint)</div>
-      </div>
+        <div class="q-author">Jake Knapp · Sprint</div>
+      </article>
 
 
     </div>
@@ -1084,7 +1081,6 @@ body {
   <section class="journey reveal">
     <div class="journey-header">
       <h2 class="journey-h2">The making of<br>a <em>designer.</em></h2>
-      <p class="journey-sub">Three chapters that shaped how I design, research, and think.</p>
       <a href="assets/Rhea Mittal_Resume_Product Designer.pdf" download class="resume-link-pill">Download Resume ↗</a>
     </div>
 
@@ -1105,7 +1101,7 @@ body {
         <div class="acc-body">
           <div class="acc-inner">
             <div class="acc-tag">Foundation</div>
-            <p class="acc-desc">Srishti was beautifully chaotic, and exactly what I needed. My degree was genuinely transdisciplinary. I didn’t just learn to design interfaces. I designed through the lens of transport design, public space, filmmaking, game design, fabric, and code. The variety wasn’t random; it cemented something that became core to how I work: design is everywhere. Not just on screens, not just in products, everywhere. I left with a portfolio and a philosophy.</p>
+            <p class="acc-desc">It was during my undergraduate studies at Srishti that I got the foundations to think like a designer. It trained me to be a transdisciplinary designer and think of solutions beyond the limitations of the medium. While here, I experimented with filmmaking, graphic design, industrial design, game design and textile design, even starting a crochet business on campus.</p>
             <div class="acc-imgs cols-3">
               <img src="assets/About Me/HowIgothere/Bachelor's/1000029828.JPG" alt="Srishti studio work" class="fit-mid" width="1600" height="1200" loading="lazy" decoding="async">
               <img src="assets/About Me/HowIgothere/Bachelor's/Presentation.png" alt="Srishti presentation" class="fit-upper" width="890" height="1370" loading="lazy" decoding="async">
@@ -1130,7 +1126,7 @@ body {
         <div class="acc-body">
           <div class="acc-inner">
             <div class="acc-tag" style="background:#EEF3FF;color:#3B6FD4;">Exchange · France</div>
-            <p class="acc-desc">A semester in France changed how I see scale. I worked on a partnership project with Accenture, explored transport design across different cities, and navigated a culture and language completely outside my comfort zone. Collaborating with people from entirely different backgrounds, genuinely being out of my depth, accelerated my growth in ways a classroom never could. I came back with a more global lens, a sharper ability to adapt, and a deep belief that the best design thinking happens when you’re somewhere unfamiliar.</p>
+            <p class="acc-desc">In 3rd year of my undergrad, I was selected by my university for a study abroad opportunity. I got the amazing opportunity to attend BESIGN, The Sustainable Design School, where I learned how to design with sustainability, specifically the 17 Sustainable Development Goals created by the United Nations, at the forefront. During this semester I also worked with Accenture to reimagine public transport in Nice, France. Overall this experience gave me the opportunity to collaborate with people from different backgrounds and therefore different perspectives.</p>
             <div class="acc-imgs cols-3">
               <img src="assets/About Me/HowIgothere/Exchange Program/1000014950.JPG" alt="BESIGN exchange presentation" class="fit-upper" width="576" height="1024" loading="lazy" decoding="async">
               <img src="assets/About Me/HowIgothere/Exchange Program/Ethnographic Research in Public.jpg" alt="BESIGN exchange ethnographic research" class="fit-mid" width="1350" height="1800" loading="lazy" decoding="async">
@@ -1155,7 +1151,7 @@ body {
         <div class="acc-body">
           <div class="acc-inner">
             <div class="acc-tag" style="background:var(--green-bg);color:var(--green);">recently graduated</div>
-            <p class="acc-desc">Indiana pushed me into research properly: how to ask better questions, conduct rigorous qualitative studies, and communicate design decisions to people from completely different disciplines. But equally valuable was everything outside the classroom: building and shipping live projects with AI tools, winning a hackathon, attending CES, spending time in the SETH Lab doing deep qualitative work. I came in knowing how to design. I left knowing how to think.</p>
+            <p class="acc-desc">My Master’s in HCI at IU Indianapolis gave me the opportunity to further hone in on digital design and gave me the space to explore everything under that umbrella. I contributed to the SETH Lab and the VR/AR labs as a research assistant, built and shipped AI tools and participated in hackathons, played and explored Arduino, and got the amazing opportunity to attend conferences like CES and World Usability Day events.</p>
             <div class="acc-imgs cols-3">
               <img src="assets/About Me/HowIgothere/Masters/IMG_8732.JPG" alt="Working at Indiana University" class="fit-mid" width="1800" height="1350" loading="lazy" decoding="async">
               <img src="assets/About Me/HowIgothere/Masters/View recent photos 2.png" alt="HCI class presentation" class="fit-mid" width="1179" height="1273" loading="lazy" decoding="async">
@@ -1176,7 +1172,7 @@ body {
       <div>
         <h2 class="beyond-h2">Beyond<br><em>design.</em></h2>
       </div>
-      <p class="beyond-intro">I crochet, travel, take photos of everything that I find interesting because I truly believe that design is everywhere and therefore inspiration and learning is everywhere. I believe that the best designers are curious about everything.</p>
+      <p class="beyond-intro">As someone who believes “Design is Everywhere,” I make it a point to explore just how big everywhere is.</p>
     </div>
 
     <div class="beyond-grid">
@@ -1216,7 +1212,6 @@ body {
 <section class="contact-section reveal">
   <div class="contact-inner">
     <div class="contact-left">
-      <div class="contact-kicker">Open to full-time roles · Indianapolis → anywhere</div>
       <h2 class="contact-h">Got an idea?<br><em>Let’s chat.</em></h2>
       <a href="mailto:rheamittal0401@gmail.com" class="contact-email">
         rheamittal0401@gmail.com ↗
@@ -1224,21 +1219,14 @@ body {
     </div>
     <div class="contact-right">
       <div class="contact-socials">
-        <a href="https://www.linkedin.com/in/rhea-mittal/" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">LinkedIn</span>
-          <span class="social-row-arrow">↗</span>
+        <a href="https://www.linkedin.com/in/rhea-mittal/" target="_blank" class="social-icon" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
-        <a href="https://github.com/RheaMittal" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">GitHub</span>
-          <span class="social-row-arrow">↗</span>
+        <a href="https://github.com/RheaMittal" target="_blank" class="social-icon" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.754-1.333-1.754-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         </a>
-        <a href="https://medium.com/@rheamittal0401" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">Medium</span>
-          <span class="social-row-arrow">↗</span>
-        </a>
-        <a href="https://www.behance.net/rheadmittal" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">Behance</span>
-          <span class="social-row-arrow">↗</span>
+        <a href="https://medium.com/@rheamittal0401" target="_blank" class="social-icon" rel="noopener noreferrer" aria-label="Medium">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z"/></svg>
         </a>
       </div>
     </div>

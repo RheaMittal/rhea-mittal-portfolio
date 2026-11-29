@@ -5,11 +5,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5F4F0">
-<title>Designing Adaptive Engagement for Evolving Learner Needs | Rhea Mittal</title>
+<title>AI Features within Salesforce Trailhead | Rhea Mittal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=textwidth2">
+<link rel="stylesheet" href="styles/case-study-shell.css?v=textwidth2">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -33,7 +34,7 @@ html { scroll-behavior: smooth; }
   --white: #FFFFFF;
 }
 
-body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 
 
 
@@ -204,6 +205,7 @@ nav > * { pointer-events: auto; }
   padding: 132px 56px 0;
   background: #0A1E50;
   overflow: hidden;
+  border-radius: 0 0 32px 32px;
 }
 .cs-hero-inner {
   max-width: 888px; margin: 0 auto;
@@ -240,24 +242,125 @@ nav > * { pointer-events: auto; }
   max-width: 600px; margin-bottom: 0; text-align: center;
 }
 
-/* ─── CONTENT WRAPPER ─── */
-.cs-content { max-width: 1000px; margin: 0 auto; padding: 0 56px 140px; }
+/* ─── PAGE SHELL: sticky TOC + main ─── */
+.cs-shell {
+  --cs-col: 820px;
+  --cs-toc: 168px;
+  --cs-gap: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 48px 140px;
+  display: grid;
+  grid-template-columns: var(--cs-toc) minmax(0, 1fr);
+  gap: var(--cs-gap);
+  align-items: start;
+}
+aside.cs-toc,
+.cs-toc {
+  position: sticky !important;
+  top: 96px !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  align-self: start;
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 12px 12px 0;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  background: transparent;
+  z-index: 5;
+  width: auto !important;
+  max-width: 100%;
+  pointer-events: auto;
+  grid-template-columns: none !important;
+  border: none;
+  box-shadow: none;
+}
+.cs-toc-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(12,12,12,0.34);
+  margin-bottom: 12px;
+}
+.cs-toc a {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(12,12,12,0.42);
+  text-decoration: none;
+  padding: 8px 0 8px 12px;
+  border-left: 2px solid transparent;
+  line-height: 1.35;
+  transition: color .2s, border-color .2s;
+}
+.cs-toc a:hover { color: var(--ink); }
+.cs-toc a.active {
+  color: var(--ink);
+  border-left-color: #0070D2;
+  font-weight: 600;
+}
+.cs-toc-mobile { display: none !important; }
+.cs-main {
+  min-width: 0;
+  width: 100%;
+  max-width: var(--cs-col);
+}
 
 /* ─── OVERVIEW META ─── */
 .cs-overview {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  margin: 56px 0 80px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 28px;
+  padding: 0 0 32px;
+  margin: 0 0 40px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
 }
-.cs-ov-cell { padding: 28px 32px; border-right: 1px solid var(--border); background: var(--white); }
-.cs-ov-cell:last-child { border-right: none; }
-.cs-ov-label { font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+.cs-ov-cell { padding: 0; border: none; background: transparent; min-width: 0; }
+.cs-ov-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 8px; line-height: 1.3;
+}
 .cs-ov-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
 
+/* ─── ONE-MINUTE BAND ─── */
+.cs-onemin {
+  margin: 0 0 72px;
+  padding: 28px 0 0;
+}
+.cs-onemin-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 20px;
+}
+.cs-onemin-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+.cs-onemin-grid > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.cs-onemin-item-label {
+  font-size: 12px; font-weight: 600; color: #0070D2; margin-bottom: 0; padding-top: 2px;
+}
+.cs-onemin-item-body {
+  font-size: 15px; line-height: 1.55; color: var(--ink); font-weight: 500; margin: 0;
+}
+
 /* ─── SECTION ANATOMY ─── */
-.cs-section { margin-bottom: 96px; }
+.cs-section { margin-bottom: 96px; scroll-margin-top: 100px; }
 .cs-sec-label {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 16px;
   display: flex; align-items: center; gap: 12px;
 }
@@ -268,11 +371,128 @@ nav > * { pointer-events: auto; }
 .cs-sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .cs-sec-title {
   font-family: 'Lato', sans-serif; font-weight: 600;
-  font-size: clamp(22px, 2.73vw, 34px); line-height: 1.06;
+  font-size: clamp(22px, 2.73vw, 34px); line-height: 1.15;
   letter-spacing: 0; text-transform: none; margin-bottom: 28px;
+  max-width: none; width: 100%;
 }
-.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); margin-bottom: 24px; }
+.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); margin-bottom: 24px; width: 100%; }
 .cs-body + .cs-body { margin-top: -8px; }
+
+/* ─── CONTEXT (no card chrome) ─── */
+.cs-context-block { margin-bottom: 40px; }
+.cs-context-kicker {
+  font-size: 12px; font-weight: 600; color: #0070D2; margin-bottom: 10px;
+}
+.cs-context-h {
+  font-family: 'Lato', sans-serif; font-weight: 600;
+  font-size: clamp(18px, 2vw, 22px); color: var(--ink); margin-bottom: 12px; line-height: 1.25;
+}
+.cs-context-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: end;
+}
+.cs-context-visual {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.cs-context-visual img {
+  height: 160px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ─── PROCESS LIST (horizontal columns) ─── */
+.cs-process {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 28px 0 48px;
+  padding-top: 0;
+  border-top: none;
+}
+.cs-process-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.cs-process-num {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #0070D2;
+  margin-bottom: 4px;
+}
+.cs-process-label {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 0;
+  line-height: 1.3;
+}
+.cs-process-sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ─── RESEARCH QUOTE ─── */
+.cs-quote {
+  margin: 0 0 40px;
+  padding: 8px 0;
+  border-left: none;
+}
+.cs-quote-text {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 2.2vw, 24px);
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+.cs-quote-attr {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cs-accent);
+}
+
+/* ─── HMW full width ─── */
+.cs-hmw {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.cs-hmw-text {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 2.4vw, 28px);
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0;
+  width: 100%;
+}
+.cs-hmw-text span { color: #0070D2; }
+
+/* ─── WHAT'S NEXT (inline band, no divider chrome) ─── */
+.cs-whats-next {
+  margin: 36px 0 0;
+  padding: 0;
+}
+.cs-whats-next-label {
+  font-size: 12px; font-weight: 600; color: #0070D2; margin-bottom: 10px;
+}
+.cs-whats-next-body {
+  font-size: 16px; line-height: 1.75; color: rgba(0,0,0,.65); margin: 0;
+}
 
 /* ─── IMAGE ─── */
 .img-caption { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; text-align: center; letter-spacing: 0; }
@@ -295,39 +515,83 @@ nav > * { pointer-events: auto; }
 .c-card-t { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .c-card-b { font-size: 13px; color: var(--muted); line-height: 1.65; }
 
-/* ─── PROC RAIL ─── */
-.proc-rail { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin: 28px 0; }
-.proc-step { flex: 1; padding: 24px 20px; text-align: center; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--white); transition: background .2s; }
-.proc-step:last-child { border-right: none; }
-.proc-step:hover { background: rgba(0,0,0,.02); }
-.proc-step-ico { display:flex; align-items:center; justify-content:center; height:28px; margin-bottom:0; }
-.proc-step-label { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 13px; text-transform: none; letter-spacing: 0; }
-.proc-step-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
-
 /* ─── DONUT FINDINGS ─── */
 .findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
-.finding-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px 24px; display: flex; align-items: center; gap: 20px; transition: border-color .2s; }
+.finding-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px 24px; display: flex; align-items: flex-start; gap: 20px; transition: border-color .2s; }
 .finding-card:hover { border-color: rgba(0,112,210,.25); }
-.donut-ring { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; position: relative; flex-shrink: 0; background: conic-gradient(#0070D2 0%, rgba(0,112,210,.12) 0%); }
-.donut-ring::after { content: ''; position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--white); }
-.donut-pct { position: relative; z-index: 1; font-family: 'Lato', sans-serif; font-weight: 600; font-size: 12px; color: #0070D2; letter-spacing: 0; }
-.finding-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.donut-ring { width: 80px; height: 80px; display: grid; place-items: center; position: relative; flex-shrink: 0; }
+.donut-ring svg { width: 80px; height: 80px; transform: rotate(-90deg); display: block; }
+.donut-track { fill: none; stroke: rgba(0,112,210,.12); stroke-width: 11; }
+.donut-progress { fill: none; stroke: #0070D2; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 213.628; stroke-dashoffset: 213.628; transition: none; }
+.donut-pct { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Lato', sans-serif; font-weight: 600; font-size: 12px; color: #0070D2; letter-spacing: 0; }
+.finding-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); line-height: 1.35; margin: 0 0 6px; }
+.finding-text { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
 .finding-text strong { color: var(--ink); font-weight: 600; }
 
 /* ─── HOW-STEP ─── */
 .how-steps { display: flex; flex-direction: column; gap: 0; }
-.how-step { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.how-step {
+  display: flex; gap: 16px; align-items: flex-start; padding: 16px 12px;
+  border-bottom: 1px solid var(--border); border-radius: 10px;
+  cursor: pointer; transition: background .2s, opacity .2s;
+  opacity: .45;
+}
 .how-step:last-child { border-bottom: none; }
-.step-badge { width: 28px; height: 28px; border-radius: 50%; background: #0070D2; color: #fff; font-family: 'Lato', sans-serif; font-weight: 600; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.how-step.is-active {
+  opacity: 1;
+  background: var(--accent-bg);
+}
+.step-badge {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0,112,210,.2); color: #0070D2;
+  font-family: 'Lato', sans-serif; font-weight: 600; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px; transition: background .2s, color .2s;
+}
+.how-step.is-active .step-badge { background: #0070D2; color: #fff; }
 .step-txt { font-size: 14px; color: var(--muted); line-height: 1.65; }
 .step-txt strong { color: var(--ink); font-weight: 600; }
+.solve-carousel { cursor: zoom-in; }
+.solve-carousel .solve-expand-hint {
+  position: absolute; bottom: 14px; right: 14px; z-index: 3;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(255,255,255,.94); color: var(--ink);
+  font-size: 15px; line-height: 32px; text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  pointer-events: none; opacity: 0; transition: opacity .2s;
+}
+.solve-carousel:hover .solve-expand-hint { opacity: 1; }
 
 /* ─── SOLUTION FEATURE ─── */
 .sol-feature { margin-bottom: 72px; }
 .sol-feat-label { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: #0070D2; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .sol-feat-badge { width: 22px; height: 22px; border-radius: 50%; background: #0070D2; color: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; font-family: 'Lato', sans-serif; }
 .sol-feat-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: clamp(22px, 2.73vw, 34px); text-transform: none; letter-spacing: 0; color: var(--ink); margin-bottom: 16px; line-height: 1.05; }
-.sol-feat-body { font-size: 15px; line-height: 1.75; color: var(--muted); background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; }
+.sol-feat-body { font-size: 15px; line-height: 1.75; color: var(--muted); background: transparent; border: none; border-left: 3px solid #0070D2; border-radius: 0; padding: 4px 0 4px 20px; margin-bottom: 32px; }
+.sol-feat-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 32px;
+}
+.sol-feat-meta-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.sol-feat-meta-k {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0070D2;
+  padding-top: 2px;
+}
+.sol-feat-meta-v {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
 .sol-feat-layout { display: grid; grid-template-columns: 1fr 0.75fr; gap: 32px; align-items: start; }
 .sol-feat-screen { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
 .sol-feat-screen img { width: 100%; display: block; }
@@ -339,11 +603,66 @@ nav > * { pointer-events: auto; }
 .res-num { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 41px; color: var(--accent); letter-spacing: 0; line-height: 1; margin-bottom: 8px; }
 .res-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
 
-/* ─── LEARNINGS ─── */
-.learning { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; display: flex; gap: 20px; align-items: flex-start; margin-bottom: 2px; transition: border-color .2s; }
-.learning:hover { border-color: rgba(12,12,12,0.18); }
-.l-text { font-size: 15px; line-height: 1.7; color: rgba(12,12,12,0.65); }
-.l-text strong { color: var(--ink); font-weight: 600; }
+/* ─── LEARNINGS (columns) ─── */
+.learnings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin-top: 8px;
+}
+.learning {
+  background: transparent; border: none;
+  border-radius: 0; padding: 0; margin: 0;
+  display: block; min-width: 0;
+}
+.l-text { font-size: 14px; line-height: 1.65; color: rgba(12,12,12,0.65); margin: 0; }
+.l-text strong {
+  display: block;
+  color: var(--ink); font-weight: 600;
+  font-size: 15px; line-height: 1.35; margin-bottom: 8px;
+}
+
+/* ─── LOOP / EVAL (match process + meta, no cards) ─── */
+.cs-loop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 8px 0 36px;
+}
+.cs-loop-step { min-width: 0; }
+.cs-loop-num {
+  font-family: 'Lato', sans-serif; font-weight: 600; font-size: 12px;
+  color: #0070D2; margin-bottom: 8px;
+}
+.cs-loop-label {
+  font-family: 'Lato', sans-serif; font-weight: 600; font-size: 15px;
+  color: var(--ink); margin-bottom: 8px; line-height: 1.3;
+}
+.cs-loop-body {
+  font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0;
+}
+.cs-loop-figure { margin: 0; }
+.cs-loop-figure img {
+  width: 100%; display: block; border-radius: 12px;
+}
+.cs-eval {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  margin: 8px 0 0;
+}
+.cs-eval-item { min-width: 0; }
+.cs-eval-kicker {
+  font-size: 12px; font-weight: 600; color: #0070D2; margin-bottom: 10px;
+}
+.cs-eval-title {
+  font-family: 'Lato', sans-serif; font-weight: 600;
+  font-size: clamp(16px, 1.6vw, 18px); color: var(--ink);
+  margin-bottom: 10px; line-height: 1.3;
+}
+.cs-eval-body {
+  font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0;
+}
 
 /* ─── DIVIDER ─── */
 .divider { height: 1px; background: var(--border); margin: 48px 0; }
@@ -352,25 +671,47 @@ nav > * { pointer-events: auto; }
 .vid-zoom { display: block; transition: width 1s cubic-bezier(0.25,0.46,0.45,0.94), max-width 1s cubic-bezier(0.25,0.46,0.45,0.94), border-radius 0.8s ease; }
 .vid-zoom.vid-expanded { width: 100% !important; border-radius: 10px !important; }
 
-/* ─── FOOTER CTA ─── */
-.cs-footer { border-radius: 22px; overflow: hidden; margin-top: 80px; border: 1px solid var(--border); }
-.cs-footer-inner { padding: 64px 56px; text-align: center; position: relative; background: #0A1E50; }
-.cs-footer-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 41px; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 12px; }
-.cs-footer-sub { color: rgba(255,255,255,.4); font-size: 16px; margin-bottom: 32px; }
-.cs-footer-btns { display: flex; gap: 12px; justify-content: center; }
-.fb-primary { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,.35); color: #fff; display:inline-flex; align-items:center; gap:8px; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
-.fb-primary:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
-.fb-ghost { display:inline-flex; align-items:center; gap:8px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.65); background: transparent; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .2s, color .2s; }
-.fb-ghost:hover { border-color: rgba(255,255,255,.5); color: rgba(255,255,255,.9); }
+/* ─── CONTACT CTA (no glass / no dark panel) ─── */
+.cs-contact {
+  margin-top: 64px;
+  padding: 48px 0 0;
+  border-top: 1px solid var(--border);
+}
+.cs-contact-title {
+  font-family: 'Lato', sans-serif; font-weight: 600;
+  font-size: clamp(22px, 2.73vw, 34px); line-height: 1.15;
+  letter-spacing: 0; color: var(--ink); margin: 0 0 12px;
+}
+.cs-contact-sub {
+  font-size: 16px; line-height: 1.7; color: rgba(0,0,0,.65);
+  margin: 0 0 28px; max-width: none; width: 100%;
+}
+.cs-contact-actions {
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+}
+.cs-contact-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #0C0C0C; color: #fff;
+  padding: 14px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background .2s, opacity .2s;
+}
+.cs-contact-btn:hover { background: #2A2A28; }
+.cs-contact-back {
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  text-decoration: none; transition: color .2s;
+}
+.cs-contact-back:hover { color: var(--ink); }
 
-/* ─── EVAL CARDS ─── */
-.eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
-.eval-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-.eval-badge { display: inline-block; font-size: 10px; font-weight: 600; text-transform: none; letter-spacing: 0.01em; padding: 4px 12px; border-radius: 100px; background: var(--accent-bg); color: var(--accent); margin-bottom: 12px; }
-.eval-card h3 { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 16px; text-transform: none; letter-spacing: 0; margin-bottom: 8px; }
-.eval-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
 
 /* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  .cs-shell {
+    --cs-toc: 150px;
+    --cs-gap: 32px;
+    padding: 40px 32px 120px;
+  }
+}
 @media (max-width: 900px) {
   nav { padding: 16px 24px; }
   .cs-section { margin-bottom: 56px; }
@@ -378,42 +719,105 @@ nav > * { pointer-events: auto; }
   .nav-cta { display: none; }
   .nav-burger { display: flex; }
   .cs-hero-band { padding: 100px 20px 0; }
-  .cs-content { padding: 0 20px 100px; }
-  .cs-overview { grid-template-columns: 1fr 1fr !important; }
-  .cs-ov-cell:nth-child(even) { border-right: none; }
-  .cs-ov-cell:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .cs-shell {
+    grid-template-columns: 1fr;
+    padding: 32px 20px 100px;
+    max-width: 760px;
+  }
+  aside.cs-toc, .cs-toc { display: none !important; }
+  .cs-overview { grid-template-columns: 1fr 1fr; gap: 24px 28px; }
+  .cs-onemin-grid > div { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  .cs-process { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .cs-context-row { grid-template-columns: 1fr; gap: 16px; }
+  .cs-context-visual { justify-content: flex-start; }
   .cards-g3 { grid-template-columns: 1fr 1fr; }
   .cards-g2 { grid-template-columns: 1fr; }
   .stat-3 { grid-template-columns: 1fr 1fr; }
   .findings-grid { grid-template-columns: 1fr; }
   .sol-feat-layout { grid-template-columns: 1fr; }
   .results-grid { grid-template-columns: 1fr; }
-  .eval-grid { grid-template-columns: 1fr; }
-  .cs-footer-inner { padding: 40px 24px; }
-  .cs-footer-title { font-size: 28px; }
+  .cs-loop { grid-template-columns: 1fr; gap: 20px; }
+  .cs-eval { grid-template-columns: 1fr; gap: 28px; }
+  .learnings-grid { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 600px) {
   .cards-g3 { grid-template-columns: 1fr; }
   .cs-hero-stats { flex-direction: column; width: 100%; border: none; gap: 0; }
   .cs-hs { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); padding: 20px 0; }
-  .cs-overview { grid-template-columns: 1fr; }
-  .cs-ov-cell { border-right: none !important; border-top: 1px solid var(--border); }
-  .cs-ov-cell:first-child { border-top: none; }
+  .cs-overview { grid-template-columns: 1fr; gap: 20px; }
+  .cs-process { grid-template-columns: 1fr; }
+  .cs-hero-band { border-radius: 0 0 20px 20px; }
   .stat-3 { grid-template-columns: 1fr; }
 }
 
 .footer-bar { border-top: 1px solid var(--border); padding: 20px 56px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
 
+.cs-more {
+  margin-top: 56px;
+  padding-top: 8px;
+}
+.cs-more-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 16px;
+}
+.cs-more-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: rgba(12,12,12,0.38);
+}
+.cs-more-all {
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  text-decoration: none; transition: color .2s;
+}
+.cs-more-all:hover { color: var(--ink); }
+.cs-more-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+.cs-more-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-decoration: none; color: #fff;
+  background: var(--nc);
+  border: none;
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: transform .2s, filter .2s;
+}
+.cs-more-card:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.cs-more-tag {
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); margin-bottom: 10px;
+}
+.cs-more-title {
+  font-family: 'Lato', sans-serif; font-weight: 600;
+  font-size: clamp(20px, 2.2vw, 24px); color: #fff;
+  margin-bottom: 10px; line-height: 1.2;
+}
+.cs-more-desc {
+  font-size: 14px; color: rgba(255,255,255,.78); line-height: 1.55; margin: 0;
+}
+@media (max-width: 700px) {
+  .cs-more-grid { flex-direction: column; }
+}
+
 /* ─── SOLVE CAROUSEL ─── */
 .sol-feat-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
-.solve-carousel { position: relative; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 16px 56px rgba(0,0,0,.1); background: #fff; overflow: hidden; }
+.solve-carousel-wrap { position: relative; padding: 0 22px; }
+.solve-carousel { position: relative; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 16px 56px rgba(0,0,0,.1); background: #fff; overflow: hidden; cursor: zoom-in; }
 .solve-carousel-track { display: flex; width: 100%; transition: transform .45s cubic-bezier(.25,.46,.45,.94); will-change: transform; }
 .solve-slide { flex: 0 0 100%; width: 100%; }
 .solve-slide img { width: 100%; height: auto; display: block; }
-.solve-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.96); border: 1px solid rgba(0,0,0,.1); font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); transition: background .2s, box-shadow .2s, transform .2s; box-shadow: 0 2px 12px rgba(0,0,0,.14); padding: 0; }
+.solve-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.96); border: 1px solid rgba(0,0,0,.1); font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); transition: background .2s, box-shadow .2s, transform .2s; box-shadow: 0 2px 12px rgba(0,0,0,.14); padding: 0; }
 .solve-btn:hover { background: #fff; transform: translateY(-50%); }
-.solve-prev { left: 14px; }
-.solve-next { right: 14px; }
+.solve-prev { left: 0; }
+.solve-next { right: 0; }
 .solve-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
 .solve-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.22); border: none; cursor: pointer; padding: 0; transition: background .2s, transform .2s; }
 .solve-dot.active { background: #0070D2; transform: scale(1.3); }
@@ -441,62 +845,169 @@ nav > * { pointer-events: auto; }
 .gallery-item:hover::before { opacity: 1; transform: scale(1); }
 .gallery-left-item { aspect-ratio: 4/3; }
 .gallery-right-item { flex: 1; min-height: 0; }
-/* ─── LIGHTBOX ─── */
+/* ─── PHOTO LIGHTBOX (image-only, full-bleed) ─── */
 .photo-lightbox {
   position: fixed; inset: 0; z-index: 9999;
-  background: rgba(5,10,25,.94); backdrop-filter: none;
+  background: rgba(6,6,6,.97);
   display: flex; align-items: center; justify-content: center;
-  padding: 56px 80px;
-  opacity: 0; pointer-events: none;
-  transition: opacity .28s;
+  padding: 0;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .35s cubic-bezier(.25,.46,.45,.94), visibility .35s;
 }
-.photo-lightbox.lb-open { opacity: 1; pointer-events: all; }
+.photo-lightbox.lb-open { opacity: 1; pointer-events: all; visibility: visible; }
 .photo-lightbox .lb-stage {
   position: relative; display: flex; align-items: center; justify-content: center;
-  max-width: 100%; max-height: 100%;
+  width: 100%; height: 100%;
+  padding: 56px 72px;
 }
 .photo-lightbox .lb-stage img {
-  max-width: min(88vw, 1200px); max-height: 86vh;
-  object-fit: contain; border-radius: 12px;
-  box-shadow: 0 40px 100px rgba(0,0,0,.6);
-  transform: scale(.96);
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain; border-radius: 0;
+  box-shadow: none;
+  transform: scale(.98);
   transition: transform .28s cubic-bezier(.25,.46,.45,.94), opacity .2s;
   display: block; user-select: none;
 }
 .photo-lightbox.lb-open .lb-stage img { transform: scale(1); }
 .lb-close {
   position: absolute; top: 24px; right: 28px; z-index: 3;
-  background: rgba(255,255,255,.12); border: none;
-  color: rgba(255,255,255,.85); font-size: 22px; line-height: 1;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  color: #fff; font-size: 18px; line-height: 1;
   cursor: pointer; border-radius: 50%;
-  width: 44px; height: 44px;
+  width: 40px; height: 40px;
   display: flex; align-items: center; justify-content: center;
   transition: background .2s, color .2s;
 }
-.lb-close:hover { background: rgba(255,255,255,.22); color: #fff; }
+.lb-close:hover { background: rgba(255,255,255,.2); color: #fff; }
 .lb-nav {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
-  color: rgba(255,255,255,.85); font-size: 28px; line-height: 1;
-  cursor: pointer; padding: 16px 20px; border-radius: 10px;
-  transition: background .2s, color .2s;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; font-size: 22px; line-height: 1;
+  cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s; padding: 0;
 }
-.lb-nav:hover { background: rgba(255,255,255,.22); color: #fff; }
+.lb-nav:hover { background: rgba(255,255,255,.25); color: #fff; }
 .lb-prev { left: 20px; }
 .lb-next { right: 20px; }
 .lb-counter {
   position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
   font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
-  color: rgba(255,255,255,.55); z-index: 3;
+  color: rgba(255,255,255,.45); z-index: 3;
+}
+
+/* ─── SOLVE LIGHTBOX (playground split: media | how-it-works) ─── */
+.solve-lightbox {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(6,6,6,.97);
+  display: flex; align-items: stretch;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .4s cubic-bezier(.25,.46,.45,.94), visibility .4s;
+}
+.solve-lightbox.open { opacity: 1; pointer-events: all; visibility: visible; }
+.solve-lb-media {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #080808; border-right: 1px solid rgba(255,255,255,.08);
+  padding: 40px; position: relative; overflow: hidden;
+}
+.solve-lb-carousel {
+  position: relative; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.solve-lb-carousel img {
+  position: absolute; inset: 0; margin: auto;
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain; border-radius: 8px;
+  opacity: 0; transition: opacity .45s cubic-bezier(.25,.46,.45,.94);
+  pointer-events: none;
+}
+.solve-lb-carousel img.active { opacity: 1; }
+.solve-lb-dots {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 2;
+}
+.solve-lb-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,.3); border: none; cursor: pointer; padding: 0;
+  transition: background .25s, transform .25s;
+}
+.solve-lb-dot.active { background: #fff; transform: scale(1.25); }
+.solve-lb-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s; z-index: 2; padding: 0;
+}
+.solve-lb-btn:hover { background: rgba(255,255,255,.25); }
+.solve-lb-prev { left: 16px; }
+.solve-lb-next { right: 16px; }
+.solve-lb-info {
+  width: min(420px, 38vw); flex-shrink: 0;
+  padding: 64px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow-y: auto; position: relative;
+  background: #0a0a0a;
+}
+.solve-lb-close {
+  position: absolute; top: 24px; right: 24px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer; color: #fff;
+  transition: background .2s; z-index: 10; padding: 0;
+}
+.solve-lb-close:hover { background: rgba(255,255,255,.2); }
+.solve-lb-cat {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.01em;
+  color: rgba(255,255,255,.45); margin-bottom: 16px;
+}
+.solve-lb-title {
+  font-family: 'Lato', sans-serif; font-weight: 600;
+  font-size: clamp(22px, 2.2vw, 32px); line-height: 1.05;
+  color: #fff; margin-bottom: 28px;
+}
+.solve-lb-how-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.01em;
+  color: #5eb3f6; margin-bottom: 12px;
+}
+.solve-lb-steps { display: flex; flex-direction: column; gap: 4px; }
+.solve-lb-step {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 12px; border-radius: 10px;
+  cursor: pointer; transition: background .2s, opacity .2s;
+  opacity: .4; border: none; background: transparent; text-align: left; width: 100%;
+}
+.solve-lb-step.is-active { opacity: 1; background: rgba(0,112,210,.18); }
+.solve-lb-step .step-badge {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,.12); color: rgba(255,255,255,.7);
+  font-family: 'Lato', sans-serif; font-weight: 600; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px; transition: background .2s, color .2s;
+}
+.solve-lb-step.is-active .step-badge { background: #0070D2; color: #fff; }
+.solve-lb-step .step-txt {
+  font-size: 14px; color: rgba(255,255,255,.5); line-height: 1.65; margin: 0;
+}
+.solve-lb-step.is-active .step-txt { color: rgba(255,255,255,.78); }
+.solve-lb-step .step-txt strong { color: #fff; font-weight: 600; }
+@media (max-width: 900px) {
+  .solve-lightbox { flex-direction: column; }
+  .solve-lb-media { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); min-height: 48vh; padding: 24px 16px 48px; }
+  .solve-lb-info { width: 100%; padding: 32px 24px 48px; }
 }
 @media (max-width: 768px) {
   .photo-gallery { grid-template-columns: 1fr; }
   .photo-gallery-right { flex-direction: row; }
   .gallery-right-item { flex: 1; aspect-ratio: 4/3; }
-  .photo-lightbox { padding: 48px 16px; }
+  .photo-lightbox .lb-stage { padding: 64px 16px 56px; }
   .lb-prev { left: 8px; }
   .lb-next { right: 8px; }
-  .lb-nav { padding: 12px 16px; font-size: 22px; }
 }
 /* ─── DASH SHOWCASE ─── */
 /* Desktop (>1024px): full layered 3-col grid with overlapping callouts */
@@ -622,7 +1133,7 @@ nav > * { pointer-events: auto; }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
-<body>
+<body class="cs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
@@ -664,159 +1175,197 @@ nav > * { pointer-events: auto; }
       <img src="assets/salesforce/logos/images.png" alt="Salesforce Trailhead" width="225" height="225" decoding="async">
     </div>
     <div class="cs-hero-kicker">Capstone · User research · Product design · AI features</div>
-    <h1 class="cs-hero-h1">Designing adaptive engagement<br>for evolving learner needs</h1>
-    <p class="cs-hero-desc">A 10-month research-driven capstone with Salesforce Trailhead. We redesigned what happens after mastery, building two AI features to re-engage the platform’s most valuable users.</p>
+    <h1 class="cs-hero-h1">AI Features within<br>Salesforce Trailhead</h1>
+    <p class="cs-hero-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
     <img src="assets/salesforce/screenshots/Realistic Tablet Screen UI Mockup.png" alt="Trailhead Solve tablet mockup" style="width:100%;display:block;margin:-80px auto 0;" width="2000" height="964" decoding="async">
   </div>
 </div>
 
-<!-- MAIN CONTENT -->
-<div class="cs-content">
+<!-- MAIN CONTENT SHELL -->
+<div class="cs-shell">
 
-  <!-- OVERVIEW META -->
-  <div class="cs-overview cs-reveal" style="grid-template-columns:repeat(5,1fr);">
-    <div class="cs-ov-cell"><div class="cs-ov-label">Timeline</div><div class="cs-ov-val">Aug 2025 – May 2026 &middot; 10 months</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Client</div><div class="cs-ov-val">Salesforce Trailhead Product Team</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Scope</div><div class="cs-ov-val">End-to-End Product Design &middot; Research-Led</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Team</div><div class="cs-ov-val">Rhea Mittal &middot; Advait Ramdasi &middot; Ashwin Vishwanathan &middot; Cyril Stephen &middot; Sambit Nayak</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Tools</div><div class="cs-ov-val">Figma &middot; Miro &middot; AI Stress Testing &middot; Think-Aloud Sessions</div></div>
-  </div>
+  <aside class="cs-toc" aria-label="On this page" id="csToc">
+    <div class="cs-toc-label">On this page</div>
+    <a href="#overview" data-toc="overview">Overview</a>
+    <a href="#context" data-toc="context">Context</a>
+    <a href="#research" data-toc="research">Research</a>
+    <a href="#insights" data-toc="insights">Insights</a>
+    <a href="#ideation" data-toc="ideation">Ideation</a>
+    <a href="#solution" data-toc="solution">Solution</a>
+    <a href="#decision" data-toc="decision">Decision</a>
+    <a href="#capstone" data-toc="capstone">Showcase</a>
+    <a href="#reflection" data-toc="reflection">Reflection</a>
+  </aside>
 
-  <!-- THE GOAL -->
-  <div class="cs-reveal" style="margin-bottom:80px;">
-    <div style="font-size:11px;font-weight:500;letter-spacing: 0.01em;text-transform: none;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:12px;">The brief <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
-    <div style="background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:18px;overflow:hidden;">
-      <div style="padding:32px 36px 28px;">
-        <p style="font-size:18px;line-height:1.65;color:var(--ink);max-width:680px;margin:0 0 28px;font-weight:500;">Partner with the Salesforce Trailhead product team to research, design, and prototype new features for the platform’s most experienced users: the power users who built their careers on Trailhead and then quietly stopped coming back.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--accent-border);padding-top:24px;">
-          <div style="padding-right:28px;border-right:1px solid var(--accent-border);">
-            <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--accent);margin-bottom:8px;">The question</div>
-            <p style="font-size:13px;line-height:1.6;color:rgba(0,0,0,.6);margin:0;">Why do Trailhead’s most experienced users stop engaging and what would actually bring them back?</p>
-          </div>
-          <div style="padding-left:28px;">
-            <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--accent);margin-bottom:8px;">The constraint</div>
-            <p style="font-size:13px;line-height:1.6;color:rgba(0,0,0,.6);margin:0;">10 months. A real product team as stakeholders. Participants who are full-time professionals across five time zones.</p>
-          </div>
+  <div class="cs-main">
+
+  <!-- OVERVIEW -->
+  <div class="cs-section cs-reveal" id="overview">
+    <div class="cs-overview">
+      <div class="cs-ov-cell"><div class="cs-ov-label">Timeline</div><div class="cs-ov-val">10 Months</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Client</div><div class="cs-ov-val">Salesforce Trailhead (Capstone)</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Scope</div><div class="cs-ov-val">End-to-End Product Design</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Team</div><div class="cs-ov-val">5 product designers</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Tools</div><div class="cs-ov-val">Figma, Claude Code, React</div></div>
+    </div>
+
+    <div class="cs-onemin">
+      <div class="cs-onemin-label">Project at a glance</div>
+      <div class="cs-onemin-grid">
+        <div>
+          <div class="cs-onemin-item-label">Problem</div>
+          <p class="cs-onemin-item-body">Trailhead’s power users were dropping off after certifications. The client needed to understand why, and what would bring them back.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">The question</div>
+          <p class="cs-onemin-item-body">Why is there a sudden drop off in engagement with Salesforce Trailhead’s power users, and what would reengage them?</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">What we designed</div>
+          <p class="cs-onemin-item-body">Trailhead Solve and a Personalised Dashboard, researched with 11 power users across 5 regions and demoed to the Trailhead design team.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">Outcome</div>
+          <p class="cs-onemin-item-body">People’s Choice Award at the IU Capstone Event. 75% of testers chose the proposed solution over the AI tools they already use.</p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 00 CONTEXT -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="context">
     <div class="cs-sec-label"><span class="n">00</span> Context</div>
-    <h2 class="cs-sec-title">WHAT IS TRAILHEAD, AND WHO WERE WE DESIGNING FOR?</h2>
+    <h2 class="cs-sec-title">What is Trailhead, and who were we designing for?</h2>
 
-    <!-- Row 1: What is Trailhead (left) + Logo (right) -->
-    <div style="display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch;">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px 32px;">
-        <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--accent);margin-bottom:12px;">The platform</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:17px;text-transform: none;letter-spacing: 0;margin-bottom:16px;color:var(--ink);">Free. Guided. Built for beginners to experts.</div>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin:0;">Salesforce Trailhead is a free learning platform used by millions of professionals to get certified and build careers in enterprise software. Through guided modules, hands-on challenges, and community forums, it takes beginners to certified experts. But that’s exactly where it stops working. Once a user earns their certifications, the loop has nowhere to go.</p>
-      </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;">
-        <img src="assets/salesforce/logos/images.png" alt="Salesforce Trailhead" style="width:110px;display:block;" width="225" height="225" loading="lazy" decoding="async">
-      </div>
+    <div class="cs-context-block">
+      <div class="cs-context-kicker">The platform</div>
+      <div class="cs-context-h">What is Salesforce Trailhead?</div>
+      <p class="cs-body" style="margin-bottom:0;">Salesforce Trailhead is a free learning platform used by millions of professionals to get certified on Salesforce tools and build careers in enterprise software. Through guided modules, hands-on challenges, and community forums, it helps beginners become certified experts.</p>
     </div>
 
-    <!-- Row 2: Who were we designing for full width -->
-    <div style="background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:16px;margin-bottom:16px;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;">
-      <div style="padding:28px 32px;">
-        <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--accent);margin-bottom:12px;">Our focus</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(16px, 1.95vw, 22px);text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:12px;">Who were we designing for?</div>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin:0;">The power user: someone who had already arrived. They had certifications, years of Salesforce experience, and had built their careers on the platform. And they had stopped logging in. The drop-off wasn’t a failure of motivation. It was a failure of the product. Trailhead had no trigger for re-engagement after mastery.</p>
+    <div class="cs-context-block cs-context-row">
+      <div>
+        <div class="cs-context-kicker">Our focus</div>
+        <div class="cs-context-h">Who is a Power User?</div>
+        <p class="cs-body" style="margin-bottom:0;">Power users had reached Ranger status on the platform, with years of hands-on use behind them. They were often mentors and community leaders, either on Trailhead itself or on places like Twitter and Slack. And they had stopped logging in. Trailhead had no trigger for re-engagement after mastery.</p>
       </div>
-      <div style="display:flex;align-items:flex-end;height:100%;overflow:hidden;border-radius:0 16px 16px 0;">
-        <img src="assets/salesforce/mascots/Blog-ContextualDrivers-336x360-AstroCodey.png" alt="Trailhead mascots Codey and Astro" style="height:200px;width:auto;display:block;object-fit:contain;" width="336" height="360" loading="lazy" decoding="async">
+      <div class="cs-context-visual">
+        <img src="assets/salesforce/mascots/Blog-ContextualDrivers-336x360-AstroCodey.png" alt="Trailhead mascots Codey and Astro" width="336" height="360" loading="lazy" decoding="async">
       </div>
     </div>
-
   </div>
 
   <!-- 01 RESEARCH -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="research">
     <div class="cs-sec-label"><span class="n">01</span> Research &amp; discovery</div>
-    <h2 class="cs-sec-title">Research across 3 continents.</h2>
+    <h2 class="cs-sec-title">Understanding the reasons for drop off from the power users</h2>
 
-    <p class="cs-body" style="margin-bottom:28px;">To understand why expert users disengage, we conducted two rounds of semi-structured interviews with 11 power users across 5 regions: US, India, Canada, Europe, and the Middle East. These weren’t passive participants. They were full-time Salesforce professionals who had built their careers on Trailhead and then moved on.</p>
+    <p class="cs-body" style="margin-bottom:16px;">To understand why power users disengage, we conducted two rounds of semi-structured interviews with 11 power users across 5 regions: US, India, Canada, Europe, and the Middle East.</p>
+    <p class="cs-body" style="margin-bottom:28px;">Recruiting them was genuinely hard. These are full-time professionals across five time zones, with no real reason to give a student team 30 minutes. Coordinating interviews across regions took a lot of persistence, and that constraint shaped how we planned every research round.</p>
 
-    <div class="proc-rail" style="margin-bottom:48px;">
-      <div class="proc-step">
-        <div class="proc-step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0070D2" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 0 1-3.476.383.39.39 0 0 0-.297.17l-2.755 3.944a.75.75 0 0 1-1.248 0l-2.755-3.944a.39.39 0 0 0-.297-.17 48.9 48.9 0 0 1-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97Z"/></svg></div>
-        <div class="proc-step-label">Exploratory interviews</div>
-        <div class="proc-step-sub">Habits, routines, and relationship with Trailhead</div>
+    <div class="cs-process">
+      <div class="cs-process-step">
+        <div class="cs-process-num">01</div>
+        <div>
+          <div class="cs-process-label">Exploratory interviews</div>
+          <div class="cs-process-sub">Habits, routines, and relationship with Trailhead</div>
+        </div>
       </div>
-      <div class="proc-step">
-        <div class="proc-step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0070D2" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"/></svg></div>
-        <div class="proc-step-label">Synthesis</div>
-        <div class="proc-step-sub">Affinity mapping, pattern clustering, HMW framing</div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">02</div>
+        <div>
+          <div class="cs-process-label">Synthesis</div>
+          <div class="cs-process-sub">Affinity mapping, pattern clustering, HMW framing</div>
+        </div>
       </div>
-      <div class="proc-step">
-        <div class="proc-step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0070D2" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"/></svg></div>
-        <div class="proc-step-label">Validation interviews</div>
-        <div class="proc-step-sub">Testing assumptions with refined questions</div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">03</div>
+        <div>
+          <div class="cs-process-label">Validation interviews</div>
+          <div class="cs-process-sub">Testing assumptions with refined questions</div>
+        </div>
       </div>
-      <div class="proc-step">
-        <div class="proc-step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0070D2" aria-hidden="true"><path d="M12 .75a8.25 8.25 0 0 0-4.135 15.39c.686.398 1.115 1.008 1.134 1.623a.75.75 0 0 0 .577.706c.352.083.71.148 1.074.195.323.041.6-.218.6-.544v-4.661a6.714 6.714 0 0 1-.937-.171.75.75 0 1 1 .374-1.453 5.261 5.261 0 0 0 2.626 0 .75.75 0 1 1 .374 1.452 6.712 6.712 0 0 1-.937.172v4.66c0 .327.277.586.6.545.364-.047.722-.112 1.074-.195a.75.75 0 0 0 .577-.706c.02-.615.448-1.225 1.134-1.623A8.25 8.25 0 0 0 12 .75Z"/></svg></div>
-        <div class="proc-step-label">Insights</div>
-        <div class="proc-step-sub">5 core engagement requirements identified</div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">04</div>
+        <div>
+          <div class="cs-process-label">Insights</div>
+          <div class="cs-process-sub">5 core engagement requirements identified</div>
+        </div>
       </div>
     </div>
 
-    <!-- Quote -->
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:40px;display:flex;gap:16px;align-items:flex-start;">
-      <div style="font-family:'Lato',sans-serif;font-size:37px;color:var(--accent);line-height:.65;flex-shrink:0;opacity:.4;">“</div>
-      <div>
-        <p style="font-family:'Lato',sans-serif;font-size:14px;font-style:normal;color:var(--ink);line-height:1.65;margin-bottom:12px;">I used to check Trailhead every morning. Now I just open ChatGPT when I have a Salesforce question. It actually knows what I’m asking.</p>
-        <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">Senior Salesforce admin, round 1 interview</div>
-      </div>
+    <div class="cs-quote">
+      <p class="cs-quote-text">“I used to check Trailhead every morning. Now I just open ChatGPT when I have a Salesforce question. It actually knows what I’m asking.”</p>
+      <div class="cs-quote-attr">Senior Salesforce admin</div>
     </div>
 
     <!-- What we found -->
-    <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:16px;display:flex;align-items:center;gap:12px;">What we found about advanced users <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+    <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:16px;display:flex;align-items:center;gap:12px;">Data pulled from our user interviews <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
 
     <div class="findings-grid">
       <div class="finding-card">
-        <div class="donut-ring" data-pct="64"><span class="donut-pct">64%</span></div>
-        <p class="finding-text">Disengage after hitting major milestones like certifications. The platform has <strong>no next chapter</strong> for them</p>
+        <div class="donut-ring" data-pct="64">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="donut-track" cx="40" cy="40" r="34"/><circle class="donut-progress" cx="40" cy="40" r="34"/></svg>
+          <span class="donut-pct">64%</span>
+        </div>
+        <div>
+          <p class="finding-title">Disengage after hitting major milestones like certifications.</p>
+          <p class="finding-text">The platform has <strong>no next chapter</strong> for them.</p>
+        </div>
       </div>
       <div class="finding-card">
-        <div class="donut-ring" data-pct="45"><span class="donut-pct">45%</span></div>
-        <p class="finding-text">Supplement Trailhead with <strong>ChatGPT, YouTube, and Slack</strong>. They need faster, deeper answers than the platform offers</p>
+        <div class="donut-ring" data-pct="45">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="donut-track" cx="40" cy="40" r="34"/><circle class="donut-progress" cx="40" cy="40" r="34"/></svg>
+          <span class="donut-pct">45%</span>
+        </div>
+        <div>
+          <p class="finding-title">Supplement Trailhead with ChatGPT, YouTube, and Slack.</p>
+          <p class="finding-text">They need faster, deeper answers than the platform offers.</p>
+        </div>
       </div>
       <div class="finding-card">
-        <div class="donut-ring" data-pct="45"><span class="donut-pct">45%</span></div>
-        <p class="finding-text">Find the content <strong>too shallow</strong> for their level. Beginner-oriented modules feel like a step backward</p>
+        <div class="donut-ring" data-pct="45">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="donut-track" cx="40" cy="40" r="34"/><circle class="donut-progress" cx="40" cy="40" r="34"/></svg>
+          <span class="donut-pct">45%</span>
+        </div>
+        <div>
+          <p class="finding-title">Find the content too shallow for their level.</p>
+          <p class="finding-text">Beginner-oriented modules feel like a step backward.</p>
+        </div>
       </div>
       <div class="finding-card">
-        <div class="donut-ring" data-pct="36"><span class="donut-pct">36%</span></div>
-        <p class="finding-text">Are unhappy with <strong>personalization recommendations</strong>. The system doesn’t know who they’ve become</p>
+        <div class="donut-ring" data-pct="36">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="donut-track" cx="40" cy="40" r="34"/><circle class="donut-progress" cx="40" cy="40" r="34"/></svg>
+          <span class="donut-pct">36%</span>
+        </div>
+        <div>
+          <p class="finding-title">Are unhappy with personalization recommendations.</p>
+          <p class="finding-text">Users felt the recommendations didn’t reflect who they’d become.</p>
+        </div>
       </div>
     </div>
 
-    <figure style="margin:32px auto 0;max-width:600px;">
+    <figure style="margin:32px 0 0;">
       <img src="assets/salesforce/screenshots/engagement.png" alt="Engagement vs. learner journey graph" style="width:100%;border-radius:14px;display:block;" width="3119" height="1055" loading="lazy" decoding="async">
       <figcaption class="img-caption">Engagement drops sharply at the certification milestone, the moment the platform stops adapting</figcaption>
     </figure>
   </div>
 
   <!-- 02 INSIGHTS -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="insights">
     <div class="cs-sec-label"><span class="n">02</span> Insights</div>
     <h2 class="cs-sec-title">How might we bring them back?</h2>
 
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:44px 52px;margin-bottom:40px;">
-      <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:16px;">How might we</div>
-      <p style="font-family:'Lato',sans-serif;font-weight:600;font-size:clamp(20px, 2.5vw, 33px);color:var(--accent-dark);line-height:1.15;margin:0;">Drive advanced users to keep returning to Trailhead with <span style="color:#0070D2;">deeper, relevant,</span> and <span style="color:#0070D2;">career-aligned</span> experiences?</p>
+    <div class="cs-hmw">
+      <p class="cs-hmw-text">Drive power users to keep returning to Trailhead with <span>deeper, relevant,</span> and <span>career-aligned</span> experiences?</p>
     </div>
-
   </div>
 
   <!-- 03 IDEATION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="ideation">
     <div class="cs-sec-label"><span class="n">03</span> Ideation</div>
     <h2 class="cs-sec-title">Between insights and solution: ideation</h2>
-    <p class="cs-body" style="margin-bottom:32px;">Ideation began with those five engagement requirements as hard constraints. We weren’t looking for the most ambitious idea we were looking for the smallest intervention that would create a genuine reason for a power user to return. Across whiteboard sessions, affinity maps, and structured concept rounds, two directions consistently held up against user needs and technical feasibility.</p>
+    <p class="cs-body" style="margin-bottom:32px;">After interviewing power users, and doing secondary research by analyzing competitors, reading personal experiences from online forums, and reviewing Trailblazer Community threads, we moved into ideation. This was a long process. We went through several iterations and kept discussing concepts with the client. Below is what some of our ideation sessions looked like.</p>
 
     <div class="photo-gallery">
       <!-- Left: 2×2 grid of whiteboard / close-up shots -->
@@ -844,66 +1393,68 @@ nav > * { pointer-events: auto; }
         </div>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:48px;letter-spacing: 0;">Whiteboard synthesis, affinity mapping, and concept development across team ideation sessions</p>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <div style="background:var(--white);border:2px solid var(--accent-border);border-radius:16px;padding:28px;">
-        <div style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:12px;">Selected direction 01</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:22px;text-transform: none;letter-spacing: 0;margin-bottom:12px;color:var(--ink);">Trailhead Solve</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0;">An AI-powered workspace that answers real Salesforce problems in plain language. Addresses the “I just use ChatGPT” behavior by keeping expert knowledge inside the Trailhead ecosystem.</p>
-      </div>
-      <div style="background:var(--white);border:2px solid var(--accent-border);border-radius:16px;padding:28px;">
-        <div style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:12px;">Selected direction 02</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:22px;text-transform: none;letter-spacing: 0;margin-bottom:12px;color:var(--ink);">Personalised dashboard</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0;">An adaptive career layer that shows what changed, where you stand, and what to do next. Creates a weekly visit habit instead of waiting for a new certification cycle.</p>
-      </div>
-    </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin:0;letter-spacing: 0;">Whiteboard synthesis, affinity mapping, and concept development across team ideation sessions</p>
   </div>
 
   <!-- 04 SOLUTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="solution">
     <div class="cs-sec-label"><span class="n">04</span> Solution</div>
-    <h2 class="cs-sec-title">Reimagined Trailhead. Built for what comes after mastery.</h2>
-    <p class="cs-body" style="margin-bottom:48px;">Two features. One purpose: give power users a reason to open Trailhead for something only Trailhead can give them.</p>
+    <h2 class="cs-sec-title">Trailhead Solve and a Personalised Dashboard.</h2>
 
     <!-- Feature 01: Trailhead Solve -->
     <div class="sol-feature">
       <p class="sol-feat-label"><span class="sol-feat-badge">01</span> Feature one</p>
       <h3 class="sol-feat-title">Trailhead Solve</h3>
-      <p class="sol-feat-body">An AI-powered workspace where expert users describe a real Salesforce problem in plain language and get a structured, expert answer calibrated to their certification level and Salesforce release. Includes an expertise depth toggle (Novice, Intermediate, Professional), version-specific flagging, and a one-click community escalation path when the AI isn’t enough.</p>
+      <div class="sol-feat-meta">
+        <div class="sol-feat-meta-row">
+          <div class="sol-feat-meta-k">Problem</div>
+          <p class="sol-feat-meta-v">Power users were leaving Trailhead for ChatGPT when they hit real Salesforce problems.</p>
+        </div>
+        <div class="sol-feat-meta-row">
+          <div class="sol-feat-meta-k">How</div>
+          <p class="sol-feat-meta-v">An AI workspace where they describe a problem in plain language and get a structured answer calibrated to certification level and release, with a depth toggle and community escalation.</p>
+        </div>
+        <div class="sol-feat-meta-row">
+          <div class="sol-feat-meta-k">Why</div>
+          <p class="sol-feat-meta-v">Keeps expert knowledge inside Trailhead instead of sending power users elsewhere for answers.</p>
+        </div>
+      </div>
 
       <div class="sol-feat-layout">
         <!-- Screenshot carousel -->
-        <div class="solve-carousel" id="solveCarousel">
-          <div class="solve-carousel-track" id="solveTrack">
-            <div class="solve-slide"><img src="assets/salesforce/screenshots/Solution 1 carousel image 1.png" alt="Trailhead Solve – main interface" width="2000" height="1471" loading="lazy" decoding="async"></div>
-            <div class="solve-slide"><img src="assets/salesforce/screenshots/Solution 1 carousel image 2.png" alt="Trailhead Solve – depth toggle" width="2000" height="1471" loading="lazy" decoding="async"></div>
-            <div class="solve-slide"><img src="assets/salesforce/screenshots/Solution 1 carousel image 3.png" alt="Trailhead Solve – community escalation" width="2000" height="1141" loading="lazy" decoding="async"></div>
+        <div class="solve-carousel-wrap">
+          <button class="solve-btn solve-prev" id="solvePrev" aria-label="Previous" type="button">&#8249;</button>
+          <div class="solve-carousel" id="solveCarousel" role="button" tabindex="0" aria-label="Expand Trailhead Solve carousel">
+            <div class="solve-carousel-track" id="solveTrack">
+              <div class="solve-slide"><img src="assets/salesforce/screenshots/Solution 1 carousel image 1.png" alt="Trailhead Solve – main interface" width="2000" height="1471" loading="lazy" decoding="async"></div>
+              <div class="solve-slide"><img src="assets/salesforce/screenshots/Solution 1 carousel image 2.png" alt="Trailhead Solve – depth toggle" width="2000" height="1471" loading="lazy" decoding="async"></div>
+              <div class="solve-slide"><img src="assets/salesforce/screenshots/Solution 1 carousel image 3.png" alt="Trailhead Solve – community escalation" width="2000" height="1141" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="solve-dots" id="solveDots">
+              <button class="solve-dot active" data-idx="0" aria-label="Show slide 1" type="button"></button>
+              <button class="solve-dot" data-idx="1" aria-label="Show slide 2" type="button"></button>
+              <button class="solve-dot" data-idx="2" aria-label="Show slide 3" type="button"></button>
+            </div>
+            <span class="solve-expand-hint" aria-hidden="true">⤢</span>
           </div>
-          <button class="solve-btn solve-prev" id="solvePrev" aria-label="Previous">&#8249;</button>
-          <button class="solve-btn solve-next" id="solveNext" aria-label="Next">&#8250;</button>
-          <div class="solve-dots" id="solveDots">
-            <button class="solve-dot active" data-idx="0" aria-label="Show slide 1"></button>
-            <button class="solve-dot" data-idx="1" aria-label="Show slide 2"></button>
-            <button class="solve-dot" data-idx="2" aria-label="Show slide 3"></button>
-          </div>
+          <button class="solve-btn solve-next" id="solveNext" aria-label="Next" type="button">&#8250;</button>
         </div>
 
         <!-- How it works — right column -->
-        <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
           <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:4px;">How it works</div>
-          <div class="how-steps">
-            <div class="how-step">
+          <div class="how-steps" id="solveHowSteps">
+            <div class="how-step is-active" data-step="0">
               <div class="step-badge">1</div>
               <p class="step-txt"><strong>Type your problem in plain language.</strong> Get a structured, expert answer from Salesforce’s full knowledge base, calibrated to your certification level and current release.</p>
             </div>
-            <div class="how-step">
+            <div class="how-step" data-step="1">
               <div class="step-badge">2</div>
-              <p class="step-txt"><strong>Adjust the depth toggle</strong> to Novice, Intermediate, or Professional — never over-explained or underserved.</p>
+              <p class="step-txt"><strong>Adjust the depth toggle</strong> to Novice, Intermediate, or Professional. Never over-explained or underserved.</p>
             </div>
-            <div class="how-step">
+            <div class="how-step" data-step="2">
               <div class="step-badge">3</div>
-              <p class="step-txt"><strong>Still stuck?</strong> Solve drafts a Trailblazer Community post, pre-filled and ready to publish — expert help, inside the ecosystem.</p>
+              <p class="step-txt"><strong>Still stuck?</strong> Solve drafts a Trailblazer Community post, pre-filled and ready to publish. Expert help, inside the ecosystem.</p>
             </div>
           </div>
         </div>
@@ -914,7 +1465,20 @@ nav > * { pointer-events: auto; }
     <div class="sol-feature">
       <p class="sol-feat-label"><span class="sol-feat-badge">02</span> Feature two</p>
       <h3 class="sol-feat-title">Personalised dashboard</h3>
-      <p class="sol-feat-body">An adaptive career layer that tells you what changed, where you stand, and what to do next. One personalised action per visit, tied to certifications, recent Solve sessions, and Salesforce release changes. Agentforce surfaces trending skills for your role, shows your current standing in the market, and generates custom Trailmixes to close skill gaps. Each visit becomes more valuable than the last.</p>
+      <div class="sol-feat-meta">
+        <div class="sol-feat-meta-row">
+          <div class="sol-feat-meta-k">Problem</div>
+          <p class="sol-feat-meta-v">After certifications, there was no weekly reason to open Trailhead.</p>
+        </div>
+        <div class="sol-feat-meta-row">
+          <div class="sol-feat-meta-k">How</div>
+          <p class="sol-feat-meta-v">An adaptive career layer that catches you up on what changed, where you stand, and what you can do next, tied to certifications, Solve sessions, and release changes.</p>
+        </div>
+        <div class="sol-feat-meta-row">
+          <div class="sol-feat-meta-k">Why</div>
+          <p class="sol-feat-meta-v">Turns a one-off Solve visit into re-engagement with trails, skills, and custom Trailmixes.</p>
+        </div>
+      </div>
 
       <div class="dash-showcase" id="dashShowcase">
         <!-- SVG connectors: callout 1 (trails) + callout 2 (skills) -->
@@ -952,151 +1516,136 @@ nav > * { pointer-events: auto; }
     </div>
   </div>
 
-  <!-- 05 WHERE IT FITS -->
-  <div class="cs-section cs-reveal">
+  <!-- 05 WHERE IT FITS + DEMO -->
+  <div class="cs-section cs-reveal" id="decision">
     <div class="cs-sec-label"><span class="n">05</span> Design decision</div>
     <h2 class="cs-sec-title">Where does this solution close the loop?</h2>
-    <p class="cs-body" style="margin-bottom:32px;">We designed for the specific moment the platform was losing its users. Not the beginning of the journey the platform handles that well. The gap was after mastery. After the certifications. After the content stopped feeling relevant.</p>
+    <p class="cs-body" style="margin-bottom:28px;">We designed for the specific moment the platform was losing its users. The beginning of the journey already works well. The gap was after mastery, after the certifications, after the content stopped feeling relevant.</p>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <div style="display:flex;gap:16px;align-items:flex-start;">
-          <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px;"></div>
-          <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0;"><strong style="color:var(--ink);">The engaged state.</strong> Users join to learn completing trails, earning badges, working toward certifications. The loop is clear and the product serves them well.</p>
-        </div>
-        <div style="display:flex;gap:16px;align-items:flex-start;">
-          <div style="width:8px;height:8px;border-radius:50%;background:rgba(201,58,82,.6);flex-shrink:0;margin-top:8px;"></div>
-          <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0;"><strong style="color:var(--ink);">The drop-off.</strong> Once certified, users hit a wall. Content feels too basic, and when real work problems come up, they turn to ChatGPT, Google, or Slack instead.</p>
-        </div>
-        <div style="display:flex;gap:16px;align-items:flex-start;">
-          <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0;margin-top:8px;"></div>
-          <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0;"><strong style="color:var(--ink);">Closing the loop.</strong> Trailhead Solve brings experts back with accurate, Salesforce-backed answers. The Personalised Dashboard then nudges them toward relevant trails, turning a one-off visit into re-engagement.</p>
+    <div class="cs-loop">
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">01</div>
+        <div class="cs-loop-label">The engaged state</div>
+        <p class="cs-loop-body">Users join to learn: completing trails, earning badges, working toward certifications. The loop is clear and the product serves them well.</p>
+      </div>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">02</div>
+        <div class="cs-loop-label">The drop-off</div>
+        <p class="cs-loop-body">Once certified, users hit a wall. Content feels too basic, and when real work problems come up, they turn to ChatGPT, Google, or Slack instead.</p>
+      </div>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">03</div>
+        <div class="cs-loop-label">Closing the loop</div>
+        <p class="cs-loop-body">Trailhead Solve brings power users back with Salesforce-backed answers. The Personalised Dashboard then nudges them toward relevant trails.</p>
+      </div>
+    </div>
+
+    <figure class="cs-loop-figure" id="demo">
+      <div id="yt-wrapper" role="button" tabindex="0" aria-label="Play the demo video" style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#111;cursor:pointer;" onclick="var t=document.getElementById('yt-thumb');var b=document.getElementById('yt-play-btn');var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/N9LtHmaBKDQ?autoplay=1&rel=0';f.title='Trailhead Solve & Personalised Dashboard Demo';f.frameBorder='0';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;';this.appendChild(f);t.style.opacity='0';b.style.opacity='0';">
+        <img id="yt-thumb" src="https://img.youtube.com/vi/N9LtHmaBKDQ/maxresdefault.jpg" width="1280" height="720" alt="Demo video thumbnail" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s;" loading="lazy" decoding="async">
+        <div id="yt-play-btn" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .3s;">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="36" fill="rgba(0,0,0,0.55)"/>
+            <polygon points="28,20 56,36 28,52" fill="white"/>
+          </svg>
         </div>
       </div>
-      <figure style="margin:0;">
-        <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 28px rgba(0,0,0,.08);">
-          <img src="assets/salesforce/screenshots/Where this solution fit.png" alt="Where this solution fits in the user journey" style="width:100%;display:block;" width="7300" height="7197" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="img-caption">The intervention point: where Solve and the Dashboard close the engagement loop</figcaption>
-      </figure>
-    </div>
+      <figcaption class="img-caption">Demo: See it in action.</figcaption>
+    </figure>
   </div>
 
   <!-- 06 TESTING -->
   <div class="cs-section cs-reveal">
     <div class="cs-sec-label"><span class="n">06</span> Testing &amp; impact</div>
-    <h2 class="cs-sec-title">We weren’t measuring speed. We were measuring motivation.</h2>
-    <p class="cs-body" style="margin-bottom:32px;">The metric that mattered wasn’t task completion time. It was whether the product created a new reason to come back. We ran two rounds of evaluation: one internal, one external, before any result was claimed.</p>
+    <h2 class="cs-sec-title">We measured motivation, not speed.</h2>
+    <p class="cs-body" style="margin-bottom:28px;">What mattered was whether the product created a new reason to come back. We ran two rounds of evaluation: one internal, one external, before claiming any result.</p>
 
-    <div class="eval-grid">
-      <div class="eval-card">
-        <span class="eval-badge">Internal</span>
-        <h3>AI-simulated stress testing</h3>
-        <p>We built 12 AI agents from our research data to simulate power user behavior and stress-test prototype flows before any real participant encountered them. Edge cases, knowledge gaps, and escalation paths were all tested in simulation first.</p>
+    <div class="cs-eval">
+      <div class="cs-eval-item">
+        <div class="cs-eval-kicker">Internal</div>
+        <div class="cs-eval-title">AI-simulated stress testing</div>
+        <p class="cs-eval-body">We built 12 AI agents from our research data to simulate power user behavior and stress-test prototype flows before any real participant encountered them. Edge cases, knowledge gaps, and escalation paths were all tested in simulation first.</p>
       </div>
-      <div class="eval-card">
-        <span class="eval-badge">External</span>
-        <h3>Moderated think-aloud sessions</h3>
-        <p>8 Salesforce power users, approximately 30 minutes each. Where participants would normally open ChatGPT, we asked them to try Solve first giving us a live substitution signal and direct comparison data.</p>
+      <div class="cs-eval-item">
+        <div class="cs-eval-kicker">External</div>
+        <div class="cs-eval-title">Moderated think-aloud sessions</div>
+        <p class="cs-eval-body">8 Salesforce power users, approximately 30 minutes each. Where participants would normally open ChatGPT, we asked them to try Solve first, giving us a live substitution signal and direct comparison data.</p>
       </div>
     </div>
 
+    <div class="cs-whats-next">
+      <div class="cs-whats-next-label">What’s next</div>
+      <p class="cs-whats-next-body">Scale testing globally with certified professionals. Refine Solve’s answer quality using structured feedback loops. Pitch an integration roadmap to the Salesforce Trailhead product team.</p>
+    </div>
   </div>
 
   <!-- 07 CAPSTONE SHOWCASE -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="capstone">
     <div class="cs-sec-label"><span class="n">07</span> Capstone showcase</div>
     <h2 class="cs-sec-title">From design to execution</h2>
 
-    <div style="background:#FFFFFF;border:1px solid rgba(12,12,12,0.08);border-radius:16px;padding:28px 32px;display:flex;align-items:center;gap:24px;margin-bottom:32px;">
-      <div style="width:56px;height:56px;border-radius:12px;background:#F5F4F0;color:#0C0C0C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:block;"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
-      <div>
-        <div style="font-size:13px;font-weight: 500;color:rgba(12,12,12,.62);margin-bottom:8px;">Award</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;letter-spacing: 0;color:#0C0C0C;line-height:1;margin-bottom:8px;">People’s Choice Award</div>
-        <div style="font-size:14px;color:rgba(12,12,12,.5);line-height:1.5;">IU capstone event &middot; Voted by the audience across all capstone projects</div>
-      </div>
+    <div class="cs-context-block">
+      <div class="cs-context-kicker">Award</div>
+      <div class="cs-context-h">People’s Choice Award</div>
+      <p class="cs-body" style="margin-bottom:0;">IU capstone event · Voted by the audience across all capstone projects. At the event, we presented in front of industry professionals, faculty, and fellow students. Out of all capstone projects across the program, the audience voted us People’s Choice Award.</p>
     </div>
 
-    <p class="cs-body" style="margin-bottom:32px;">At the IU Capstone Event, we presented our work in front of industry professionals, faculty, and fellow students. Out of all capstone projects across the program, the audience voted us <strong>People’s Choice Award</strong>, a moment that made 10 months of research, iteration, and late nights felt worth it.</p>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <img src="assets/salesforce/screenshots/capstone-event-1.jpg" alt="Team presenting at IU Capstone Event" style="width:100%;height:280px;object-fit:cover;border-radius:16px;display:block;" width="1838" height="1326" loading="lazy" decoding="async">
-      <img src="assets/salesforce/screenshots/capstone-event-2.jpg" alt="Team at IU Capstone Event" style="width:100%;height:280px;object-fit:cover;border-radius:16px;display:block;" width="1808" height="1258" loading="lazy" decoding="async">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;">
+      <img src="assets/salesforce/screenshots/capstone-event-1.jpg" alt="Team presenting at IU Capstone Event" style="width:100%;height:280px;object-fit:cover;border-radius:12px;display:block;" width="1838" height="1326" loading="lazy" decoding="async">
+      <img src="assets/salesforce/screenshots/capstone-event-2.jpg" alt="Team at IU Capstone Event" style="width:100%;height:280px;object-fit:cover;border-radius:12px;display:block;" width="1808" height="1258" loading="lazy" decoding="async">
     </div>
   </div>
 
   <!-- 08 REFLECTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="reflection">
     <div class="cs-sec-label"><span class="n">08</span> Reflection</div>
     <h2 class="cs-sec-title">What we took away.</h2>
-    <div class="learning cs-reveal">
-      <div class="l-text"><strong>Designing for users who had already arrived sharpened every decision.</strong> If a feature could apply to a beginner, it was wrong. That single constraint produced more focused work than any open-ended brief could have. It gave us a test we could run on every idea before it reached the prototype.</div>
-    </div>
-    <div class="learning cs-reveal">
-      <div class="l-text"><strong>Recruiting authentic power users within a semester timeline is genuinely hard.</strong> These are full-time professionals across five time zones who have no particular reason to give a student team 30 minutes. Getting 11 was the result of personal persistence, not a convenient research pool. It changed how we think about research access as a design constraint, not just a logistics problem.</div>
-    </div>
-    <div class="learning cs-reveal">
-      <div class="l-text"><strong>The substitution signal was the most honest metric we had.</strong> Asking users to try Solve where they’d normally open ChatGPT gave us a real comparison, not a satisfaction survey, but a revealed preference. 6 out of 8 choosing Solve told us something a usability score couldn’t.</div>
-    </div>
-
-    <div style="margin-top:32px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:14px;padding:24px 28px;">
-      <div style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--accent);margin-bottom:12px;">What’s next</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0;">Scale testing globally with certified professionals. Refine Solve’s answer quality using structured feedback loops. Pitch an integration roadmap to the Salesforce Trailhead product team.</p>
-    </div>
-  </div>
-
-  <!-- DEMO VIDEO -->
-  <div class="cs-section cs-reveal">
-    <div class="cs-sec-label"><span class="n">09</span> Demo</div>
-    <h2 class="cs-sec-title">See it in action.</h2>
-    <div id="yt-wrapper" role="button" tabindex="0" aria-label="Play the demo video" style="position:relative;width:100%;padding-top:56.25%;border-radius:16px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.12);background:#111;cursor:pointer;" onclick="var t=document.getElementById('yt-thumb');var b=document.getElementById('yt-play-btn');var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/N9LtHmaBKDQ?autoplay=1&rel=0';f.title='Trailhead Solve & Personalised Dashboard Demo';f.frameBorder='0';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;';this.appendChild(f);t.style.opacity='0';b.style.opacity='0';">
-      <img id="yt-thumb" src="https://img.youtube.com/vi/N9LtHmaBKDQ/maxresdefault.jpg" width="1280" height="720" alt="Demo video thumbnail" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s;" loading="lazy" decoding="async">
-      <div id="yt-play-btn" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .3s;">
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="36" cy="36" r="36" fill="rgba(0,0,0,0.55)"/>
-          <polygon points="28,20 56,36 28,52" fill="white"/>
-        </svg>
+    <div class="learnings-grid">
+      <div class="learning cs-reveal">
+        <p class="l-text"><strong>Designing for power users sharpened every decision.</strong> If a feature could apply to a beginner, it was wrong. That single filter gave us a test we could run on every idea before it reached the prototype, and it kept the work focused.</p>
+      </div>
+      <div class="learning cs-reveal">
+        <p class="l-text"><strong>Research access is a design constraint, not just logistics.</strong> Getting 11 authentic power users within a semester took personal persistence. That difficulty showed up early in the project, and it changed how we planned every interview round after that.</p>
+      </div>
+      <div class="learning cs-reveal">
+        <p class="l-text"><strong>The substitution signal was the most honest metric we had.</strong> Asking users to try Solve where they’d normally open ChatGPT gave us a real comparison. 75% choosing the proposed solution over the AI tools they already use told us something a usability score couldn’t.</p>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER CTA -->
-  <div class="cs-footer cs-reveal">
-    <div class="cs-footer-inner">
-      <h3 class="cs-footer-title">See the full presentation.</h3>
-      <p class="cs-footer-sub">The complete case study site with all prototype flows and research data</p>
-      <div class="cs-footer-btns">
-        <a href="mailto:rheamittal0401@gmail.com" class="fb-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58A3.09 3.09 0 0 0 4.62 20.25h14.76a3.09 3.09 0 0 0 3.12-3V8.67l-8.29 5.493a1.5 1.5 0 0 1-1.62 0L1.5 8.67Z"/><path d="M21 6.257V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v.257l9 5.985 9-5.985Z"/></svg> Say hello to Rhea</a>
-        <a href="work.html" class="fb-ghost">&#x2190; Back to all work</a>
-      </div>
+  <!-- CONTACT CTA -->
+  <div class="cs-contact cs-reveal">
+    <h2 class="cs-contact-title">Let’s get in touch.</h2>
+    <p class="cs-contact-sub">Want to talk through this work, or something you’re building? I’m always open to a conversation.</p>
+    <div class="cs-contact-actions">
+      <a href="mailto:rheamittal0401@gmail.com" class="cs-contact-btn">Contact me</a>
     </div>
   </div>
 
-  <!-- NEXT PROJECTS -->
-  <div style="padding:48px 0 0;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">View more projects</div>
-      <a href="work.html" style="font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:100px;transition:color .2s,border-color .2s;">View all 9 &#x2197;</a>
+  <!-- MORE PROJECTS -->
+  <div class="cs-more cs-reveal">
+    <div class="cs-more-head">
+      <div class="cs-more-label">More projects</div>
+      <a href="work.html" class="cs-more-all">View all &#x2197;</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <a href="freetown-village.html" style="display:block;text-decoration:none;color:inherit;background:rgba(212,132,90,.06);border:1px solid rgba(212,132,90,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(212,132,90,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(212,132,90,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#D4845A;margin-bottom:12px;">Cultural heritage · Visual design</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">Freetown Village</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Designing a gamified digital experience to make Black history accessible and engaging.</p>
-        <span style="font-size:20px;color:rgba(12,12,12,.3);">&rarr;</span>
+    <div class="cs-more-grid">
+      <a href="freetown-village.html" class="cs-more-card" style="--nc:#D4845A;">
+        <div class="cs-more-tag">Cultural heritage · Visual design</div>
+        <div class="cs-more-title">A 40-year museum, invisible to Gen Z.</div>
+        <p class="cs-more-desc">Designing a gamified digital experience to make Black history accessible and engaging.</p>
       </a>
-      <a href="cliqueprize.html" style="display:block;text-decoration:none;color:inherit;background:rgba(125,26,46,.06);border:1px solid rgba(125,26,46,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(125,26,46,.35)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(125,26,46,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#C9547A;margin-bottom:12px;">B2B SaaS · Visual design</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">CliquePrize</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Small businesses deserved a page that spoke their language. We rebuilt it.</p>
-        <span style="font-size:20px;color:rgba(12,12,12,.3);">&rarr;</span>
+      <a href="cliqueprize.html" class="cs-more-card" style="--nc:#7D1A2E;">
+        <div class="cs-more-tag">B2B SaaS · Visual design</div>
+        <div class="cs-more-title">Redesigned and rewrote the landing page</div>
+        <p class="cs-more-desc">Redesigned and rewrote the landing page for SMBs to fit client expectations.</p>
       </a>
     </div>
   </div>
 
-</div><!-- /cs-content -->
+  </div><!-- /cs-main -->
+</div><!-- /cs-shell -->
 
-<!-- PHOTO LIGHTBOX (before scripts so init can bind) -->
+<!-- PHOTO LIGHTBOX (image-only, full bleed) -->
 <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo gallery">
   <button class="lb-close" id="lbClose" type="button" aria-label="Close gallery">&#x2715;</button>
   <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
@@ -1105,6 +1654,44 @@ nav > * { pointer-events: auto; }
   </div>
   <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
   <div class="lb-counter" id="lbCounter" aria-live="polite"></div>
+</div>
+
+<!-- SOLVE LIGHTBOX (playground split: carousel | how it works) -->
+<div class="solve-lightbox" id="solveLightbox" role="dialog" aria-modal="true" aria-label="Trailhead Solve">
+  <div class="solve-lb-media">
+    <div class="solve-lb-carousel" id="solveLbCarousel">
+      <img class="active" src="assets/salesforce/screenshots/Solution 1 carousel image 1.png" alt="Trailhead Solve – main interface" data-idx="0">
+      <img src="assets/salesforce/screenshots/Solution 1 carousel image 2.png" alt="Trailhead Solve – depth toggle" data-idx="1">
+      <img src="assets/salesforce/screenshots/Solution 1 carousel image 3.png" alt="Trailhead Solve – community escalation" data-idx="2">
+      <div class="solve-lb-dots" id="solveLbDots">
+        <button class="solve-lb-dot active" type="button" data-idx="0" aria-label="Show slide 1"></button>
+        <button class="solve-lb-dot" type="button" data-idx="1" aria-label="Show slide 2"></button>
+        <button class="solve-lb-dot" type="button" data-idx="2" aria-label="Show slide 3"></button>
+      </div>
+      <button class="solve-lb-btn solve-lb-prev" id="solveLbPrev" type="button" aria-label="Previous">&#8249;</button>
+      <button class="solve-lb-btn solve-lb-next" id="solveLbNext" type="button" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+  <div class="solve-lb-info">
+    <button class="solve-lb-close" id="solveLbClose" type="button" aria-label="Close">&#x2715;</button>
+    <div class="solve-lb-cat">Feature one</div>
+    <h2 class="solve-lb-title">Trailhead Solve</h2>
+    <div class="solve-lb-how-label">How it works</div>
+    <div class="solve-lb-steps" id="solveLbSteps">
+      <button class="solve-lb-step is-active" type="button" data-step="0">
+        <span class="step-badge">1</span>
+        <p class="step-txt"><strong>Type your problem in plain language.</strong> Get a structured, expert answer from Salesforce’s full knowledge base, calibrated to your certification level and current release.</p>
+      </button>
+      <button class="solve-lb-step" type="button" data-step="1">
+        <span class="step-badge">2</span>
+        <p class="step-txt"><strong>Adjust the depth toggle</strong> to Novice, Intermediate, or Professional. Never over-explained or underserved.</p>
+      </button>
+      <button class="solve-lb-step" type="button" data-step="2">
+        <span class="step-badge">3</span>
+        <p class="step-txt"><strong>Still stuck?</strong> Solve drafts a Trailblazer Community post, pre-filled and ready to publish. Expert help, inside the ecosystem.</p>
+      </button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1124,16 +1711,47 @@ document.querySelectorAll('.cs-reveal').forEach(function(el) {
   revealObs.observe(el);
 });
 
+/* Sticky TOC active state */
+(function() {
+  var links = document.querySelectorAll('#csToc a[data-toc], #csTocMobile a[data-toc]');
+  var ids = ['overview','context','research','insights','ideation','solution','decision','capstone','reflection'];
+  var sections = ids.map(function(id) { return document.getElementById(id); }).filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('data-toc') === id);
+    });
+  }
+
+  if (!sections.length) return;
+
+  function updateFromScroll() {
+    var marker = 140;
+    var current = sections[0].id;
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top;
+      if (top <= marker) current = sections[i].id;
+    }
+    setActive(current);
+  }
+
+  window.addEventListener('scroll', updateFromScroll, { passive: true });
+  window.addEventListener('resize', updateFromScroll);
+  updateFromScroll();
+})();
+
 /* Donut chart animation */
 (function() {
+  var CIRC = 2 * Math.PI * 34; // ~213.628
   function animateDonut(el, targetPct) {
+    var progress = el.querySelector('.donut-progress');
+    if (!progress) return;
     var current = 0;
-    var accent = '#0070D2', track = 'rgba(0,112,210,.12)';
     var duration = 900, fps = 60, steps = duration / (1000 / fps);
     var step = targetPct / steps;
     var interval = setInterval(function() {
       current = Math.min(current + step, targetPct);
-      el.style.background = 'conic-gradient(' + accent + ' 0% ' + current + '%, ' + track + ' ' + current + '% 100%)';
+      progress.style.strokeDashoffset = String(CIRC * (1 - current / 100));
       if (current >= targetPct) clearInterval(interval);
     }, 1000 / fps);
   }
@@ -1148,27 +1766,125 @@ document.querySelectorAll('.cs-reveal').forEach(function(el) {
   document.querySelectorAll('.donut-ring[data-pct]').forEach(function(el) { donutObs.observe(el); });
 })();
 
-/* Solve carousel */
+/* Solve carousel + how-it-works sync + expand lightbox */
 (function() {
   var track = document.getElementById('solveTrack');
-  var dots = document.querySelectorAll('.solve-dot');
+  var dots = document.querySelectorAll('#solveDots .solve-dot');
+  var inlineSteps = document.querySelectorAll('#solveHowSteps .how-step');
+  var carousel = document.getElementById('solveCarousel');
+  var lb = document.getElementById('solveLightbox');
+  var lbImgs = document.querySelectorAll('#solveLbCarousel img');
+  var lbDots = document.querySelectorAll('#solveLbDots .solve-lb-dot');
+  var lbSteps = document.querySelectorAll('#solveLbSteps .solve-lb-step');
+  if (!track || !lb) return;
+
   var current = 0;
   var total = 3;
+  var paused = false;
+  var timer = null;
+  var AUTO_MS = 4500;
 
-  function goTo(idx) {
-    current = (idx + total) % total;
-    track.style.transform = 'translateX(-' + (current * 100) + '%)';
-    dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+  function syncSteps(nodes, idx) {
+    nodes.forEach(function(el) {
+      el.classList.toggle('is-active', parseInt(el.dataset.step, 10) === idx);
+    });
   }
 
-  document.getElementById('solveNext').addEventListener('click', function() { goTo(current + 1); });
-  document.getElementById('solvePrev').addEventListener('click', function() { goTo(current - 1); });
+  function syncLb(idx) {
+    lbImgs.forEach(function(img, i) { img.classList.toggle('active', i === idx); });
+    lbDots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+    syncSteps(lbSteps, idx);
+  }
+
+  function goTo(idx) {
+    current = ((idx % total) + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    syncSteps(inlineSteps, current);
+    syncLb(current);
+  }
+
+  function pauseAuto() {
+    paused = true;
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function startAuto() {
+    if (paused) return;
+    if (timer) clearInterval(timer);
+    timer = setInterval(function() {
+      if (!paused) goTo(current + 1);
+    }, AUTO_MS);
+  }
+
+  function openLb(idx) {
+    if (typeof idx === 'number') goTo(idx);
+    else syncLb(current);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    startAuto();
+  }
+
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    startAuto();
+  }
+
+  function userGo(idx) {
+    pauseAuto();
+    goTo(idx);
+  }
+
+  document.getElementById('solveNext').addEventListener('click', function(e) {
+    e.stopPropagation(); userGo(current + 1);
+  });
+  document.getElementById('solvePrev').addEventListener('click', function(e) {
+    e.stopPropagation(); userGo(current - 1);
+  });
   dots.forEach(function(d) {
-    d.addEventListener('click', function() { goTo(parseInt(this.dataset.idx)); });
+    d.addEventListener('click', function(e) {
+      e.stopPropagation(); userGo(parseInt(this.dataset.idx, 10));
+    });
+  });
+  inlineSteps.forEach(function(step) {
+    step.addEventListener('click', function() {
+      userGo(parseInt(this.dataset.step, 10));
+    });
   });
 
-  /* Auto-advance every 3.5s */
-  setInterval(function() { goTo(current + 1); }, 3500);
+  carousel.addEventListener('click', function(e) {
+    if (e.target.closest('.solve-btn, .solve-dot')) return;
+    openLb(current);
+  });
+  carousel.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLb(current);
+    }
+  });
+
+  document.getElementById('solveLbClose').addEventListener('click', closeLb);
+  document.getElementById('solveLbPrev').addEventListener('click', function() { userGo(current - 1); });
+  document.getElementById('solveLbNext').addEventListener('click', function() { userGo(current + 1); });
+  lbDots.forEach(function(d) {
+    d.addEventListener('click', function() { userGo(parseInt(this.dataset.idx, 10)); });
+  });
+  lbSteps.forEach(function(step) {
+    step.addEventListener('click', function() { userGo(parseInt(this.dataset.step, 10)); });
+  });
+  lb.addEventListener('click', function(e) {
+    if (e.target === lb) closeLb();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') userGo(current - 1);
+    if (e.key === 'ArrowRight') userGo(current + 1);
+  });
+
+  goTo(0);
+  startAuto();
 })();
 
 /* ─── PHOTO LIGHTBOX ─── */
@@ -1313,10 +2029,9 @@ document.querySelectorAll('.cs-reveal').forEach(function(el) {
   <span>Made with love and energy drinks</span>
   <a href="work.html" style="color:inherit;text-decoration:none;">← Back to Work</a>
 </footer>
-</script>
 
-<script src="scripts/nav-pill.js" defer></script>
 </main>
+<script src="scripts/nav-pill.js" defer></script>
 <script src="scripts/a11y.js" defer></script>
 </body>
 </html>

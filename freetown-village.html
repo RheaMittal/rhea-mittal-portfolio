@@ -5,11 +5,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5F4F0">
-<title>Freetown Village, Rhea Mittal</title>
+<title>A 40-year museum, invisible to Gen Z. | Rhea Mittal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=textwidth2">
+<link rel="stylesheet" href="styles/case-study-shell.css?v=textwidth2">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -31,9 +32,11 @@ html { scroll-behavior: smooth; }
   --fv-bg: rgba(212,132,90,0.1);
   --fv-border: rgba(212,132,90,0.2);
   --white: #FFFFFF;
+  --cs-accent: #D4845A;
+  --cs-accent-bg: rgba(212,132,90,0.1);
 }
 
-body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.cs-page { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; -webkit-font-smoothing: antialiased; }
 
 
 
@@ -237,23 +240,32 @@ nav > * { pointer-events: auto; }
 .cs-hs-l { font-size: 11px; letter-spacing: 0.01em; text-transform: none; color: rgba(255,255,255,.3); margin-top: 4px; font-weight: 500; }
 
 /* ─── CONTENT LAYOUT ─── */
-.cs-content { max-width: 1000px; margin: 0 auto; padding: 0 56px 140px; }
 
 /* ─── OVERVIEW ─── */
 .cs-overview {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  margin: 56px 0 80px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 48px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 48px 0 72px;
+  background: transparent;
 }
-.cs-ov-cell { padding: 28px 32px; border-right: 1px solid var(--border); background: var(--white); }
+.cs-overview:has(> .cs-ov-cell:nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cs-ov-cell { padding: 0; border: none; background: transparent; }
 .cs-ov-cell:last-child { border-right: none; }
-.cs-ov-label { font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
-.cs-ov-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-
+.cs-ov-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 8px; line-height: 1.3;
+}
+.cs-ov-val { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
 /* ─── SECTION ─── */
 .cs-section { margin-bottom: 96px; }
 .cs-sec-label {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 16px;
   display: flex; align-items: center; gap: 12px;
 }
@@ -261,13 +273,13 @@ nav > * { pointer-events: auto; }
 .cs-sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .cs-sec-title {
   font-family: 'Lato', sans-serif; font-weight: 600;
-  font-size: clamp(28px, 3.9vw, 44px); line-height: 1.04; letter-spacing: 0; text-transform: none;
-  margin-bottom: 28px;
+  font-size: clamp(22px, 2.73vw, 34px); line-height: 1.15; letter-spacing: 0; text-transform: none;
+  margin-bottom: 28px; max-width: none; width: 100%;
 }
-.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: 720px; margin-bottom: 24px; }
+.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: none; width: 100%; margin-bottom: 24px; }
 .cs-body + .cs-body { margin-top: -8px; }
 /* ── EYEBROW: small muted all-caps subsection label ── */
-.cs-eyebrow { font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: rgba(12,12,12,0.42); margin: 36px 0 16px; }
+.cs-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(12,12,12,0.42); margin: 36px 0 16px; }
 .img-caption { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; text-align: center; letter-spacing: 0; }
 
 /* ─── SPLITS ─── */
@@ -301,20 +313,6 @@ nav > * { pointer-events: auto; }
 .impact-l { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
 .in-fv { color: var(--fv); }
 
-/* ─── QUOTE ─── */
-.cs-quote {
-  border-radius: 20px; padding: 44px 52px; margin: 40px 0;
-  position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.06);
-}
-.cs-quote.dark { background: #0A0A0A; }
-.cs-quote::before {
-  content: '"'; position: absolute; top: -30px; left: 32px;
-  font-family: 'Lato', sans-serif; font-size: 156px;
-  color: rgba(255,255,255,.03); line-height: 1; pointer-events: none;
-}
-.cs-quote-text { font-family: 'Lato', sans-serif; font-size: 20px; line-height: 1.55; color: rgba(255,255,255,.85); position: relative; margin-bottom: 16px; font-style: normal; }
-.cs-quote-attr { font-size: 13px; color: rgba(255,255,255,.3); position: relative; }
-
 /* ─── DIVIDER ─── */
 .divider { height: 1px; background: var(--border); margin: 48px 0; }
 
@@ -341,18 +339,6 @@ nav > * { pointer-events: auto; }
 .cs-hero-video { aspect-ratio: 16 / 9; background: rgba(0,0,0,.2); }
 .vid-zoom.vid-expanded { width: 100% !important; border-radius: 10px !important; }
 
-/* ─── FOOTER CTA ─── */
-.cs-footer { border-radius: 22px; overflow: hidden; margin-top: 80px; border: 1px solid var(--border); }
-.cs-footer-inner { padding: 64px 56px; text-align: center; position: relative; }
-.cs-footer.fv-foot { background: #3D1A0A; }
-.cs-footer-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 41px; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 12px; }
-.cs-footer-sub { color: rgba(255,255,255,.4); font-size: 16px; margin-bottom: 32px; }
-.cs-footer-btns { display: flex; gap: 12px; justify-content: center; }
-.fb-primary { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,.35); color: #fff; display:inline-flex; align-items:center; gap:8px; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
-.fb-primary:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
-.fb-ghost { display:inline-flex; align-items:center; gap:8px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.65); background: transparent; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .2s, color .2s; }
-.fb-ghost:hover { border-color: rgba(255,255,255,.5); color: rgba(255,255,255,.9); }
-
 /* ─── RESPONSIVE ─── */
 @media(max-width:900px) {
   nav { padding: 16px 24px; display: flex; justify-content: space-between; }
@@ -361,25 +347,17 @@ nav > * { pointer-events: auto; }
   .nav-cta { display: none; }
   .nav-burger { display: flex; }
   .cs-hero-band { padding-top: 112px; padding-left: 20px; padding-right: 20px; padding-bottom: 64px; }
-  .cs-content { padding: 0 20px 100px; }
-  .cs-overview { grid-template-columns: 1fr 1fr; }
-  .cs-ov-cell:nth-child(2) { border-right: none; }
-  .cs-ov-cell:nth-child(3) { border-top: 1px solid var(--border); }
-  .cs-ov-cell:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .cs-overview { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .cards-g3 { grid-template-columns: 1fr 1fr; }
   .cards-g2 { grid-template-columns: 1fr; }
   .impact-row { grid-template-columns: 1fr 1fr; }
-  .cs-footer-inner { padding: 40px 24px; }
-  .cs-footer-title { font-size: 28px; }
   .sec-split { grid-template-columns: 1fr; gap: 28px; }
 }
 @media(max-width:600px) {
   .cards-g3 { grid-template-columns: 1fr; }
   .cs-hero-stats { flex-direction: column; width: 100%; border: none; gap: 0; }
   .cs-hs { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); padding: 20px 0; }
-  .cs-overview { grid-template-columns: 1fr; }
-  .cs-ov-cell { border-right: none !important; border-top: 1px solid var(--border); }
-  .cs-ov-cell:first-child { border-top: none; }
+  .cs-overview { grid-template-columns: 1fr; gap: 24px; }
   .cs-hero-kicker { justify-content: center; }
 }
 
@@ -405,7 +383,7 @@ nav > * { pointer-events: auto; }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
-<body>
+<body class="cs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
@@ -440,70 +418,99 @@ nav > * { pointer-events: auto; }
   <div class="cs-hero-inner">
     <div class="cs-hero-kicker">UX research &amp; visual design · Freetown Village · 2024</div>
     <h1 class="cs-hero-h1">A 40-year museum,<br>invisible to Gen Z.</h1>
-    <p class="cs-hero-desc">A 40-year-old living history museum was invisible to the generation it needed most. We researched why, then designed the platform to fix it.</p>
+    <p class="cs-hero-desc">Freetown Village has told Indiana’s Black history through live performance for four decades. Our team had two months to learn why young audiences stayed away, then prototype a digital platform they might actually return to.</p>
     <video class="cs-hero-video vid-zoom lazy-vid" aria-label="Freetown Village platform hero walkthrough" loop muted playsinline style="width:65%;border-radius:20px;display:block;margin:36px auto 0;box-shadow:0 24px 64px rgba(0,0,0,.5);" preload="none" data-src="assets/Freetown village/Landing Page_hero.mp4" poster="assets/posters/landing-page-hero.jpg"></video>
   </div>
 </div>
 
-<!-- CONTENT -->
-<div class="cs-content">
+<!-- MAIN CONTENT SHELL -->
+<div class="cs-shell">
 
-  <!-- OVERVIEW META -->
-  <div class="cs-overview cs-reveal">
+  <aside class="cs-toc" aria-label="On this page" id="csToc">
+    <div class="cs-toc-label">On this page</div>
+    <a href="#overview" data-toc="overview">Overview</a>
+    <a href="#problem" data-toc="problem">Problem</a>
+    <a href="#goal" data-toc="goal">The goal</a>
+    <a href="#research" data-toc="research">Research</a>
+    <a href="#ideation" data-toc="ideation">Ideation</a>
+    <a href="#prototype" data-toc="prototype">Lo-fi prototype</a>
+    <a href="#testing" data-toc="testing">Testing</a>
+    <a href="#solution" data-toc="solution">Solution</a>
+    <a href="#strategy" data-toc="strategy">Business strategy</a>
+    <a href="#impact" data-toc="impact">Impact</a>
+    <a href="#reflection" data-toc="reflection">Reflection</a>
+  </aside>
+
+  <div class="cs-main">
+
+  <div class="cs-section cs-reveal" id="overview">
+  <div class="cs-overview">
     <div class="cs-ov-cell"><div class="cs-ov-label">My role</div><div class="cs-ov-val">UX Researcher · Prototype Lead · Component Library</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Team</div><div class="cs-ov-val">4 Product Designers</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Timeline</div><div class="cs-ov-val">2 months, 2024</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Methods</div><div class="cs-ov-val">User Interviews, HMW Framing, Crazy 8s, Think-aloud Testing</div></div>
   </div>
 
-  <!-- VISUAL PROCESS STRIP -->
-  <div style="margin-bottom:80px;" class="cs-reveal reveal-d2">
-    <div style="padding:36px 0 40px;border-bottom:1px solid var(--border);">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);margin-bottom:24px;">How we went from an invisible institution to a validated platform concept</div>
-      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;">
-        <div style="padding:24px 16px;text-align:center;border-right:1px solid var(--border);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></div>
-          <div style="font-size:12px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Brief</div>
-          <div style="font-size:11px;color:rgba(12,12,12,0.62);line-height:1.5;">40-year museum. Audience stuck at age 40+. Zero Gen Z reach.</div>
+    <div class="cs-onemin">
+      <div class="cs-onemin-label">Project at a glance</div>
+      <div class="cs-onemin-grid">
+        <div>
+          <div class="cs-onemin-item-label">Problem</div>
+          <p class="cs-onemin-item-body">A 40-year Indiana museum with strong in-person storytelling had almost no reach with Gen Z, who wanted cultural grounding but not static institutional sites.</p>
         </div>
-        <div style="padding:24px 16px;text-align:center;border-right:1px solid var(--border);background:var(--white);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z"/></svg></div>
-          <div style="font-size:12px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Research</div>
-          <div style="font-size:11px;color:rgba(12,12,12,0.62);line-height:1.5;">4 interviews + secondary data. 3 critical stats surfaced.</div>
+        <div>
+          <div class="cs-onemin-item-label">Approach</div>
+          <p class="cs-onemin-item-body">Four interviews, secondary research, HMW reframing, Crazy 8s ideation, lo-fi Figma prototype, and think-aloud testing with fixes before hi-fi.</p>
         </div>
-        <div style="padding:24px 16px;text-align:center;border-right:1px solid var(--border);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path d="M12 .75a8.25 8.25 0 0 0-4.135 15.39c.686.398 1.115 1.008 1.134 1.623a.75.75 0 0 0 .577.706c.352.083.71.148 1.074.195.323.041.6-.218.6-.544v-4.661a6.714 6.714 0 0 1-.937-.171.75.75 0 1 1 .374-1.453 5.261 5.261 0 0 0 2.626 0 .75.75 0 1 1 .374 1.452 6.712 6.712 0 0 1-.937.172v4.66c0 .327.277.586.6.545.364-.047.722-.112 1.074-.195a.75.75 0 0 0 .577-.706c.02-.615.448-1.225 1.134-1.623A8.25 8.25 0 0 0 12 .75Z"/></svg></div>
-          <div style="font-size:12px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Reframe</div>
-          <div style="font-size:11px;color:rgba(12,12,12,0.62);line-height:1.5;">“Not looking for content. Looking for belonging.”</div>
+        <div>
+          <div class="cs-onemin-item-label">Outcome</div>
+          <p class="cs-onemin-item-body">88% of testers would recommend the platform concept; delivered as a validated prototype with pricing, tech stack, and phased nonprofit build plan.</p>
         </div>
-        <div style="padding:24px 16px;text-align:center;border-right:1px solid var(--border);background:var(--white);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"/></svg></div>
-          <div style="font-size:12px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Ideate</div>
-          <div style="font-size:11px;color:rgba(12,12,12,0.62);line-height:1.5;">Crazy 8s → 3 core features shaped around Trust, Interaction, Community.</div>
+      </div>
+    </div>
+
+    <p class="cs-body" style="margin-bottom:8px;">How the work moved</p>
+    <div class="cs-process">
+      <div class="cs-process-step">
+        <div class="cs-process-num">01</div>
+        <div>
+          <div class="cs-process-label">Research</div>
+          <div class="cs-process-sub">Interviews + secondary data, belonging reframe</div>
         </div>
-        <div style="padding:24px 16px;text-align:center;border-right:1px solid var(--border);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 3.798v5.02a3 3 0 0 1-.879 2.121l-2.377 2.377a9.845 9.845 0 0 1 5.091 1.013 8.315 8.315 0 0 0 5.713.636l.285-.071-3.954-3.955a3 3 0 0 1-.879-2.121v-5.02a23.614 23.614 0 0 0-3 0Zm4.5.138a.75.75 0 0 0 .093-1.495A24.837 24.837 0 0 0 12 2.25a24.837 24.837 0 0 0-3.093.191A.75.75 0 0 0 9 3.936v4.882a1.5 1.5 0 0 1-.44 1.06l-6.293 6.294c-1.62 1.621-.903 4.475 1.471 4.88 2.686.46 5.447.698 8.262.698 2.816 0 5.576-.239 8.262-.697 2.373-.406 3.092-3.26 1.47-4.881L15.44 9.879A1.5 1.5 0 0 1 15 8.818V4.936Z"/></svg></div>
-          <div style="font-size:12px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Test</div>
-          <div style="font-size:11px;color:rgba(12,12,12,0.62);line-height:1.5;">Think-aloud sessions. 3 failures found, all fixed before final design.</div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">02</div>
+        <div>
+          <div class="cs-process-label">Ideate</div>
+          <div class="cs-process-sub">Crazy 8s, three features tied to trust needs</div>
         </div>
-        <div style="padding:24px 16px;text-align:center;background:var(--fv-bg);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z"/></svg></div>
-          <div style="font-size:12px;font-weight: 600;color:var(--fv);margin-bottom:8px;">Validate</div>
-          <div style="font-size:11px;color:rgba(12,12,12,0.62);line-height:1.5;">Tech + business model assessed. Phased approach proposed.</div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">03</div>
+        <div>
+          <div class="cs-process-label">Prototype</div>
+          <div class="cs-process-sub">Lo-fi Figma flows + component patterns</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">04</div>
+        <div>
+          <div class="cs-process-label">Validate</div>
+          <div class="cs-process-sub">Think-aloud testing · 88% would recommend</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 01 PROBLEM -->
-  <div class="cs-section cs-reveal" style="margin-top:80px;">
+  <div class="cs-section cs-reveal" id="problem">
     <div class="cs-sec-label"><span class="n">01</span> Problem</div>
-    <h2 class="cs-sec-title">They’re not looking for content.<br>They’re looking for belonging.</h2>
+    <h2 class="cs-sec-title">Young audiences wanted belonging, not another brochure</h2>
 
     <div class="sec-split">
       <div class="sec-split-left">
-        <p class="sec-split-body">Freetown Village has been telling the story of 19th-century Black Indiana for 40 years, through live performances, historical reenactments, and community events. But their audience had aged with them. The organization was effectively invisible to young Black Americans: the exact generation that has the most at stake in finding cultural grounding.</p>
-        <p class="sec-split-body">The brief was vague: “help us reach younger audiences digitally.” Our job was to understand why the gap existed before we designed anything to close it.</p>
+        <p class="sec-split-body">Freetown Village has shared 19th-century Black Indiana through performances, reenactments, and community events for 40 years. I watched their core audience age with them. Young Black Americans in Indianapolis barely knew the institution existed, even though many told us they were hungry for cultural grounding.</p>
+        <p class="sec-split-body">The client brief was open-ended: reach younger audiences online. As research lead, my first job was to learn why the gap was there before we drew a single screen.</p>
       </div>
       <div class="sec-split-right">
         <figure style="margin:0;">
@@ -512,57 +519,48 @@ nav > * { pointer-events: auto; }
       </div>
     </div>
 
-    <!-- Stats callout -->
-    <div style="margin-top:36px;background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:20px;padding:32px 36px 28px;">
-      <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:20px;">What the data told us · Secondary research</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
-        <div style="background:#fff;border-radius:14px;padding:24px 24px;border:1px solid var(--border);">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;letter-spacing: 0;color:var(--fv);line-height:1;margin-bottom:8px;">79%</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">of African American teens want to learn how slavery’s legacy still affects them today</p>
-        </div>
-        <div style="background:#fff;border-radius:14px;padding:24px 24px;border:1px solid var(--border);">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;letter-spacing: 0;color:var(--fv);line-height:1;margin-bottom:8px;">76%</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">have already talked with relatives about family ancestry, the appetite for connection is real</p>
-        </div>
-        <div style="background:#fff;border-radius:14px;padding:24px 24px;border:1px solid var(--border);">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;letter-spacing: 0;color:var(--fv);line-height:1;margin-bottom:8px;">18%</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">only trust social media for accurate historical information. They want institutional credibility.</p>
-        </div>
+  <!-- Stats from secondary research -->
+    <p class="cs-eyebrow" style="margin-top:36px;">What the data told us · Secondary research</p>
+    <div class="cs-eval" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(28px,3vw,37px);color:var(--cs-accent);margin-bottom:8px;">79%</div>
+        <p class="cs-eval-body">of African American teens want to learn how slavery’s legacy still affects them today</p>
+      </div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(28px,3vw,37px);color:var(--cs-accent);margin-bottom:8px;">76%</div>
+        <p class="cs-eval-body">have already talked with relatives about family ancestry. The appetite for connection is real.</p>
+      </div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(28px,3vw,37px);color:var(--cs-accent);margin-bottom:8px;">18%</div>
+        <p class="cs-eval-body">only trust social media for accurate historical information. They want institutional credibility.</p>
       </div>
     </div>
   </div>
 
   <!-- GOAL -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="goal">
     <div class="cs-sec-label">The goal</div>
-    <h2 class="cs-sec-title">Design for belonging, not just awareness.</h2>
+    <h2 class="cs-sec-title">Design for belonging, not a one-time visit</h2>
 
-    <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:20px;padding:36px 40px;">
-      <!-- Goal label + statement -->
-      <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:16px;">Goal</div>
-      <p style="font-size:clamp(18px,2.2vw,22px);font-weight:600;color:var(--ink);line-height:1.5;margin:0 0 36px;">Build a digital platform that turns Freetown Village’s 40 years of storytelling into an interactive, community-driven experience Gen Z actually wants to return to.</p>
-      <!-- Divider -->
-      <div style="height:1px;background:rgba(212,132,90,0.2);margin-bottom:32px;"></div>
-      <!-- Two columns -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
-        <div>
-          <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:12px;">The tension</div>
-          <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Gen Z actively seeks Black history and cultural connection. But static institutional websites don’t match how they engage. The format was the barrier.</p>
-        </div>
-        <div>
-          <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:12px;">The constraint</div>
-          <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Prototype-ready and developer-handoff-complete within 2 months. No existing design system to build from. Every decision needed research backing and usability testing before it was finalised.</p>
-        </div>
+    <p class="cs-body">Turn 40 years of Freetown storytelling into something interactive and community-driven that Gen Z might come back to, not just browse once.</p>
+    <div class="sol-feat-meta" style="margin-bottom:0;">
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">The tension</div>
+        <p class="sol-feat-meta-v">Gen Z actively seeks Black history and cultural connection. But static institutional websites don’t match how they engage. The format was the barrier.</p>
+      </div>
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">Constraint</div>
+        <p class="sol-feat-meta-v">Prototype-ready and developer-handoff-complete within 2 months. No existing design system to build from. Every decision needed research backing and usability testing before it was finalised.</p>
       </div>
     </div>
   </div>
 
   <!-- 02 RESEARCH -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="research">
     <div class="cs-sec-label"><span class="n">02</span> Research</div>
-    <h2 class="cs-sec-title">Four conversations. Three core needs.</h2>
+    <h2 class="cs-sec-title">Four interviews, three needs I kept seeing</h2>
 
-    <p class="cs-body">As research lead, I conducted 4 user interviews with community members aged 23–35, the segment Freetown Village had never meaningfully reached. Rather than asking “what features do you want,” the interviews explored how they currently engage with culture, what makes them trust a source, and what they wish existed. Three themes emerged consistently across every conversation.</p>
+    <p class="cs-body">I interviewed four community members aged 23 to 35, the audience Freetown had barely reached. I skipped feature wishlists and asked how they find culture today, what makes a source trustworthy, and what feels missing. Trust, interactivity, and community showed up in every conversation.</p>
 
     <!-- Jordan persona -->
     <div style="margin:36px 0;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px 40px;display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start;">
@@ -588,36 +586,37 @@ nav > * { pointer-events: auto; }
       </div>
       <div>
         <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--muted);margin-bottom:20px;">3 needs identified across all interviews</div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:14px;padding:20px 24px;">
-            <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Trust</div>
-            <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Credible sources in a landscape of misinformation. Gen Z doesn’t want to learn from content farms, they want institutional credibility.</p>
+        <div class="cs-loop" style="margin:0;">
+          <div class="cs-loop-step">
+            <div class="cs-loop-num">01</div>
+            <div class="cs-loop-label">Trust</div>
+            <p class="cs-loop-body">Credible sources in a landscape of misinformation. Gen Z doesn’t want to learn from content farms, they want institutional credibility.</p>
           </div>
-          <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:14px;padding:20px 24px;">
-            <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Interactivity</div>
-            <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Active participation. They’d experienced Freetown Village in person and the “fourth wall break” is what makes it memorable.</p>
+          <div class="cs-loop-step">
+            <div class="cs-loop-num">02</div>
+            <div class="cs-loop-label">Interactivity</div>
+            <p class="cs-loop-body">Active participation. They’d experienced Freetown Village in person and the “fourth wall break” is what makes it memorable.</p>
           </div>
-          <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:14px;padding:20px 24px;">
-            <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Community</div>
-            <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Connection with others on the same journey. Cultural learning felt isolating alone; shared with others it became identity-building.</p>
+          <div class="cs-loop-step">
+            <div class="cs-loop-num">03</div>
+            <div class="cs-loop-label">Community</div>
+            <p class="cs-loop-body">Connection with others on the same journey. Cultural learning felt isolating alone; shared with others it became identity-building.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- HMW -->
-    <div style="margin-top:36px;background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:20px;padding:36px 40px;">
-      <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:16px;">How might we</div>
-      <p style="font-family:'Lato',sans-serif;font-size:clamp(14px, 1.87vw, 19px);line-height:1.65;color:var(--ink);margin:0;">Help <mark style="background:rgba(212,132,90,0.25);color:#6B2D0F;border-radius:4px;padding:1px 4px;font-style:normal;">young digitally active learners</mark> connect with <mark style="background:rgba(212,132,90,0.25);color:#6B2D0F;border-radius:4px;padding:1px 4px;font-style:normal;">trustworthy and interactive experiences,</mark> so they feel more grounded in their <mark style="background:rgba(212,132,90,0.25);color:#6B2D0F;border-radius:4px;padding:1px 4px;font-style:normal;">historical roots?</mark></p>
+    <div class="cs-hmw" style="margin-top:36px;">
+      <p class="cs-hmw-text">How might we help <span>young digitally active learners</span> connect with <span>trustworthy and interactive experiences,</span> so they feel more grounded in their <span>historical roots?</span></p>
     </div>
   </div>
 
   <!-- 03 IDEATION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="ideation">
     <div class="cs-sec-label"><span class="n">03</span> Ideation</div>
-    <h2 class="cs-sec-title">From insight to concept in three moves.</h2>
+    <h2 class="cs-sec-title">Ideation with trust, interactivity, and community as guardrails</h2>
 
-    <p class="cs-body">With Trust, Interactivity, and Community as our constraints, we ran Crazy 8s and rapid brainstorming to explore how to digitize what made Freetown Village’s in-person experience powerful.</p>
+    <p class="cs-body">We used Crazy 8s and fast brainstorming to ask how Freetown’s in-person magic, especially the “fourth wall break,” could live online without feeling like a static archive.</p>
 
     <p class="cs-eyebrow">Three key questions framed the ideation:</p>
 
@@ -658,7 +657,7 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 04 LO-FI PROTOTYPE -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="prototype">
     <div class="cs-sec-label"><span class="n">04</span> Lo-fi prototype</div>
     <h2 class="cs-sec-title">From Crazy 8s to a testable prototype in Figma.</h2>
 
@@ -671,41 +670,39 @@ nav > * { pointer-events: auto; }
       <figcaption class="img-caption">Low-fidelity prototype built in Figma</figcaption>
     </figure>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px;">
-      <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:14px;padding:20px 24px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Flow 01</div>
-        <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Joining and participating in a live watch party with real-time community chat.</p>
+    <div class="cs-loop" style="margin:8px 0 0;">
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">01</div>
+        <div class="cs-loop-label">Flow 01</div>
+        <p class="cs-loop-body">Joining and participating in a live watch party with real-time community chat.</p>
       </div>
-      <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:14px;padding:20px 24px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Flow 02</div>
-        <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Earning points through participation and unlocking artifacts in the Museum of Memorabilia.</p>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">02</div>
+        <div class="cs-loop-label">Flow 02</div>
+        <p class="cs-loop-body">Earning points through participation and unlocking artifacts in the Museum of Memorabilia.</p>
       </div>
-      <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:14px;padding:20px 24px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Flow 03</div>
-        <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Navigating and posting within moderated community chat threads.</p>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">03</div>
+        <div class="cs-loop-label">Flow 03</div>
+        <p class="cs-loop-body">Navigating and posting within moderated community chat threads.</p>
       </div>
     </div>
 
-    <!-- Points economy — concept developed at lo-fi stage -->
-    <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:20px;padding:36px 40px;margin-top:32px;">
-      <p class="cs-eyebrow" style="margin:0 0 12px;">A concept we built into the lo-fi: the points economy</p>
-      <h3 style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(17px, 2.34vw, 23px);text-transform: none;letter-spacing: 0;color:var(--ink);margin:0 0 28px;">Participation earns you currency. Currency you can use to build your virtual museum with.</h3>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
-        <div style="background:#fff;border:1px solid var(--fv-border);border-radius:16px;padding:24px 24px;">
-          <div style="margin-bottom:16px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 6.375c0-1.036.84-1.875 1.875-1.875h17.25c1.035 0 1.875.84 1.875 1.875v3.026a.75.75 0 0 1-.375.65 2.249 2.249 0 0 0 0 3.898.75.75 0 0 1 .375.65v3.026c0 1.035-.84 1.875-1.875 1.875H3.375A1.875 1.875 0 0 1 1.5 17.625v-3.026a.75.75 0 0 1 .374-.65 2.249 2.249 0 0 0 0-3.898.75.75 0 0 1-.374-.65V6.375Z"/></svg></div>
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Earn</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Points are earned through participation: attending live watch parties, engaging in community chats, and completing cultural challenges.</p>
+    <div class="cs-takeaway">
+      <div class="cs-takeaway-eyebrow">A concept we built into the lo-fi: the points economy</div>
+      <h3 class="cs-takeaway-title">Participation earns you currency. Currency you can use to build your virtual museum with.</h3>
+      <div class="cs-eval" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <div class="cs-eval-item">
+          <div class="cs-eval-kicker">Earn</div>
+          <p class="cs-eval-body">Points are earned through participation: attending live watch parties, engaging in community chats, and completing cultural challenges.</p>
         </div>
-        <div style="background:#fff;border:1px solid var(--fv-border);border-radius:16px;padding:24px 24px;">
-          <div style="margin-bottom:16px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg></div>
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Spend</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Points unlock historical artifacts in your personal museum and can be redeemed for exclusive Freetown Village merch.</p>
+        <div class="cs-eval-item">
+          <div class="cs-eval-kicker">Spend</div>
+          <p class="cs-eval-body">Points unlock historical artifacts in your personal museum and can be redeemed for exclusive Freetown Village merch.</p>
         </div>
-        <div style="background:#fff;border:1px solid var(--fv-border);border-radius:16px;padding:24px 24px;">
-          <div style="margin-bottom:16px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path d="M12 7.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"/><path d="M1.5 4.875C1.5 3.839 2.34 3 3.375 3h17.25c1.035 0 1.875.84 1.875 1.875v9.75c0 1.036-.84 1.875-1.875 1.875H3.375A1.875 1.875 0 0 1 1.5 14.625v-9.75ZM8.25 9.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM18.75 9a.75.75 0 0 0-.75.75v.008c0 .414.336.75.75.75h.008a.75.75 0 0 0 .75-.75V9.75a.75.75 0 0 0-.75-.75h-.008ZM4.5 9.75A.75.75 0 0 1 5.25 9h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H5.25a.75.75 0 0 1-.75-.75V9.75Z"/></svg></div>
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--fv);margin-bottom:8px;">Buy</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">Users can also purchase coins directly to fast-track access to artifacts and merch. A revenue stream that keeps the platform sustainable for a nonprofit.</p>
+        <div class="cs-eval-item">
+          <div class="cs-eval-kicker">Buy</div>
+          <p class="cs-eval-body">Users can also purchase coins directly to fast-track access to artifacts and merch. A revenue stream that keeps the platform sustainable for a nonprofit.</p>
         </div>
       </div>
     </div>
@@ -713,55 +710,48 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 05 TESTING, the setback moment -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="testing">
     <div class="cs-sec-label"><span class="n">05</span> Testing</div>
-    <h2 class="cs-sec-title">We built a community feature.<br>Users told us it could become a weapon.</h2>
+    <h2 class="cs-sec-title">Testing surfaced excitement and three hard failures</h2>
 
-    <p class="cs-body">We ran think-aloud usability testing on a low-fidelity Figma prototype with 4 participants. As research lead, observations and notes were captured across three tasks: joining a live watch party, earning and spending points, and using community chat threads. Two things happened, 88% said they’d recommend it. And three things broke.</p>
+    <p class="cs-body">I ran think-aloud tests on our lo-fi Figma prototype with four participants across watch parties, the points system, and community chat. 88% said they’d recommend the concept. Participants also flagged three problems we had to fix before hi-fi.</p>
 
     <figure style="margin:32px 0 0;">
       <img src="assets/ABC Company/Working with my team.jpg" alt="Team during usability testing session" style="width:100%;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.08);" width="1800" height="1049" loading="lazy" decoding="async">
       <figcaption class="img-caption">Analysing feedback from think aloud sessions with my team</figcaption>
     </figure>
 
-    <!-- Three failures -->
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:32px 0 36px;">
-      <div style="border:1px solid rgba(212,132,90,.3);background:rgba(212,132,90,.08);border-radius:16px;padding:24px 24px;">
-        <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:12px;">Failure 01</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:14px;text-transform: none;margin-bottom:8px;">Safety in the community</div>
-        <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0 0 12px;">“People say terrible things.” Multiple participants expressed real concern that an unmoderated community space could replicate the exact online toxicity they were trying to escape.</p>
-        <div style="height:1px;background:rgba(212,132,90,.2);margin:12px 0;"></div>
-        <div style="font-size:11px;font-weight:600;color:#2E7D32;text-transform: none;letter-spacing: 0.01em;margin-bottom:8px;">→ Fix</div>
-        <p style="font-size:12px;color:rgba(12,12,12,0.62);line-height:1.55;margin:0;">Moderated chat, private party options, visible safety indicators.</p>
+    <div class="cs-loop" style="margin:32px 0;">
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">01</div>
+        <div class="cs-loop-label">Safety in the community</div>
+        <p class="cs-loop-body">“People say terrible things.” Participants worried an unmoderated space could replicate online toxicity. <strong>Fix:</strong> moderated chat, private party options, visible safety indicators.</p>
       </div>
-      <div style="border:1px solid rgba(212,132,90,.3);background:rgba(212,132,90,.08);border-radius:16px;padding:24px 24px;">
-        <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:12px;">Failure 02</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:14px;text-transform: none;margin-bottom:8px;">Unclear point system</div>
-        <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0 0 12px;">“I wasn’t sure where they came from.” Participants couldn’t connect earning points to the cultural archive, the gamification felt arbitrary without context.</p>
-        <div style="height:1px;background:rgba(212,132,90,.2);margin:12px 0;"></div>
-        <div style="font-size:11px;font-weight:600;color:#2E7D32;text-transform: none;letter-spacing: 0.01em;margin-bottom:8px;">→ Fix</div>
-        <p style="font-size:12px;color:rgba(12,12,12,0.62);line-height:1.55;margin:0;">Explicit onboarding explaining the point system. Visible balance tracking. Cultural framing: “Your Cultural Journey.”</p>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">02</div>
+        <div class="cs-loop-label">Unclear point system</div>
+        <p class="cs-loop-body">“I wasn’t sure where they came from.” Gamification felt arbitrary without cultural context. <strong>Fix:</strong> explicit onboarding, visible balance tracking, “Your Cultural Journey” framing.</p>
       </div>
-      <div style="border:1px solid rgba(212,132,90,.3);background:rgba(212,132,90,.08);border-radius:16px;padding:24px 24px;">
-        <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--fv);margin-bottom:12px;">Failure 03</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:14px;text-transform: none;margin-bottom:8px;">Intrusive quiz pop-ups</div>
-        <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0 0 12px;">“Pop-up blocks the live play.” Quizzes appearing mid-performance broke the immersion at exactly the wrong moment, frustrating the users most engaged with the content.</p>
-        <div style="height:1px;background:rgba(212,132,90,.2);margin:12px 0;"></div>
-        <div style="font-size:11px;font-weight:600;color:#2E7D32;text-transform: none;letter-spacing: 0.01em;margin-bottom:8px;">→ Fix</div>
-        <p style="font-size:12px;color:rgba(12,12,12,0.62);line-height:1.55;margin:0;">5-second countdown timers. Quizzes repositioned to side panels with a skip option.</p>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">03</div>
+        <div class="cs-loop-label">Intrusive quiz pop-ups</div>
+        <p class="cs-loop-body">“Pop-up blocks the live play.” Quizzes mid-performance broke immersion. <strong>Fix:</strong> 5-second countdown timers, quizzes in side panels with skip.</p>
       </div>
     </div>
 
-    <div style="background:var(--fv-bg);border:1px solid var(--fv-border);border-radius:16px;padding:24px 28px;">
-      <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(17px, 2.34vw, 23px);text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:12px;">88% would recommend the experience.</div>
-      <p style="font-size:14px;color:rgba(12,12,12,0.62);line-height:1.7;margin:0;">7 out of 8 interview participants said they would recommend the platform to a friend interested in Black history and culture. Alongside the failures, this was the most important signal. The concept resonated. The execution needed tightening, and now we knew exactly where.</p>
+    <div class="cs-eval" style="margin:0;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-kicker">Validation signal</div>
+        <div class="cs-eval-title">88% would recommend the experience.</div>
+        <p class="cs-eval-body">7 out of 8 interview participants said they would recommend the platform to a friend interested in Black history and culture. The concept resonated. The execution needed tightening, and now we knew exactly where.</p>
+      </div>
     </div>
   </div>
 
   <!-- 05 SOLUTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="solution">
     <div class="cs-sec-label"><span class="n">06</span> Solution</div>
-    <h2 class="cs-sec-title">Three features. One system.</h2>
+    <h2 class="cs-sec-title">The three features we took forward</h2>
 
     <p class="cs-body">We built the prototypes and component library in Figma, establishing visual consistency across all three features so the product felt like one cohesive experience. Each component was designed to scale as the platform grew.</p>
 
@@ -798,11 +788,11 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 06 BUSINESS STRATEGY -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="strategy">
     <div class="cs-sec-label"><span class="n">07</span> Business strategy</div>
-    <h2 class="cs-sec-title">A vision that had to be buildable.</h2>
+    <h2 class="cs-sec-title">Making sure the concept could ship as a nonprofit</h2>
 
-    <p class="cs-body">Most UX projects stop at validated prototypes. We knew Freetown Village is a nonprofit, if the technical or financial model wasn’t viable, even the best design would stay theoretical. So we stress-tested it.</p>
+    <p class="cs-body">Freetown is a nonprofit with a small technical bench. I wanted our prototype paired with a stack and pricing model that could actually be maintained, not just look good in Figma.</p>
 
     <p class="cs-eyebrow">Pricing tiers we designed</p>
 
@@ -824,7 +814,7 @@ nav > * { pointer-events: auto; }
         </ul>
       </div>
 
-      <!-- $6.99 tier — Jordan's tier -->
+      <!-- $6.99 tier: Jordan's tier -->
       <div style="background:var(--fv-bg);border:2px solid var(--fv);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;position:relative;">
         <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--fv);color:#fff;font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;padding:4px 12px;border-radius:20px;white-space:nowrap;">Jordan’s projected tier</div>
         <div>
@@ -898,7 +888,7 @@ nav > * { pointer-events: auto; }
           </div>
           <div style="display:flex;gap:12px;align-items:flex-start;">
             <span style="font-size:16px;flex-shrink:0;">✓</span>
-            <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;"><strong style="color:var(--ink);">Mobile-first</strong>, the primary access point for the 23–35 demographic.</p>
+            <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;"><strong style="color:var(--ink);">Mobile-first</strong>, the primary access point for the 23 to 35 demographic.</p>
           </div>
           <div style="display:flex;gap:12px;align-items:flex-start;">
             <span style="font-size:16px;flex-shrink:0;">✓</span>
@@ -910,10 +900,10 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 07 IMPACT -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="impact">
     <div class="cs-sec-label"><span class="n">08</span> Impact</div>
-    <h2 class="cs-sec-title">Validated. Designed. Ready to build.</h2>
-    <p class="cs-body">This was a conceptual project, the platform hasn’t launched yet. But the research and validation metrics tell a clear story about whether the concept has legs.</p>
+    <h2 class="cs-sec-title">Validation before launch</h2>
+    <p class="cs-body">The platform has not gone live yet. These numbers come from research and usability testing, and they were what we used to pitch the phased build to the team.</p>
 
     <div class="impact-row">
       <div class="impact-card">
@@ -933,68 +923,57 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 08 REFLECTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="reflection">
     <div class="cs-sec-label"><span class="n">09</span> Reflection</div>
     <h2 class="cs-sec-title">What I took away.</h2>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 28px;">
-        <div style="margin-bottom:20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.705-3.079Z"/></svg></div>
-        <div style="font-size:16px;font-weight: 600;color:var(--ink);margin-bottom:12px;">Constraints are clarifying.</div>
-        <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Designing for a nonprofit with no engineering team forced us to interrogate every feature: is this buildable? Is this maintainable? The business strategy section wasn’t extra work, it was what separated a usable concept from a fantasy.</p>
+    <div class="learnings-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;">
+      <div class="learning cs-reveal">
+        <p class="l-text"><strong>Constraints are clarifying.</strong> Designing for a nonprofit with no in-house engineering team meant asking “can we build and maintain this?” on every feature. The business strategy section felt tedious at first. It became the difference between a pitch stakeholders could fund and a slide deck only.</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 28px;">
-        <div style="margin-bottom:20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"/></svg></div>
-        <div style="font-size:16px;font-weight: 600;color:var(--ink);margin-bottom:12px;">Empathy goes beyond users.</div>
-        <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">The safety concerns users raised during testing weren’t a UX problem, they were a reflection of their lived experience online. Designing for community means designing against the harm communities have already experienced. That’s a bigger brief than we started with.</p>
+      <div class="learning cs-reveal reveal-d2">
+        <p class="l-text"><strong>Empathy goes beyond users.</strong> Safety feedback during testing mirrored how participants had been treated online. Community features have to account for harm people already carry. That expanded the brief beyond “make chat work.”</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 28px;">
-        <div style="margin-bottom:20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z"/></svg></div>
-        <div style="font-size:16px;font-weight: 600;color:var(--ink);margin-bottom:12px;">A component library is a design decision.</div>
-        <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Building the component library early forced us to make decisions about hierarchy, tone, and interaction patterns before we built individual screens. It made the team faster and the product more coherent.</p>
+      <div class="learning cs-reveal reveal-d3">
+        <p class="l-text"><strong>A component library is a design decision.</strong> Building the component library early forced us to make decisions about hierarchy, tone, and interaction patterns before we built individual screens. It made the team faster and the product more coherent.</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 28px;">
-        <div style="margin-bottom:20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D4845A" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 0 1-3.476.383.39.39 0 0 0-.297.17l-2.755 3.944a.75.75 0 0 1-1.248 0l-2.755-3.944a.39.39 0 0 0-.297-.17 48.9 48.9 0 0 1-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97Z"/></svg></div>
-        <div style="font-size:16px;font-weight: 600;color:var(--ink);margin-bottom:12px;">The best insight came from listening.</div>
-        <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">The “looking for belonging” reframe didn’t come from the team, it came directly from interview participants. My job was to create the conditions for that insight to surface, then make sure we built toward it.</p>
+      <div class="learning cs-reveal reveal-d4">
+        <p class="l-text"><strong>The best insight came from listening.</strong> The belonging reframe came from interviewees, not from a workshop wall. My role was to ask better questions, document the pattern, and keep the team aligned to it through testing.</p>
       </div>
     </div>
 
   </div>
 
-  <!-- FOOTER CTA -->
-  <div class="cs-footer fv-foot">
-    <div class="cs-footer-inner">
-      <h3 class="cs-footer-title">Want to talk research?</h3>
-      <p class="cs-footer-sub">UX Research · Visual Design · Component Systems · Team of 4</p>
-      <div class="cs-footer-btns">
-        <a href="mailto:rheamittal0401@gmail.com" class="fb-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58A3.09 3.09 0 0 0 4.62 20.25h14.76a3.09 3.09 0 0 0 3.12-3V8.67l-8.29 5.493a1.5 1.5 0 0 1-1.62 0L1.5 8.67Z"/><path d="M21 6.257V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v.257l9 5.985 9-5.985Z"/></svg> Say hello to Rhea</a>
-        <a href="work.html" class="fb-ghost">← Back to all work</a>
-      </div>
+  <div class="cs-contact cs-reveal">
+    <h2 class="cs-contact-title">Let’s get in touch.</h2>
+    <p class="cs-contact-sub">UX Research · Visual Design · Component Systems · Team of 4. Happy to talk through the research, testing, and platform concept.</p>
+    <div class="cs-contact-actions">
+      <a href="mailto:rheamittal0401@gmail.com" class="cs-contact-btn">Contact me</a>
+      <a href="work.html" class="cs-contact-back">← Back to all work</a>
     </div>
   </div>
 
-  <!-- VIEW MORE PROJECTS -->
-  <div style="padding:48px 0;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">View more projects</div>
-      <a href="work.html" style="font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:100px;transition:color .2s,border-color .2s;" onmouseenter="this.style.color='#0C0C0C';this.style.borderColor='rgba(0,0,0,.2)'" onmouseleave="this.style.color='';this.style.borderColor=''">View all 8 ↗</a>
+  <div class="cs-more cs-reveal">
+    <div class="cs-more-head">
+      <div class="cs-more-label">More projects</div>
+      <a href="work.html" class="cs-more-all">View all &#x2197;</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <a href="salesforce.html" style="display:block;text-decoration:none;color:inherit;background:rgba(0,112,210,.06);border:1px solid rgba(0,112,210,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(0,112,210,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(0,112,210,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#0070D2;margin-bottom:12px;">Capstone · Salesforce Trailhead</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">Salesforce</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Redesigning re-engagement for Trailhead’s power users, with two AI features.</p>
+    <div class="cs-more-grid">
+      <a href="salesforce.html" class="cs-more-card" style="--nc:#0070D2;">
+        <div class="cs-more-tag">Capstone · Salesforce Trailhead</div>
+        <div class="cs-more-title">AI Features within Salesforce Trailhead</div>
+        <p class="cs-more-desc">AI Features within Salesforce Trailhead. Researched adoption and abandonment for power users.</p>
       </a>
-      <a href="cliqueprize.html" style="display:block;text-decoration:none;color:inherit;background:rgba(125,26,46,.06);border:1px solid rgba(125,26,46,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(125,26,46,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(125,26,46,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#C4566A;margin-bottom:12px;">B2B SaaS platform · Visual design</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">CliquePrize</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Small businesses deserved a landing page that spoke their language. We rebuilt it.</p>
+      <a href="cliqueprize.html" class="cs-more-card" style="--nc:#7D1A2E;">
+        <div class="cs-more-tag">B2B SaaS platform · Visual design</div>
+        <div class="cs-more-title">Redesigned and rewrote the landing page</div>
+        <p class="cs-more-desc">Redesigned and rewrote the landing page for SMBs to fit client expectations.</p>
       </a>
     </div>
   </div>
 
-</div><!-- /cs-content -->
+  </div><!-- /cs-main -->
+</div><!-- /cs-shell -->
 
 <script>
 // ─── HAMBURGER ───
@@ -1049,6 +1028,7 @@ revealEls.forEach(function(el) { revealObserver.observe(el); });
 
 <script src="scripts/lazy-vid.js"></script>
 <script src="scripts/nav-pill.js" defer></script>
+<script src="scripts/case-study-toc.js" defer></script>
 </main>
 <script src="scripts/a11y.js" defer></script>
 </body>

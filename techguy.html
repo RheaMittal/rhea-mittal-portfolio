@@ -5,11 +5,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5F4F0">
-<title>TechGuy | Rhea Mittal</title>
+<title>Three products. One design language. | Rhea Mittal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=textwidth2">
+<link rel="stylesheet" href="styles/case-study-shell.css?v=textwidth2">
 <style>
 
 /* ─── NAV ─── */
@@ -170,6 +171,8 @@ nav > * { pointer-events: auto; }
 html { scroll-behavior: smooth; }
 
 :root {
+  --cs-accent: #405EAB;
+  --cs-accent-bg: rgba(64,94,171,0.08);
   --glass-bg: rgba(245,244,240,0.94);
   --glass-bg-strong: #FFFFFF;
   --glass-border: rgba(12,12,12,0.08);
@@ -187,7 +190,7 @@ html { scroll-behavior: smooth; }
   --white: #FFFFFF;
 }
 
-body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 
 /* NAV */
 
@@ -223,22 +226,35 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
 .cs-hero-video-wrap video { width: 100%; height: auto; display: block; border-radius: 16px 16px 0 0; box-shadow: 0 8px 40px rgba(0,0,0,0.24); object-fit: cover; object-position: center; background: transparent; }
 
 /* CONTENT */
-.cs-content { max-width: 1000px; margin: 0 auto; padding: 0 56px 140px; }
 
 /* OVERVIEW */
-.cs-overview { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin: 56px 0 80px; }
-.cs-ov-cell { padding: 28px 32px; border-right: 1px solid var(--border); background: var(--white); }
+.cs-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 48px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 48px 0 72px;
+  background: transparent;
+}
+.cs-overview:has(> .cs-ov-cell:nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cs-ov-cell { padding: 0; border: none; background: transparent; }
 .cs-ov-cell:last-child { border-right: none; }
-.cs-ov-label { font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
-.cs-ov-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-
+.cs-ov-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 8px; line-height: 1.3;
+}
+.cs-ov-val { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
 /* SECTION */
 .cs-section { margin-bottom: 96px; }
-.cs-sec-label { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--muted); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.cs-sec-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
 .cs-sec-label .n { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 13px; color: rgba(0,0,0,.15); letter-spacing: 0; }
 .cs-sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .cs-sec-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: clamp(22px, 2.73vw, 34px); line-height: 1.06; letter-spacing: 0; text-transform: none; margin-bottom: 28px; }
-.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: 720px; margin-bottom: 24px; }
+.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: none; width: 100%; margin-bottom: 24px; }
 .cs-body + .cs-body { margin-top: -8px; }
 .img-caption { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; letter-spacing: .03em; }
 
@@ -267,12 +283,6 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
 .impact-card:hover { transform: translateY(-4px); border-color: rgba(0,0,0,.18); }
 .impact-n { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 44px; letter-spacing: 0; line-height: 1; margin-bottom: 8px; color: var(--accent); }
 .impact-l { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
-
-/* LEARNINGS */
-.learning { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 2px; transition: border-color .2s; }
-.learning:hover { border-color: rgba(12,12,12,0.18); }
-.l-text { font-size: 15px; line-height: 1.7; color: rgba(12,12,12,0.65); }
-.l-text strong { color: var(--ink); font-weight: 600; }
 
 /* IMG PLACEHOLDER */
 .img-ph { border-radius: 16px; border: 1px dashed rgba(0,0,0,.1); background: rgba(0,0,0,.02); padding: 56px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; margin: 32px 0; }
@@ -371,17 +381,6 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
 .sol-feature-title { font-size: 13px; font-weight: 600; color: var(--ink); }
 .sol-feature-text { font-size: 13px; color: rgba(0,0,0,.62); line-height: 1.6; }
 
-/* FOOTER */
-.cs-footer { border-radius: 22px; overflow: hidden; margin-top: 80px; border: 1px solid var(--border); background: #152340; }
-.cs-footer-inner { padding: 64px 56px; text-align: center; }
-.cs-footer-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 41px; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 12px; }
-.cs-footer-sub { color: rgba(255,255,255,.4); font-size: 16px; margin-bottom: 32px; }
-.cs-footer-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.fb-primary { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,.35); color: #fff; display:inline-flex; align-items:center; gap:8px; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
-.fb-primary:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
-.fb-ghost { display:inline-flex; align-items:center; gap:8px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.65); background: transparent; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .2s, color .2s; }
-.fb-ghost:hover { border-color: rgba(255,255,255,.5); color: rgba(255,255,255,.9); }
-
 .footer-bar { border-top: 1px solid var(--border); padding: 20px 56px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
 
 /* RESPONSIVE */
@@ -392,11 +391,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   .nav-cta { display: none; }
   .nav-burger { display: flex; }
   .cs-hero-band { padding: 112px 20px 0; }
-  .cs-content { padding: 0 20px 100px; }
-  .cs-overview { grid-template-columns: 1fr 1fr; }
-  .cs-ov-cell:nth-child(2) { border-right: none; }
-  .cs-ov-cell:nth-child(3) { border-top: 1px solid var(--border); }
-  .cs-ov-cell:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .cs-overview { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .sec-split { grid-template-columns: 1fr; gap: 28px; }
   .company-row { grid-template-columns: 1fr; gap: 24px; }
   .company-avatar { aspect-ratio: auto; height: 140px; }
@@ -406,8 +401,6 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   .kf-grid { grid-template-columns: 1fr; }
   .flow-viewer { min-height: 120px; }
   .impact-row { grid-template-columns: 1fr 1fr; }
-  .cs-footer-inner { padding: 40px 24px; }
-  .cs-footer-title { font-size: 28px; }
   .footer-bar { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
 }
 @media(max-width:768px) {
@@ -419,9 +412,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   .kf-grid { grid-template-columns: 1fr; }
 }
 @media(max-width:600px) {
-  .cs-overview { grid-template-columns: 1fr; }
-  .cs-ov-cell { border-right: none !important; border-top: 1px solid var(--border); }
-  .cs-ov-cell:first-child { border-top: none; }
+  .cs-overview { grid-template-columns: 1fr; gap: 24px; }
   .cards-g3 { grid-template-columns: 1fr; }
   .impact-row { grid-template-columns: 1fr; }
 }
@@ -446,7 +437,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
-<body>
+<body class="cs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
@@ -481,43 +472,114 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   <div class="cs-hero-inner">
     <div class="cs-hero-kicker">UI/UX design · Team lead · Customer · Technician · Operations</div>
     <h1 class="cs-hero-h1">Three products.<br>One design language.</h1>
-    <p class="cs-hero-desc">TechGuy is a B2C electronics repair startup. Everything from customer bookings to engineer job management ran on WhatsApp. We researched, designed, and shipped three connected interfaces from scratch.</p>
+    <p class="cs-hero-desc">At TechGuy, a B2C repair startup, bookings and job management all lived in WhatsApp when I joined as founding designer. I led a small team and we shipped customer, technician, and operations interfaces from zero in six months.</p>
   </div>
   <div class="cs-hero-video-wrap">
-    <video class="cs-hero-video vid-zoom lazy-vid" aria-label="TechGuy product suite hero — three products, one design system" loop muted playsinline style="width:65%;border-radius:16px 16px 0 0;display:block;margin:0 auto;box-shadow:0 -4px 40px rgba(0,0,0,0.2);" preload="none" data-src="assets/TechGuy/Techguy Hero page_hero.mp4" poster="assets/posters/techguy-hero-page-hero.jpg"></video>
+    <video class="cs-hero-video vid-zoom lazy-vid" aria-label="TechGuy product suite hero: three products, one design system" loop muted playsinline style="width:65%;border-radius:16px 16px 0 0;display:block;margin:0 auto;box-shadow:0 -4px 40px rgba(0,0,0,0.2);" preload="none" data-src="assets/TechGuy/Techguy Hero page_hero.mp4" poster="assets/posters/techguy-hero-page-hero.jpg"></video>
   </div>
 </div>
 
-<!-- CONTENT -->
-<div class="cs-content">
+<!-- MAIN CONTENT SHELL -->
+<div class="cs-shell">
 
-  <!-- OVERVIEW -->
-  <div class="cs-overview cs-reveal">
+  <aside class="cs-toc" aria-label="On this page" id="csToc">
+    <div class="cs-toc-label">On this page</div>
+    <a href="#overview" data-toc="overview">Overview</a>
+    <a href="#company" data-toc="company">The company</a>
+    <a href="#problem" data-toc="problem">Problem</a>
+    <a href="#goal" data-toc="goal">Goal</a>
+    <a href="#research" data-toc="research">Research</a>
+    <a href="#iteration" data-toc="iteration">Iteration</a>
+    <a href="#solution" data-toc="solution">Final design</a>
+    <a href="#impact" data-toc="impact">Impact</a>
+    <a href="#reflection" data-toc="reflection">Reflection</a>
+  </aside>
+
+  <div class="cs-main">
+
+  <div class="cs-section cs-reveal" id="overview">
+    <div class="cs-overview">
     <div class="cs-ov-cell"><div class="cs-ov-label">My role</div><div class="cs-ov-val">Founding Product Designer &amp; Team Lead</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Team</div><div class="cs-ov-val">3 designers &middot; Software engineers &middot; CEO</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Timeline</div><div class="cs-ov-val">2021 &middot; 6 months</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Deliverables</div><div class="cs-ov-val">Customer Portal &middot; Technician App &middot; Operations Dashboard &middot; Design System</div></div>
   </div>
 
+    <div class="cs-onemin">
+      <div class="cs-onemin-label">Project at a glance</div>
+      <div class="cs-onemin-grid">
+        <div>
+          <div class="cs-onemin-item-label">Context</div>
+          <p class="cs-onemin-item-body">B2C repair startup: bookings and job management lived in WhatsApp when I joined as founding designer.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">Goal</div>
+          <p class="cs-onemin-item-body">Separate interfaces for customers, technicians, and operations, intuitive on day one without training.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">Deliverables</div>
+          <p class="cs-onemin-item-body">Customer portal, technician app, operations dashboard, and design system, all shipped in six months.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">Impact</div>
+          <p class="cs-onemin-item-body">20% task completion uplift · 30% faster design-to-dev cycles · 3 products live</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="cs-body" style="margin-bottom:8px;">How the work moved</p>
+    <div class="cs-process">
+      <div class="cs-process-step">
+        <div class="cs-process-num">01</div>
+        <div>
+          <div class="cs-process-label">Research</div>
+          <div class="cs-process-sub">10+ interviews, service flow mapping, said vs. observed</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">02</div>
+        <div>
+          <div class="cs-process-label">Map</div>
+          <div class="cs-process-sub">App flow validation before hi-fi screens</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">03</div>
+        <div>
+          <div class="cs-process-label">Design</div>
+          <div class="cs-process-sub">Customer, technician, and ops surfaces + system</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">04</div>
+        <div>
+          <div class="cs-process-label">Ship</div>
+          <div class="cs-process-sub">Three products live in six months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
   <!-- 00 THE COMPANY -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="company">
     <div class="cs-sec-label"><span class="n">00</span> The company</div>
     <div class="company-row">
       <div class="company-avatar" style="padding:0;overflow:hidden;background:transparent;border:none;">
         <img src="assets/TechGuy/techguy mascot.png" alt="TechGuy mascot" style="width:100%;height:100%;object-fit:contain;border-radius:16px;" width="298" height="472" loading="lazy" decoding="async">
       </div>
       <div>
-        <h2 class="cs-sec-title" style="margin-bottom:12px;">At-home electronics repair, on demand.</h2>
-        <p class="cs-body" style="margin-bottom:0;">Book a repair online, a certified technician arrives at your door. I joined as Founding Product Designer and led a 4-person team to replace a WhatsApp-based system with three purpose-built interfaces: customer, technician, and operations. Shipped from scratch in six months.</p>
+        <h2 class="cs-sec-title" style="margin-bottom:12px;">On-demand repair, before we had real software</h2>
+        <p class="cs-body" style="margin-bottom:0;">Customers booked online; technicians came to their door. I joined as founding product designer, led design on a four-person team, and replaced the WhatsApp setup with three role-specific products. We shipped all three in six months.</p>
       </div>
     </div>
   </div>
 
   <!-- 01 PROBLEM -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="problem">
     <div class="cs-sec-label"><span class="n">01</span> Problem</div>
-    <h2 class="cs-sec-title">Three reasons WhatsApp was not working.</h2>
-    <p class="cs-body">We were brought in to design an interface. The CEO already knew WhatsApp was not scaling. What we needed to understand was exactly where it was breaking and why.</p>
+    <h2 class="cs-sec-title">Where WhatsApp broke for each role</h2>
+    <p class="cs-body">The CEO already knew chat threads would not scale. My job was to show where they hurt customers, technicians, and operations, and why.</p>
     <div class="callout-bar" style="margin-bottom:32px;"><strong>Three user types. One group chat.</strong> Customers, technicians, and operations all communicating through the same WhatsApp threads. No separation of context, no structure, no way to scale.</div>
 
     <div class="pain-cards">
@@ -540,31 +602,27 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   </div>
 
   <!-- GOAL -->
-  <div class="cs-section cs-reveal" style="margin-top:0;">
+  <div class="cs-section cs-reveal" id="goal" style="margin-top:0;">
     <div class="cs-sec-label">The goal</div>
-    <h2 class="cs-sec-title" style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(28px, 3.9vw, 44px);text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:32px;">Simplify workflows. Build something no one needs a manual for.</h2>
-    <div style="background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:20px;padding:36px 40px;">
-      <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--accent);margin-bottom:16px;">Goal</div>
-      <p style="font-size:clamp(17px,2.2vw,21px);font-weight:600;color:var(--ink);line-height:1.55;margin:0 0 36px;">Design purpose-built interfaces for customers, technicians, and operations that simplify day-to-day workflows and feel intuitive enough to use from day one, with no training required.</p>
-      <div style="height:1px;background:var(--accent-border);margin-bottom:32px;"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
-        <div>
-          <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--accent);margin-bottom:12px;">Simplify</div>
-          <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Replace fragmented WhatsApp chaos with structured, role-specific workflows. Each user type sees only what they need, when they need it.</p>
-        </div>
-        <div>
-          <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--accent);margin-bottom:12px;">Intuitive</div>
-          <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">A customer on mobile tracking a repair, a technician in the field updating a job, an operations lead assigning tickets from a desk. All different contexts. All obvious to use.</p>
-        </div>
+    <h2 class="cs-sec-title" style="margin-bottom:32px;">Make each role’s day simpler, no manual required</h2>
+    <p class="cs-body">Build separate interfaces for customers, technicians, and operations that match how each person actually works, intuitive enough to use on day one without training.</p>
+    <div class="sol-feat-meta" style="margin-bottom:0;">
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">Simplify</div>
+        <p class="sol-feat-meta-v">Replace fragmented WhatsApp chaos with structured, role-specific workflows. Each user type sees only what they need, when they need it.</p>
+      </div>
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">Intuitive</div>
+        <p class="sol-feat-meta-v">A customer on mobile tracking a repair, a technician in the field updating a job, an operations lead assigning tickets from a desk. All different contexts. All obvious to use.</p>
       </div>
     </div>
   </div>
 
   <!-- 02 USER RESEARCH -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="research">
     <div class="cs-sec-label"><span class="n">02</span> User research</div>
-    <h2 class="cs-sec-title">10+ conversations. Three completely different stories.</h2>
-    <p class="cs-body">We spoke with 10+ users across all three types, at least 3 per group. Rather than asking what people wanted, we asked them to complete real tasks on the existing WhatsApp-based system. That is where the real story started.</p>
+    <h2 class="cs-sec-title">10+ interviews, three different realities</h2>
+    <p class="cs-body">We talked to 10+ people across customer, technician, and operations roles (at least three each). Instead of feature wishlists, we watched them do real tasks in WhatsApp. That’s when the gaps became obvious.</p>
 
     <!-- Secondary research: system flow -->
     <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--muted);margin:40px 0 16px;display:flex;align-items:center;gap:12px;">Secondary research <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
@@ -594,56 +652,40 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
     </div>
 
     <!-- Turning point: visually prominent -->
-    <div style="background:linear-gradient(135deg,rgba(64,94,171,0.1) 0%,rgba(64,94,171,0.05) 100%);border:1px solid var(--accent-border);border-radius:16px;padding:28px 32px;margin:24px 0 0;">
-      <div style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--accent);margin-bottom:12px;">The turning point</div>
-      <p style="font-size:17px;font-weight:600;color:var(--ink);line-height:1.6;margin:0 0 12px;">People adapt to broken systems without realising it.</p>
-      <p style="font-size:14px;color:rgba(12,12,12,0.65);line-height:1.75;margin:0;">Everyone said WhatsApp was fine. Until we sat with them. Watching an operations team member spend <strong style="color:var(--ink);">4 minutes scrolling</strong> to find a single customer update changed everything. What interviews miss, observation reveals.</p>
+    <div class="cs-eval" style="margin:24px 0 0;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-kicker">The turning point</div>
+        <div class="cs-eval-title">People had normalized the friction.</div>
+        <p class="cs-eval-body">In interviews, WhatsApp sounded fine. Sitting beside an ops teammate who spent <strong>4 minutes scrolling</strong> for one customer update rewired our priorities. I still trust observation over stated preference on workflow tools.</p>
+      </div>
     </div>
 
     <!-- Key findings -->
     <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--muted);margin:40px 0 16px;display:flex;align-items:center;gap:12px;">Key findings <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
 
-    <div class="kf-grid">
-      <div class="kf-card">
-        <div class="kf-header">
-          <div class="kf-icon"><img src="assets/TechGuy/Customer.png" alt="Customer" width="225" height="225" loading="lazy" decoding="async"></div>
-          <div class="kf-tag">Customer</div>
-        </div>
-        <ul class="kf-list">
-          <li>Handing over expensive electronics via WhatsApp felt informal and unverified</li>
-          <li>Needed visible credentials and real-time tracking to feel safe</li>
-          <li>Trust was the primary barrier to conversion, not price or speed</li>
-        </ul>
+    <div class="cs-loop" style="margin-bottom:0;">
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">01</div>
+        <div class="cs-loop-label">Customer</div>
+        <p class="cs-loop-body">Handing over expensive electronics via WhatsApp felt informal and unverified. They needed visible credentials and real-time tracking to feel safe. Trust was the primary barrier to conversion, not price or speed.</p>
       </div>
-      <div class="kf-card">
-        <div class="kf-header">
-          <div class="kf-icon"><img src="assets/TechGuy/engineer.png" alt="Technician" width="512" height="512" loading="lazy" decoding="async"></div>
-          <div class="kf-tag">Technician</div>
-        </div>
-        <ul class="kf-list">
-          <li>Context-switching between personal and work chats created measurable delays</li>
-          <li>Normalised friction; they didn’t realise the time loss until we measured it</li>
-          <li>Needed a dedicated work space, not another WhatsApp conversation</li>
-        </ul>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">02</div>
+        <div class="cs-loop-label">Technician</div>
+        <p class="cs-loop-body">Context-switching between personal and work chats created measurable delays. They had normalised the friction and didn’t realise the time loss until we measured it. They needed a dedicated work space, not another WhatsApp conversation.</p>
       </div>
-      <div class="kf-card">
-        <div class="kf-header">
-          <div class="kf-icon"><img src="assets/TechGuy/Admin Icon.png" alt="Operations" width="512" height="512" loading="lazy" decoding="async"></div>
-          <div class="kf-tag">Operations</div>
-        </div>
-        <ul class="kf-list">
-          <li>Coordinating 3 separate threads with no overview was operationally brittle</li>
-          <li>Urgent and routine tickets were indistinguishable in WhatsApp</li>
-          <li>One missed message could delay an entire repair job</li>
-        </ul>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">03</div>
+        <div class="cs-loop-label">Operations</div>
+        <p class="cs-loop-body">Coordinating 3 separate threads with no overview was operationally brittle. Urgent and routine tickets were indistinguishable in WhatsApp. One missed message could delay an entire repair job.</p>
       </div>
     </div>
   </div>
 
   <!-- 03 ITERATION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="iteration">
     <div class="cs-sec-label"><span class="n">03</span> Iteration</div>
-    <h2 class="cs-sec-title">We mapped the service before we touched a screen.</h2>
+    <h2 class="cs-sec-title">Service map first, screens second</h2>
     <p class="cs-body">Before any wireframes, we collaborated with the software engineers, the CEO, and a handful of end users to map out the complete service flow: where each user type touched the system, what triggered each action, and where the handoffs between customers, technicians, and operations happened.</p>
     <p class="cs-body">We ran low-fidelity testing sessions to validate the app flow structure before committing to high-fidelity screens. The goal was to catch structural gaps early, not after rounds of designed screens needed to be rebuilt.</p>
 
@@ -661,10 +703,10 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   </div>
 
   <!-- 04 FINAL DESIGN -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="solution">
     <div class="cs-sec-label"><span class="n">04</span> Final design</div>
-    <h2 class="cs-sec-title">Three interfaces. One connected service.</h2>
-    <p class="cs-body">Each product was designed for a specific user context. Not three separate tools, one service ecosystem where an action in one interface automatically flows to the next.</p>
+    <h2 class="cs-sec-title">Three interfaces, one repair journey</h2>
+    <p class="cs-body">Each surface matched a context: mobile for customers and technicians, dashboard for operations. Actions in one place needed to show up in the others without anyone copying updates by hand.</p>
 
     <!-- Customer -->
     <div class="sol-section">
@@ -766,93 +808,77 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
   </div>
 
   <!-- 05 IMPACT -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="impact">
     <div class="cs-sec-label"><span class="n">05</span> Impact</div>
-    <h2 class="cs-sec-title">Shipped. Live. CEO-endorsed.</h2>
+    <h2 class="cs-sec-title">What went live after six months</h2>
 
-    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:16px;align-items:stretch;">
-      <!-- Stats column -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:16px;padding:24px;flex:1;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:41px;color:var(--accent);line-height:1;">20%</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Task completion uplift</div>
-        </div>
-        <div style="background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:16px;padding:24px;flex:1;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:41px;color:var(--accent);line-height:1;">30%</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Faster design-to-dev cycles</div>
-        </div>
-        <div style="background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:16px;padding:24px;flex:1;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:41px;color:var(--accent);line-height:1;">3</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Products shipped across all user types</div>
-        </div>
+    <div class="cs-eval" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:32px;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(32px,3.5vw,41px);color:var(--cs-accent);margin-bottom:8px;">20%</div>
+        <p class="cs-eval-body">Task completion uplift</p>
       </div>
-      <!-- CEO quote column -->
-      <div style="background:#0D1830;border-radius:16px;padding:36px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;">
-        <div style="position:absolute;top:-20px;left:24px;font-family:'Lato',sans-serif;font-size:125px;font-weight: 600;color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;">“</div>
-        <p style="font-family:'Lato',sans-serif;font-size:16px;font-style:normal;color:rgba(255,255,255,.7);line-height:1.65;margin:0 0 24px;position:relative;">Rhea is an <strong style="color:#fff;font-style:normal;">extremely hard-working and passionate</strong> designer. She <strong style="color:#fff;font-style:normal;">involved herself immensely</strong> in her work and is also a <strong style="color:#fff;font-style:normal;">very good listener</strong> which enables her to <strong style="color:#fff;font-style:normal;">understand the required content in depth</strong>.</p>
-        <div style="display:flex;align-items:center;gap:12px;position:relative;">
-          <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Lato',sans-serif;font-weight: 600;font-size:13px;color:#fff;flex-shrink:0;">GM</div>
-          <div>
-            <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.9);">Garv Mulchandani</div>
-            <div style="font-size:11px;color:rgba(255,255,255,.4);text-transform: none;letter-spacing: 0.01em;margin-top:2px;">CEO, TechGuy</div>
-          </div>
-        </div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(32px,3.5vw,41px);color:var(--cs-accent);margin-bottom:8px;">30%</div>
+        <p class="cs-eval-body">Faster design-to-dev cycles</p>
       </div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(32px,3.5vw,41px);color:var(--cs-accent);margin-bottom:8px;">3</div>
+        <p class="cs-eval-body">Products shipped across all user types</p>
+      </div>
+    </div>
+    <div class="cs-quote">
+      <p class="cs-quote-text">“Rhea is an extremely hard-working and passionate designer. She involved herself immensely in her work and is also a very good listener which enables her to understand the required content in depth.”</p>
+      <div class="cs-quote-attr">Garv Mulchandani, CEO, TechGuy</div>
     </div>
 
   </div>
 
   <!-- 06 REFLECTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="reflection">
     <div class="cs-sec-label"><span class="n">06</span> What I’d do differently</div>
-    <h2 class="cs-sec-title">What I’d build differently today.</h2>
-    <p class="cs-body">This was 2021, and I have learned a lot since then. Looking back with four years of experience, two things stand out clearly.</p>
+    <h2 class="cs-sec-title">If I revisited the ops dashboard today</h2>
+    <p class="cs-body">This was 2021. Four years later, two upgrades feel obvious to me.</p>
 
-    <div class="learning">
-      <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#8B5CF6" aria-hidden="true"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z"/></svg></div>
-      <div class="l-text"><strong>More visualisation in the operations dashboard.</strong> The operations role communicates with the highest number of people simultaneously: customers, technicians, and vendors. The dashboard handled this, but it was primarily list-based. Today I’d push for richer data visualisation, technician workload as a chart, vendor lead times over time, ticket volume by day. Operations needs to see patterns, not just lists. A list tells you what is happening. A chart tells you why it keeps happening.</div>
-    </div>
-    <div class="learning">
-      <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#8B5CF6" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"/></svg></div>
-      <div class="l-text"><strong>AI-assisted planning for operations and technicians.</strong> For operations: smart ticket assignment based on each technician’s current job locations, active ticket count, and how far existing repairs have progressed. For technicians: an AI-assisted daily schedule that clusters jobs by area, prioritises by urgency, and adapts as tickets update throughout the day. These are the natural next step for a service platform at this scale.</div>
-    </div>
-  </div>
-
-  <!-- FOOTER CTA -->
-  <div class="cs-footer cs-reveal">
-    <div class="cs-footer-inner">
-      <h3 class="cs-footer-title">Want to work together?</h3>
-      <p class="cs-footer-sub">Open to full-time roles and select freelance projects.</p>
-      <div class="cs-footer-btns">
-        <a href="mailto:rheamittal0401@gmail.com" class="fb-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58A3.09 3.09 0 0 0 4.62 20.25h14.76a3.09 3.09 0 0 0 3.12-3V8.67l-8.29 5.493a1.5 1.5 0 0 1-1.62 0L1.5 8.67Z"/><path d="M21 6.257V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v.257l9 5.985 9-5.985Z"/></svg> Say hello to Rhea</a>
-        <a href="https://linkedin.com/in/rhea-mittal" class="fb-ghost">&#x2197; LinkedIn</a>
+    <div class="learnings-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div class="learning">
+        <p class="l-text"><strong>More visualisation in the operations dashboard.</strong> The operations role communicates with the highest number of people simultaneously: customers, technicians, and vendors. The dashboard handled this, but it was primarily list-based. Today I’d push for richer data visualisation, technician workload as a chart, vendor lead times over time, ticket volume by day. Operations needs to see patterns, not just lists. A list tells you what is happening. A chart tells you why it keeps happening.</p>
+      </div>
+      <div class="learning">
+        <p class="l-text"><strong>AI-assisted planning for operations and technicians.</strong> For operations: smart ticket assignment based on each technician’s current job locations, active ticket count, and how far existing repairs have progressed. For technicians: an AI-assisted daily schedule that clusters jobs by area, prioritises by urgency, and adapts as tickets update throughout the day. These are the natural next step for a service platform at this scale.</p>
       </div>
     </div>
   </div>
 
-  <!-- VIEW MORE -->
-  <div style="padding:48px 0 80px;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">View more projects</div>
-      <a href="work.html" style="font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:100px;transition:color .2s,border-color .2s;" onmouseenter="this.style.color='#0C0C0C';this.style.borderColor='rgba(0,0,0,.2)'" onmouseleave="this.style.color='';this.style.borderColor=''">View all &#x2197;</a>
+  <div class="cs-contact cs-reveal">
+    <h2 class="cs-contact-title">Let's get in touch.</h2>
+    <p class="cs-contact-sub">Open to full-time roles and select freelance projects.</p>
+    <div class="cs-contact-actions">
+      <a href="mailto:rheamittal0401@gmail.com" class="cs-contact-btn">Contact me</a>
+      <a href="work.html" class="cs-contact-back">← Back to all work</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <a href="draggit.html" style="display:block;text-decoration:none;color:inherit;background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(37,99,235,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(37,99,235,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#2563EB;margin-bottom:12px;">LinkedIn Chrome extension</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">Draggit</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">I noticed a friction. I built the fix.</p>
-        <span style="font-size:20px;color:rgba(12,12,12,.3);">&#x2192;</span>
+  </div>
+
+  <div class="cs-more cs-reveal">
+    <div class="cs-more-head">
+      <div class="cs-more-label">More projects</div>
+      <a href="work.html" class="cs-more-all">View all ↗</a>
+    </div>
+    <div class="cs-more-grid">
+      <a href="draggit.html" class="cs-more-card" style="--nc:#2563EB;">
+        <div class="cs-more-tag">LinkedIn Chrome extension</div>
+        <div class="cs-more-title">Feature I’d love to see on LinkedIn</div>
+        <p class="cs-more-desc">Feature I'd love to see on LinkedIn. A Chrome extension that makes the connection modal draggable.</p>
       </a>
-      <a href="cliqueprize.html" style="display:block;text-decoration:none;color:inherit;background:rgba(125,26,46,.06);border:1px solid rgba(125,26,46,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(125,26,46,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(125,26,46,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#C4566A;margin-bottom:12px;">B2B SaaS platform</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">CliquePrize</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Small businesses deserved a landing page that spoke their language.</p>
-        <span style="font-size:20px;color:rgba(12,12,12,.3);">&#x2192;</span>
+      <a href="cliqueprize.html" class="cs-more-card" style="--nc:#7D1A2E;">
+        <div class="cs-more-tag">B2B SaaS platform</div>
+        <div class="cs-more-title">Redesigned and rewrote the landing page</div>
+        <p class="cs-more-desc">Redesigned and rewrote the landing page for SMBs to fit client expectations.</p>
       </a>
     </div>
   </div>
 
-</div><!-- /cs-content -->
+  </div><!-- /cs-main -->
+</div><!-- /cs-shell -->
 
 <footer class="footer-bar">
   <span>&copy; 2025 Rhea Mittal</span>
@@ -1026,6 +1052,7 @@ document.getElementById('navMobileClose').addEventListener('click', () => docume
 <script src="scripts/lazy-vid.js"></script>
 <script src="scripts/nav-pill.js" defer></script>
 </main>
+<script src="scripts/case-study-toc.js" defer></script>
 <script src="scripts/a11y.js" defer></script>
 </body>
 </html>

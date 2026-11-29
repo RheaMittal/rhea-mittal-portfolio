@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=playabout1">
 <style>
 
 /* ─── RESET & TOKENS (fallback if design-system.css delayed) ─── */
@@ -54,24 +54,22 @@ body {
 
 /* Nav styles: styles/nav.css */
 
-/* PAGE HEADER */
+/* PAGE HEADER — aligned with work.html */
 .page-header{padding:100px 56px 56px;max-width:1240px;margin:0 auto;}
-.back-btn{display:inline-flex;align-items:center;margin-bottom:28px;font-size:22px;font-weight:400;color:var(--muted);text-decoration:none;transition:color .2s, transform .2s;}
-.back-btn:hover{color:var(--ink);transform:translateX(-4px);}
-.page-kicker{font-size:11px;font-weight:500;letter-spacing: 0.01em;text-transform: none;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.page-kicker{font-size:11px;font-weight:500;letter-spacing:0.01em;text-transform:none;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
 .page-kicker::before{display:none;}
-.page-title{font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(34px, 4.68vw, 62px);line-height:.92;letter-spacing: 0;text-transform: none;margin-bottom:24px;}
-.page-title em{font-style: normal;font-weight: 600;color:var(--green);}
-.page-desc{font-size:17px;line-height:1.85;color:var(--muted);max-width:560px;}
+.page-title{font-family:'Lato',sans-serif;font-weight:600;font-size:clamp(34px, 4.68vw, 62px);line-height:.92;letter-spacing:0;text-transform:none;margin-bottom:24px;color:var(--ink);}
+.page-title em{font-style:normal;font-weight:600;color:var(--green);}
+.page-desc{font-family:'Open Sans',system-ui,sans-serif;font-size:17px;line-height:1.85;color:var(--muted);max-width:560px;}
 
-/* TABS */
-.tabs-wrap{max-width:1240px;margin:0 auto;padding:16px 56px;border-bottom:1px solid var(--border);}
-.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap;}
+/* TABS — match work.html pills */
+.tabs-wrap{max-width:1240px;margin:0 auto;padding:0 56px 32px;border-bottom:none;}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
 .tabs::-webkit-scrollbar{display:none;}
-.tab-btn{padding:8px 16px;font-size:13px;font-weight:500;color:var(--ink);background:none;border:1px solid rgba(12,12,12,0.16);border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .2s, color .2s, border-color .2s;}
-.tab-btn:hover{border-color:var(--ink);background:rgba(12,12,12,0.05);}
-.tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-.tab-count{font-family:'Lato',sans-serif;font-weight: 600;font-size:11px;margin-left:4px;opacity:0.7;}
+.tab-btn{padding:8px 16px;font-size:13px;font-weight:500;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;font-family:inherit;}
+.tab-btn:hover{border-color:rgba(0,0,0,.25);color:var(--ink);}
+.tab-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.tab-count{font-family:'Lato',sans-serif;font-weight:600;font-size:11px;margin-left:4px;opacity:0.45;}
 
 /* GRID */
 .pg-content{max-width:1240px;margin:0 auto;padding:48px 56px 120px;}
@@ -94,20 +92,20 @@ body {
 .media-card video,.media-card img{
   width:100%;height:100%;object-fit:cover;display:block;
   transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .4s;
-  filter:brightness(.85);
+  filter:brightness(.92);
 }
-.media-card:hover video,.media-card:hover img{transform: scale(1.02);filter:brightness(.65);}
+.media-card:hover video,.media-card:hover img{transform: scale(1.02);filter:brightness(.78);}
 
 /* Hover overlay */
 .card-overlay{
   position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.35) 50%, transparent 100%);
+  background:linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.38) 52%, transparent 100%);
   padding:28px;display:flex;flex-direction:column;justify-content:flex-end;
   opacity:0;transform:translateY(8px);
   transition:opacity .35s cubic-bezier(.25,.46,.45,.94),transform .35s;
 }
 .media-card:hover .card-overlay{opacity:1;transform:translateY(0);}
-.card-cat{font-size:10px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:rgba(255,255,255,.55);margin-bottom:8px;}
+.card-cat{display:none;}
 .card-title{font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(16px, 1.56vw, 22px);letter-spacing: -0.01em;text-transform: none;line-height:1.15;margin-bottom:8px;color:#fff;}
 .card-body{font-size:13px;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .card-link{
@@ -249,9 +247,15 @@ body {
 .rd1{transition-delay:.05s}.rd2{transition-delay:.1s}.rd3{transition-delay:.15s}.rd4{transition-delay:.2s}.rd5{transition-delay:.25s}.rd6{transition-delay:.3s}
 
 /* FOOTER */
-.pg-footer{border-top:1px solid var(--border);padding:24px 56px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);max-width:100%;}
+.pg-footer{border-top:1px solid var(--border);padding:24px 56px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);max-width:100%;flex-wrap:wrap;gap:8px;}
+@media(max-width:900px){
+  .page-header{padding:88px 24px 40px;}
+  .tabs-wrap{padding:0 24px 24px;}
+  .pg-content{padding:40px 24px 80px;}
+  .pg-footer{padding:20px 24px;flex-direction:column;text-align:center;}
+}
 </style>
-<link rel="stylesheet" href="styles/nav.css">
+<link rel="stylesheet" href="styles/nav.css?v=playabout1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -284,10 +288,9 @@ body {
 
 
 <div class="page-header">
-  <a href="portfolio-v2.html" class="back-btn">←</a>
-  <p class="page-kicker reveal">Beyond the case studies</p>
-  <h1 class="page-title reveal rd1">The <em>playground.</em></h1>
-  <p class="page-desc reveal rd2">Motion, code, games, 3D, the stuff I make when there’s no brief, no client, just curiosity and time.</p>
+  <p class="page-kicker reveal">Play · Side projects &amp; experiments</p>
+  <h1 class="page-title reveal">The <em>playground.</em></h1>
+  <p class="page-desc reveal rd1">I’m a transdisciplinary designer with a lot of hobbies. Here’s some of my work as a designer outside of product design.</p>
 </div>
 
 <!-- TABS -->
@@ -310,7 +313,7 @@ body {
       <div class="media-card pa-tall reveal rd1"
         data-title="ElevenLabs Hackathon Win"
         data-cat="Conversational AI · Hackathon winner"
-        data-body="We won the San Francisco leg of ElevenLabs' global hackathon. I led user research and shaped the interaction model for StageReady, a conversational AI tool that helps people practice public speaking before high-stakes moments. We built it using ElevenLabs, Gemini, and Claude."
+        data-body="My team won the SF leg of the ElevenLabs Hackathon, where we built StageReady, a conversational AI tool that helps people practice public speaking and build confidence. I worked on the UI, the key features focusing on our target users, and built the pitch deck along with the script. Along with ElevenLabs we also used Gemini, Claude and CodeRabbit for our project."
         data-link="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH"
         data-link-label="Learn More"
         data-media-type="image"
@@ -321,7 +324,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Conversational AI · Hackathon winner</div>
           <div class="card-title">ElevenLabs<br>Hackathon win</div>
-          <div class="card-body">1st place, SF leg. StageReady: conversational AI for high-stakes public speaking practice.</div>
+          <div class="card-body">1st place, SF leg. StageReady helps people practice public speaking and build confidence.</div>
           <a href="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH" target="_blank" class="card-link" rel="noopener noreferrer">Learn more ↗</a>
         </div>
       </div>
@@ -330,8 +333,8 @@ body {
       <div class="media-card reveal rd2"
         data-title="Instagram Plan Feature"
         data-cat="Instagram feature concept · Plan"
-        data-body="I noticed friction in my personal use as an Instagram user. Save was built for bookmarking, not planning travel Reels, so inspiration got buried when it was time to go. I designed and iterated a Plan feature to solve that."
-        data-link="https://rhea-insta-plan.vercel.app/"
+        data-body="I was building an app that maps all the places you see on Reels while participating in hackathons, and started exploring how Instagram could integrate a feature like that to naturally fit the ethos of the product."
+        data-link="https://instagram-version-2.vercel.app/"
         data-link-label="View Case Study"
         data-media-type="image"
         data-src="assets/instagram-plan-feature.png">
@@ -341,8 +344,8 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Instagram feature concept · Plan</div>
           <div class="card-title">Instagram<br>Plan feature</div>
-          <div class="card-body">I noticed friction as an Instagram user. Save wasn’t built for planning travel. I designed and iterated a feature to solve that.</div>
-          <a href="https://rhea-insta-plan.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
+          <div class="card-body">Exploring how Instagram could map places from Reels in a way that fits the product.</div>
+          <a href="https://instagram-version-2.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
         </div>
       </div>
 
@@ -371,7 +374,7 @@ body {
       <div class="media-card reveal rd1"
         data-title="Shipping For Eye Care"
         data-cat="Vibe coded · Vercel"
-        data-body="My optometrist gave me advice: every 20 minutes, look away; every 3 hours, use eye drops. So I built an app that nudges me. I coded it with Claude and Cursor, hosted it on Vercel."
+        data-body="My diopter is literally -5. My optometrist gave me specific instructions on how to take care of my eyes, and in my attempt to take the advice seriously, I built a webpage that runs in the background while I work. It plays me my focus music, reminds me to unglue my eyes and put eyedrops periodically."
         data-link="https://rheaeye-care-notification.vercel.app/"
         data-link-label="View Project"
         data-media-type="video"
@@ -383,7 +386,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Vibe coded · Vercel</div>
           <div class="card-title">Shipping for<br>Eye Care</div>
-          <div class="card-body">Doctor’s advice, turned into an app. Claude + Cursor + Vercel.</div>
+          <div class="card-body">A background webpage that reminds me to rest my eyes and use drops while I work.</div>
           <a href="https://rheaeye-care-notification.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
         </div>
       </div>
@@ -439,7 +442,7 @@ body {
         data-media-type="image"
         data-src="assets/Book Design.jpg">
         <span class="card-badge">Print · Typography</span>
-        <img src="assets/Book Design.jpg" alt="Book Cover Design — Seeing Like A Feminist"
+        <img src="assets/Book Design.jpg" alt="Book Cover Design, Seeing Like A Feminist"
           style="width:100%;height:100%;object-fit:cover;" width="1600" height="924" loading="lazy" decoding="async">
         <div class="card-overlay">
           <div class="card-cat">Print · Typography · Course project</div>
@@ -453,7 +456,7 @@ body {
       <div class="media-card reveal rd1"
         data-title="Terra Tales Card Game"
         data-cat="Life-centered design · Thesis"
-        data-body="My thesis project. I led field research around Bangalore's lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design. Research first, game second."
+        data-body="My thesis project. I led field research around Bangalore's lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design."
         data-link="https://moccasin-questions-214407.framer.app/terra-tales"
         data-link-label="View Project"
         data-media-type="image"
@@ -464,7 +467,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Life-centered design · Thesis</div>
           <div class="card-title">Terra Tales<br>Card game</div>
-          <div class="card-body">Field research → card game on human-animal conflict. Bangalore’s lakes ecosystem.</div>
+          <div class="card-body">Field research to card game on human-animal conflict. Bangalore’s lakes ecosystem.</div>
           <a href="https://moccasin-questions-214407.framer.app/terra-tales" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
         </div>
       </div>
@@ -493,7 +496,7 @@ body {
       <div class="media-card reveal rd1"
         data-title="Ran a Crochet Business"
         data-cat="Small business · Making"
-        data-body="Outside of screens, I design with yarn. I owned a crochet store where I made and sold handmade pieces. It's taught me about customer empathy, pricing, and what people actually value."
+        data-body="While learning textile design, I was exposed to the impact of fast fashion. As a result I looked for sustainable clothing practices, and also began making my own clothes. It took me exactly 5 people to tell me that I should sell these, to start a crochet business with my best friend."
         data-link=""
         data-link-label=""
         data-media-type="image"
@@ -504,7 +507,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Small business · Making</div>
           <div class="card-title">Ran a crochet<br>Business</div>
-          <div class="card-body">Customer empathy, pricing, and what people actually value — learned through yarn.</div>
+          <div class="card-body">From textile class to a crochet business with my best friend.</div>
         </div>
       </div>
 
@@ -532,7 +535,7 @@ body {
       <div class="media-card pa-full reveal rd1"
         data-title="Illustrations"
         data-cat="Illustration · Self-expression"
-        data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration, and I haven't stopped since."
+        data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration."
         data-link=""
         data-link-label=""
         data-media-type="carousel"
@@ -583,7 +586,7 @@ body {
         data-media-type="image"
         data-src="assets/Book Design.jpg">
         <span class="card-badge">Print · Typography</span>
-        <img src="assets/Book Design.jpg" alt="Book Cover Design — Seeing Like A Feminist"
+        <img src="assets/Book Design.jpg" alt="Book Cover Design, Seeing Like A Feminist"
           style="width:100%;height:100%;object-fit:cover;" width="1600" height="924" loading="lazy" decoding="async">
         <div class="card-overlay">
           <div class="card-cat">Print · Typography · Course project</div>
@@ -596,7 +599,7 @@ body {
       <div class="media-card reveal rd3"
         data-title="Illustrations"
         data-cat="Illustration · Self-expression"
-        data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration, and I haven't stopped since."
+        data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration."
         data-link=""
         data-link-label=""
         data-media-type="carousel"
@@ -620,8 +623,8 @@ body {
 
       <div class="media-card reveal rd1"
         data-title="ElevenLabs Hackathon Win"
-        data-cat="Conversational AI · Building StageReady"
-        data-body="We won the San Francisco leg of ElevenLabs' global hackathon. I led user research and shaped the interaction model for StageReady, a conversational AI tool that helps people practice public speaking before high-stakes moments. We built it using ElevenLabs, Gemini, and Claude."
+        data-cat="Conversational AI · Hackathon winner"
+        data-body="My team won the SF leg of the ElevenLabs Hackathon, where we built StageReady, a conversational AI tool that helps people practice public speaking and build confidence. I worked on the UI, the key features focusing on our target users, and built the pitch deck along with the script. Along with ElevenLabs we also used Gemini, Claude and CodeRabbit for our project."
         data-link="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH"
         data-link-label="Learn More"
         data-media-type="image"
@@ -632,7 +635,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Conversational AI · Hackathon winner</div>
           <div class="card-title">ElevenLabs<br>Hackathon win</div>
-          <div class="card-body">1st place, SF leg. StageReady, conversational AI for high-stakes public speaking practice. Built with ElevenLabs, Gemini &amp; Claude.</div>
+          <div class="card-body">1st place, SF leg. StageReady helps people practice public speaking and build confidence.</div>
           <a href="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH" target="_blank" class="card-link" rel="noopener noreferrer">Learn more ↗</a>
         </div>
       </div>
@@ -659,8 +662,8 @@ body {
       <div class="media-card reveal rd3"
         data-title="Instagram Plan Feature"
         data-cat="Instagram feature concept · Plan"
-        data-body="I noticed friction in my personal use as an Instagram user. Save was built for bookmarking, not planning travel Reels, so inspiration got buried when it was time to go. I designed and iterated a Plan feature to solve that."
-        data-link="https://rhea-insta-plan.vercel.app/"
+        data-body="I was building an app that maps all the places you see on Reels while participating in hackathons, and started exploring how Instagram could integrate a feature like that to naturally fit the ethos of the product."
+        data-link="https://instagram-version-2.vercel.app/"
         data-link-label="View Case Study"
         data-media-type="image"
         data-src="assets/instagram-plan-feature.png">
@@ -670,8 +673,8 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Instagram feature concept · Plan</div>
           <div class="card-title">Instagram<br>Plan feature</div>
-          <div class="card-body">I noticed friction as an Instagram user. Save wasn’t built for planning travel. I designed and iterated a feature to solve that.</div>
-          <a href="https://rhea-insta-plan.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
+          <div class="card-body">Exploring how Instagram could map places from Reels in a way that fits the product.</div>
+          <a href="https://instagram-version-2.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
         </div>
       </div>
 
@@ -698,7 +701,7 @@ body {
       <div class="media-card reveal rd3"
         data-title="Shipping For Eye Care"
         data-cat="Building a Webapp for Eye Care"
-        data-body="My optometrist gave me advice: every 20 minutes, look away; every 3 hours, use eye drops. So I built an app that nudges me. I coded it with Claude and Cursor, hosted it on Vercel."
+        data-body="My diopter is literally -5. My optometrist gave me specific instructions on how to take care of my eyes, and in my attempt to take the advice seriously, I built a webpage that runs in the background while I work. It plays me my focus music, reminds me to unglue my eyes and put eyedrops periodically."
         data-link="https://rheaeye-care-notification.vercel.app/"
         data-link-label="View Project"
         data-media-type="video"
@@ -710,7 +713,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Vibe coded · Vercel</div>
           <div class="card-title">Shipping for<br>Eye Care</div>
-          <div class="card-body">Doctor’s advice, turned into an app. Claude + Cursor + Vercel.</div>
+          <div class="card-body">A background webpage that reminds me to rest my eyes and use drops while I work.</div>
           <a href="https://rheaeye-care-notification.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
         </div>
       </div>
@@ -725,7 +728,7 @@ body {
       <div class="media-card reveal rd1"
         data-title="Ran a Crochet Business"
         data-cat="Small business · Making"
-        data-body="Outside of screens, I design with yarn. I owned a crochet store where I made and sold handmade pieces. It's taught me about customer empathy, pricing, and what people actually value."
+        data-body="While learning textile design, I was exposed to the impact of fast fashion. As a result I looked for sustainable clothing practices, and also began making my own clothes. It took me exactly 5 people to tell me that I should sell these, to start a crochet business with my best friend."
         data-link=""
         data-link-label=""
         data-media-type="image"
@@ -736,14 +739,14 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Small business · Making</div>
           <div class="card-title">Ran a crochet<br>Business</div>
-          <div class="card-body">Customer empathy, pricing, and what people actually value, learned through yarn, not screens.</div>
+          <div class="card-body">From textile class to a crochet business with my best friend.</div>
         </div>
       </div>
 
       <div class="media-card reveal rd2"
         data-title="Terra Tales, Game Design"
         data-cat="Designing for Bangalore's Lake Ecosystem"
-        data-body="My thesis project. I led field research around Bangalore's lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design. Research first, game second."
+        data-body="My thesis project. I led field research around Bangalore's lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design."
         data-link="https://moccasin-questions-214407.framer.app/terra-tales"
         data-link-label="View Project"
         data-media-type="image"
@@ -754,7 +757,7 @@ body {
         <div class="card-overlay">
           <div class="card-cat">Life-centered design · Thesis</div>
           <div class="card-title">Terra Tales<br>Game design</div>
-          <div class="card-body">Card & board game on human-animal conflict. Field research in Bangalore. Research first, game second.</div>
+          <div class="card-body">Card & board game on human-animal conflict. Field research in Bangalore.</div>
           <a href="https://moccasin-questions-214407.framer.app/terra-tales" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
         </div>
       </div>
@@ -818,7 +821,7 @@ body {
 
 <footer class="pg-footer">
   <span>© 2026 Rhea Mittal</span>
-  <span>Made with love and energy drinks</span>
+  <a href="mailto:rheamittal0401@gmail.com" style="color:var(--muted);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='var(--ink)'" onmouseleave="this.style.color='var(--muted)'">rheamittal0401@gmail.com</a>
   <a href="work.html" style="color:var(--muted);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='var(--ink)'" onmouseleave="this.style.color='var(--muted)'">← Back to Work</a>
 </footer>
 

@@ -5,16 +5,19 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5F4F0">
-<title>Draggit, Rhea Mittal</title>
+<title>Feature I’d love to see on LinkedIn | Rhea Mittal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=textwidth2">
+<link rel="stylesheet" href="styles/case-study-shell.css?v=textwidth2">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 :root {
+  --cs-accent: #2563EB;
+  --cs-accent-bg: rgba(37,99,235,0.08);
   --glass-bg: rgba(245,244,240,0.94);
   --glass-bg-strong: #FFFFFF;
   --glass-border: rgba(12,12,12,0.08);
@@ -33,7 +36,7 @@ html { scroll-behavior: smooth; }
   --white: #FFFFFF;
 }
 
-body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 
 
 
@@ -240,24 +243,32 @@ nav > * { pointer-events: auto; }
 .cs-hs-n { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 31px; letter-spacing: 0; color: #fff; line-height: 1; }
 .cs-hs-l { font-size: 11px; letter-spacing: 0.01em; text-transform: none; color: rgba(255,255,255,.3); margin-top: 4px; font-weight: 500; }
 
-/* ─── CONTENT LAYOUT ─── */
-.cs-content { max-width: 1000px; margin: 0 auto; padding: 0 56px 140px; }
 
 /* ─── OVERVIEW ─── */
 .cs-overview {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  margin: 56px 0 80px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 48px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 48px 0 72px;
+  background: transparent;
 }
-.cs-ov-cell { padding: 28px 32px; border-right: 1px solid var(--border); background: var(--white); }
+.cs-overview:has(> .cs-ov-cell:nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cs-ov-cell { padding: 0; border: none; background: transparent; }
 .cs-ov-cell:last-child { border-right: none; }
-.cs-ov-label { font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
-.cs-ov-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-
+.cs-ov-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 8px; line-height: 1.3;
+}
+.cs-ov-val { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
 /* ─── SECTION ─── */
 .cs-section { margin-bottom: 96px; }
 .cs-sec-label {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 16px;
   display: flex; align-items: center; gap: 12px;
 }
@@ -268,7 +279,7 @@ nav > * { pointer-events: auto; }
   font-size: clamp(22px, 2.73vw, 34px); line-height: 1.06; letter-spacing: 0; text-transform: none;
   margin-bottom: 28px;
 }
-.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: 720px; margin-bottom: 24px; }
+.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: none; width: 100%; margin-bottom: 24px; }
 .cs-body + .cs-body { margin-top: -8px; }
 .img-caption { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; text-align: center; letter-spacing: 0; }
 
@@ -278,17 +289,61 @@ nav > * { pointer-events: auto; }
 .sec-split-right { position: relative; }
 .sec-split-body { font-size: 14px; line-height: 1.7; color: var(--muted); }
 
+/* Icon ideation + informal test */
+.icon-test {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 36px 40px;
+  align-items: start;
+}
+.icon-test-copy { padding-top: 8px; }
+.icon-test-title {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 8px 0 14px;
+}
+.icon-test-figure { margin: 0; }
+.icon-test-figure img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  object-position: top center;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.ai-build-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-top: 8px;
+}
+
+/* Challenges submission containers */
+.cs-eval.challenge-grid {
+  gap: 16px;
+}
+.challenge-grid .cs-eval-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+.challenge-grid .cs-eval-item.is-rejected {
+  border-color: rgba(194,65,58,.22);
+  background: rgba(194,65,58,.04);
+}
+.challenge-grid .cs-eval-item.is-approved {
+  border-color: rgba(37,99,235,.22);
+  background: rgba(37,99,235,.04);
+}
+.challenge-grid .cs-eval-item.is-rejected .cs-eval-kicker { color: #C2413A; }
+.challenge-grid .cs-eval-item.is-approved .cs-eval-kicker { color: var(--cs-accent); }
+
 /* ─── BEFORE/AFTER ─── */
-.ba-row { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 16px; align-items: center; margin: 32px 0; }
-.ba-card { border-radius: 16px; padding: 32px; }
-.ba-red { background: rgba(201,58,82,.06); border: 1px solid rgba(201,58,82,.2); }
-.ba-green { background: var(--green-bg); border: 1px solid rgba(39,194,100,.2); }
-.ba-label { font-size: 11px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; margin-bottom: 12px; }
-.ba-red .ba-label { color: #C93A52; }
-.ba-green .ba-label { color: var(--green); }
-.ba-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 17px; text-transform: none; letter-spacing: 0; margin-bottom: 8px; }
-.ba-text { font-size: 14px; color: var(--muted); line-height: 1.65; }
-.ba-arrow { font-family: 'Lato', sans-serif; font-size: 25px; font-weight: 600; color: var(--border); text-align: center; }
 
 /* ─── CARDS ─── */
 .cards-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
@@ -330,32 +385,6 @@ nav > * { pointer-events: auto; }
 .impact-l { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
 .in-g { color: var(--green); }
 
-/* ─── LEARNINGS ─── */
-.learning {
-  background: var(--white); border: 1px solid var(--border);
-  border-radius: 14px; padding: 24px 28px;
-  display: flex; gap: 20px; align-items: flex-start;
-  margin-bottom: 2px; transition: border-color .2s;
-}
-.learning:hover { border-color: rgba(12,12,12,0.18); }
-.l-ico { display: none; }
-.l-text { font-size: 15px; line-height: 1.7; color: rgba(12,12,12,0.65); }
-.l-text strong { color: var(--ink); font-weight: 600; }
-
-/* ─── QUOTE ─── */
-.cs-quote {
-  border-radius: 20px; padding: 44px 52px; margin: 40px 0;
-  position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.06);
-}
-.cs-quote.dark { background: #0A0A0A; }
-.cs-quote::before {
-  content: '"'; position: absolute; top: -30px; left: 32px;
-  font-family: 'Lato', sans-serif; font-size: 156px;
-  color: rgba(0,0,0,.04); line-height: 1; pointer-events: none;
-}
-.cs-quote-text { font-family: 'Lato', sans-serif; font-size: 20px; line-height: 1.55; color: rgba(255,255,255,.85); position: relative; margin-bottom: 16px; font-style: normal; }
-.cs-quote-attr { font-size: 13px; color: rgba(255,255,255,.3); position: relative; }
-
 /* ─── DIVIDER ─── */
 .divider { height: 1px; background: var(--border); margin: 48px 0; }
 
@@ -367,17 +396,6 @@ nav > * { pointer-events: auto; }
 .cs-hero-video { aspect-ratio: 16 / 9; background: rgba(0,0,0,.2); }
 .vid-zoom.vid-expanded { width: 100% !important; border-radius: 10px !important; }
 
-/* ─── FOOTER CTA ─── */
-.cs-footer { border-radius: 22px; overflow: hidden; margin-top: 80px; border: 1px solid var(--border); }
-.cs-footer-inner { padding: 64px 56px; text-align: center; position: relative; }
-.cs-footer.green-foot { background: #0D1B52; }
-.cs-footer-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 41px; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 12px; }
-.cs-footer-sub { color: rgba(255,255,255,.4); font-size: 16px; margin-bottom: 32px; }
-.cs-footer-btns { display: flex; gap: 12px; justify-content: center; }
-.fb-primary { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,.35); color: #fff; display:inline-flex; align-items:center; gap:8px; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
-.fb-primary:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
-.fb-ghost { display:inline-flex; align-items:center; gap:8px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.65); background: transparent; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .2s, color .2s; }
-.fb-ghost:hover { border-color: rgba(255,255,255,.5); color: rgba(255,255,255,.9); }
 
 /* ─── IMG PLACEHOLDER ─── */
 .img-ph {
@@ -403,29 +421,20 @@ nav > * { pointer-events: auto; }
   .nav-cta { display: none; }
   .nav-burger { display: flex; }
   .cs-hero-band { padding-top: 112px; padding-left: 20px; padding-right: 20px; padding-bottom: 64px; }
-  .cs-content { padding: 0 20px 100px; }
-  .cs-overview { grid-template-columns: 1fr 1fr; }
-  .cs-ov-cell:nth-child(2) { border-right: none; }
-  .cs-ov-cell:nth-child(3) { border-top: 1px solid var(--border); }
-  .cs-ov-cell:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .cs-overview { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .cards-g3 { grid-template-columns: 1fr 1fr; }
   .cards-g2 { grid-template-columns: 1fr; }
   .impact-row { grid-template-columns: 1fr 1fr; }
-  .cs-footer-inner { padding: 40px 24px; }
-  .cs-footer-title { font-size: 28px; }
   .sec-split { grid-template-columns: 1fr; gap: 28px; }
-  .ba-row { grid-template-columns: 1fr; }
-  .ba-arrow { display: none; }
-  .icon-iter-row { flex-direction: column; }
-  .icon-iter-row figure { flex: none; max-width: 100%; width: 100%; }
+  .icon-test { grid-template-columns: 1fr; gap: 24px; }
+  .icon-test-figure img { max-height: none; }
+  .ai-build-grid { grid-template-columns: 1fr; gap: 24px; }
 }
 @media(max-width:600px) {
   .cards-g3 { grid-template-columns: 1fr; }
   .cs-hero-stats { flex-direction: column; width: 100%; border: none; gap: 0; }
   .cs-hs { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); padding: 20px 0; }
-  .cs-overview { grid-template-columns: 1fr; }
-  .cs-ov-cell { border-right: none !important; border-top: 1px solid var(--border); }
-  .cs-ov-cell:first-child { border-top: none; }
+  .cs-overview { grid-template-columns: 1fr; gap: 24px; }
   .cs-hero-kicker { justify-content: center; }
 }
 
@@ -461,7 +470,7 @@ nav > * { pointer-events: auto; }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
-<body>
+<body class="cs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
@@ -495,66 +504,109 @@ nav > * { pointer-events: auto; }
 <div class="cs-hero-band green-band">
   <div class="cs-hero-inner">
     <div class="cs-hero-kicker"><span class="live-dot"></span> Built &amp; shipped · LinkedIn Chrome extension · Nov 2025</div>
-    <h1 class="cs-hero-h1">I noticed a friction.<br>I built the fix.</h1>
-    <p class="cs-hero-desc">Built and shipped a LinkedIn Chrome extension in 2 weeks, solo end-to-end. Built with Claude, Cursor and Figma Make.</p>
-    <video class="cs-hero-video vid-zoom lazy-vid" aria-label="Draggit hero demo — draggable LinkedIn connect modal in action" loop muted playsinline style="width:65%;border-radius:20px;display:block;margin:36px auto 0;box-shadow:0 24px 64px rgba(0,0,0,.5);" preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video>
+    <h1 class="cs-hero-h1">Feature I’d love to see<br>on LinkedIn</h1>
+    <p class="cs-hero-desc">Every time I sent a connection note on LinkedIn, the Add Note modal covered the person's name. I built a Chrome extension so I could drag it out of the way and actually see who I was writing to.</p>
+    <video class="cs-hero-video vid-zoom lazy-vid" aria-label="Draggit hero demo, draggable LinkedIn connect modal in action" loop muted playsinline style="width:65%;border-radius:20px;display:block;margin:36px auto 0;box-shadow:0 24px 64px rgba(0,0,0,.5);" preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video>
   </div>
 </div>
 
-<!-- CONTENT -->
-<div class="cs-content">
+<!-- MAIN CONTENT SHELL -->
+<div class="cs-shell">
 
-  <!-- OVERVIEW META -->
-  <div class="cs-overview cs-reveal">
-    <div class="cs-ov-cell"><div class="cs-ov-label">My role</div><div class="cs-ov-val">Product Designer &amp; Builder (Solo)</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Timeline</div><div class="cs-ov-val">2 weeks, Nov 2025</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Platform</div><div class="cs-ov-val">Chrome Extension (Web)</div></div>
-    <div class="cs-ov-cell"><div class="cs-ov-label">Tools</div><div class="cs-ov-val">Figma, ChatGPT, Claude, Cursor, Figma Make</div></div>
-  </div>
+  <aside class="cs-toc" aria-label="On this page" id="csToc">
+    <div class="cs-toc-label">On this page</div>
+    <a href="#overview" data-toc="overview">Overview</a>
+    <a href="#problem" data-toc="problem">Problem</a>
+    <a href="#goal" data-toc="goal">Goal</a>
+    <a href="#design" data-toc="design">Design</a>
+    <a href="#build" data-toc="build">Build</a>
+    <a href="#product" data-toc="product">The product</a>
+    <a href="#challenges" data-toc="challenges">Challenges</a>
+    <a href="#impact" data-toc="impact">Impact</a>
+    <a href="#reflection" data-toc="reflection">Reflection</a>
+  </aside>
 
+  <div class="cs-main">
 
-  <!-- VISUAL PROCESS STRIP -->
-  <div style="margin-bottom:80px;" class="cs-reveal reveal-d2">
-    <div style="padding:36px 0 40px;border-bottom:1px solid var(--border);">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);margin-bottom:24px;">How this went from frustration to live product</div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;">
-        <div style="padding:24px 20px;text-align:center;border-right:1px solid var(--border);">
-          <div style="margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div>
-          <div style="font-size:13px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Spot Friction</div>
-          <div style="font-size:12px;color:rgba(12,12,12,0.65);line-height:1.5;">Personal frustration, modal hides name while I’m writing a note</div>
+  <!-- OVERVIEW -->
+  <div class="cs-section cs-reveal" id="overview">
+    <div class="cs-overview">
+      <div class="cs-ov-cell"><div class="cs-ov-label">My role</div><div class="cs-ov-val">Product Designer &amp; Builder (Solo)</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Timeline</div><div class="cs-ov-val">2 weeks, Nov 2025</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Platform</div><div class="cs-ov-val">Chrome Extension (Web)</div></div>
+      <div class="cs-ov-cell"><div class="cs-ov-label">Tools</div><div class="cs-ov-val">Figma, ChatGPT, Claude, Cursor, Figma Make</div></div>
+    </div>
+
+    <div class="cs-onemin">
+      <div class="cs-onemin-label">Project at a glance</div>
+      <div class="cs-onemin-grid">
+        <div>
+          <div class="cs-onemin-item-label">Problem</div>
+          <p class="cs-onemin-item-body">LinkedIn's Add Note modal covers the profile at the moment you need it to write something personal.</p>
         </div>
-        <div style="padding:24px 20px;text-align:center;border-right:1px solid var(--border);background:var(--white);">
-          <div style="margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
-          <div style="font-size:13px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Validate</div>
-          <div style="font-size:12px;color:rgba(12,12,12,0.65);line-height:1.5;">LinkedIn community post, 5+ people confirm same frustration</div>
+        <div>
+          <div class="cs-onemin-item-label">Goal</div>
+          <p class="cs-onemin-item-body">Fix the friction and ship on the Chrome Web Store so other people networking on LinkedIn could use it too.</p>
         </div>
-        <div style="padding:24px 20px;text-align:center;border-right:1px solid var(--border);">
-          <div style="margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
-          <div style="font-size:13px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Design</div>
-          <div style="font-size:12px;color:rgba(12,12,12,0.65);line-height:1.5;">6 options explored in Figma, drag handle chosen for zero learning curve</div>
+        <div>
+          <div class="cs-onemin-item-label">Approach</div>
+          <p class="cs-onemin-item-body">Six UI explorations, community validation, then a drag handle built with AI-assisted development.</p>
         </div>
-        <div style="padding:24px 20px;text-align:center;border-right:1px solid var(--border);background:var(--white);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"/></svg></div>
-          <div style="font-size:13px;font-weight: 600;color:var(--ink);margin-bottom:8px;">Build with AI</div>
-          <div style="font-size:12px;color:rgba(12,12,12,0.65);line-height:1.5;">PRD → Cursor → Figma Make. I directed, AI executed</div>
+        <div>
+          <div class="cs-onemin-item-label">Outcome</div>
+          <p class="cs-onemin-item-body">Live on the Chrome Web Store · 20+ users · 5★ rating</p>
         </div>
-        <div style="padding:24px 20px;text-align:center;background:var(--green-bg);">
-          <div style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M3.478 2.405a.75.75 0 0 0-.926.94l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.405Z"/></svg></div>
-          <div style="font-size:13px;font-weight: 600;color:var(--green);margin-bottom:8px;">Ship</div>
-          <div style="font-size:12px;color:rgba(12,12,12,0.65);line-height:1.5;">Rejected once, debugged permissions, resubmitted as Draggit. Live.</div>
+      </div>
+    </div>
+
+    <p class="cs-body" style="margin-bottom:8px;">How this went from frustration to live product</p>
+    <div class="cs-process">
+      <div class="cs-process-step">
+        <div class="cs-process-num">01</div>
+        <div>
+          <div class="cs-process-label">Spot friction</div>
+          <div class="cs-process-sub">Personal frustration: modal hides name while writing a note</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">02</div>
+        <div>
+          <div class="cs-process-label">Validate</div>
+          <div class="cs-process-sub">LinkedIn community post: 5+ people confirm the same pain</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">03</div>
+        <div>
+          <div class="cs-process-label">Design</div>
+          <div class="cs-process-sub">6 options in Figma: drag handle for zero learning curve</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">04</div>
+        <div>
+          <div class="cs-process-label">Build with AI</div>
+          <div class="cs-process-sub">PRD, Cursor for code, Figma Make for the icon</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">05</div>
+        <div>
+          <div class="cs-process-label">Ship</div>
+          <div class="cs-process-sub">Rejected once, fixed permissions, resubmitted as Draggit. Live.</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 01 PROBLEM -->
-  <div class="cs-section cs-reveal" style="margin-top:80px;">
+  <div class="cs-section cs-reveal" id="problem">
     <div class="cs-sec-label"><span class="n">01</span> Problem</div>
-    <h2 class="cs-sec-title" style="font-size:clamp(28px,3.5vw,44px);margin-bottom:32px;">The modal that blocked your context.</h2>
+    <h2 class="cs-sec-title" style="margin-bottom:32px;">The modal hid the profile while I wrote.</h2>
     <div class="sec-split">
       <div class="sec-split-left">
-        <p class="sec-split-body">LinkedIn’s “Add Note” modal opens directly on top of the person’s profile, hiding their name, title, and company at the exact moment you need it to write something personal. So you close the modal, re-read the profile, reopen the modal, try to hold the details in working memory, and start writing. Every time. For every connection.</p>
-        <p class="sec-split-body">A small friction, but one that compounds fast when you’re actively networking. And for a platform built around meaningful connection, it was a surprisingly avoidable problem.</p>
+        <p class="sec-split-body">LinkedIn’s “Add Note” modal sits on top of the profile. Name, title, company, all hidden right when I need them to write something personal. My workaround was always the same: close the modal, scan the profile again, reopen it, try to remember the details, start typing. Every connection. Every time.</p>
+        <p class="sec-split-body">It sounds small until you’re sending ten notes in a row. The friction stacks fast, and I got tired of generic messages because I couldn’t double-check a spelling or a company name without that loop.</p>
       </div>
       <div class="sec-split-right">
         <figure style="margin:0;">
@@ -564,66 +616,54 @@ nav > * { pointer-events: auto; }
       </div>
     </div>
 
-    <!-- Validated callout -->
-    <div style="margin-top:36px;background:#EEF2FF;border:1px solid rgba(37,99,235,.15);border-radius:20px;padding:32px 36px 28px;">
-      <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:8px;">Validated fast · LinkedIn community post</div>
-      <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(22px, 2.73vw, 31px);letter-spacing: 0;line-height:1.1;color:var(--ink);margin-bottom:16px;">5+ responses within hours.</div>
-      <p style="font-size:14px;color:rgba(12,12,12,0.62);line-height:1.7;margin:0 0 28px;">I posted about the friction on LinkedIn. Product designers and engineers replied within hours confirming the same pain. That was the signal I needed to move forward.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-        <div style="background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;">Soumyarup Lahiri</div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Engineer at Apple</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">“This is something I deal with every single day.”</p>
+    <!-- Validated responses — Salesforce-style label + quotes (no tinted card) -->
+    <div style="margin-top:40px;">
+      <div style="font-size:11px;font-weight:600;text-transform:none;letter-spacing:0.01em;color:var(--cs-accent);margin-bottom:20px;display:flex;align-items:center;gap:12px;">Validated with actual users, responses from launch post <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+      <p class="cs-body">I posted about the friction on LinkedIn. Within hours, product designers and engineers replied confirming the same pain. That was the signal I needed to keep going.</p>
+      <div class="cs-quote-grid">
+        <div class="cs-quote">
+          <p class="cs-quote-text">This is something I deal with every single day.</p>
+          <div class="cs-quote-attr">Soumyarup Lahiri · Engineer at Apple</div>
         </div>
-        <div style="background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;">Prarabdh G.</div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">MS ECE · Carnegie Mellon</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">“Pretty cool solution. I would even like it.”</p>
+        <div class="cs-quote">
+          <p class="cs-quote-text">Pretty cool solution. I would even like it.</p>
+          <div class="cs-quote-attr">Prarabdh G. · MS ECE, Carnegie Mellon</div>
         </div>
-        <div style="background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;">Akanksha Murmure</div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Sr Product Designer</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.6;margin:0;">“So relatable! Love the speed of your brainstorming.”</p>
+        <div class="cs-quote">
+          <p class="cs-quote-text">So relatable! Love the speed of your brainstorming.</p>
+          <div class="cs-quote-attr">Akanksha Murmure · Sr Product Designer</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- GOAL -->
-  <div class="cs-section cs-reveal" style="margin-top:80px;">
+  <div class="cs-section cs-reveal" id="goal">
     <div class="cs-sec-label">The goal</div>
-    <h2 class="cs-sec-title" style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(28px, 3.9vw, 44px);text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:32px;">Find a fix that anyone could use.</h2>
+    <h2 class="cs-sec-title">Ship something other people could install.</h2>
+    <p class="cs-body">I didn’t want another private Figma prototype. I wanted something I could put on the Chrome Web Store so other people networking on LinkedIn could use it too.</p>
 
-    <!-- Single blue-tinted card -->
-    <div style="background:var(--green-bg);border:1px solid rgba(37,99,235,0.15);border-radius:20px;padding:36px 40px;">
-      <!-- Goal label + statement -->
-      <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:16px;">Goal</div>
-      <p style="font-size:clamp(18px,2.2vw,22px);font-weight:600;color:var(--ink);line-height:1.5;margin:0 0 36px;">Fix the UX friction on LinkedIn’s “Add Note” modal and ship a solution anyone could use publicly, not just a personal workaround.</p>
-      <!-- Divider -->
-      <div style="height:1px;background:rgba(37,99,235,0.15);margin-bottom:32px;"></div>
-      <!-- Two columns -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
-        <div>
-          <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:12px;">The friction</div>
-          <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">LinkedIn’s modal covers the person’s profile at the exact moment you need to read it to write something personal.</p>
-        </div>
-        <div>
-          <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:12px;">The constraint</div>
-          <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Lightweight, Chrome-compatible, no personal data parsed or recorded, and simple enough to ship publicly on the Chrome Web Store.</p>
-        </div>
+    <div class="sol-feat-meta" style="margin-bottom:0;">
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">The friction</div>
+        <p class="sol-feat-meta-v">Every time I hit Add a note, LinkedIn’s modal sat on top of the profile. Name, title, company, gone. I’d close it, re-read, reopen, and try to remember what I’d just seen. After enough generic connection notes, I got tired of that loop.</p>
+      </div>
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">The constraint</div>
+        <p class="sol-feat-meta-v">After Chrome Web Store rejected my first submission, I realised the extension had to stay within Chrome’s rules: lightweight, no broad permissions, and no personal data parsed or recorded from the person I was messaging. That rejection forced the constraints that shaped the final build.</p>
       </div>
     </div>
   </div>
 
   <!-- 02 DESIGN PROCESS -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="design">
     <div class="cs-sec-label"><span class="n">02</span> Design process</div>
-    <h2 class="cs-sec-title">Two decisions. Both tested.</h2>
+    <h2 class="cs-sec-title">Six sketches, then a drag handle.</h2>
 
     <div class="sec-split" style="margin-bottom:32px;align-items:start;">
       <div class="sec-split-left">
-        <p class="sec-split-body">I started by sketching on paper, not Figma. Six approaches for the same constraint: how do you expose profile context without creating a new interaction pattern? Each one tested against three questions: does it feel native? Does it break LinkedIn’s layout? Can it be built safely without reading personal data?</p>
-        <p class="sec-split-body">One concept cleared all three. Then the icon needed two tries.</p>
+        <p class="sec-split-body">I sketched on paper before opening Figma. Six ways to expose profile context without inventing a new pattern. For each I asked: does it feel native on LinkedIn? Does it break the layout? Can I build it without touching personal data?</p>
+        <p class="sec-split-body">The drag handle passed all three. The icon took two rounds with friends before we landed on the six-dot grip.</p>
       </div>
       <div class="sec-split-right">
         <figure style="margin:0;">
@@ -635,95 +675,87 @@ nav > * { pointer-events: auto; }
 
     <!-- Why drag handle -->
     <div style="margin-top:36px;">
-      <p style="font-size:13px;font-weight:500;color:var(--muted);margin-bottom:16px;">Why the final concept was selected for the build</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-        <div style="background:#EEF2FF;border-radius:16px;padding:24px 24px;">
-          <div style="margin-bottom:16px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.257a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .906-.143Z"/></svg></div>
-          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;">Lightweight and technically feasible</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.62);line-height:1.6;margin:0;">A drag handle requires minimal DOM injection, no scraping, no new UI surface. One element. That’s it.</p>
+      <p style="font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px;">Why the final concept was selected for the build</p>
+      <div class="cs-loop">
+        <div class="cs-loop-step">
+          <div class="cs-loop-num">01</div>
+          <div class="cs-loop-label">Lightweight and technically feasible</div>
+          <p class="cs-loop-body">A drag handle requires minimal DOM injection, no scraping, no new UI surface. One element. That’s it.</p>
         </div>
-        <div style="background:#EEF2FF;border-radius:16px;padding:24px 24px;">
-          <div style="margin-bottom:16px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"/></svg></div>
-          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;">Simplest to build with AI</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.62);line-height:1.6;margin:0;">Less complex logic meant Cursor could generate cleaner, more reliable code. Simpler to describe in a PRD, fewer edge cases to get wrong.</p>
+        <div class="cs-loop-step">
+          <div class="cs-loop-num">02</div>
+          <div class="cs-loop-label">Simplest to build with AI</div>
+          <p class="cs-loop-body">Less complex logic meant Cursor could generate cleaner, more reliable code. Simpler to describe in a PRD, fewer edge cases to get wrong.</p>
         </div>
-        <div style="background:#EEF2FF;border-radius:16px;padding:24px 24px;">
-          <div style="margin-bottom:16px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.705-3.079Z"/></svg></div>
-          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;">Zero personal data involved</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.62);line-height:1.6;margin:0;">Critical: the extension doesn’t parse or record any personal data from the person receiving the connection request. Privacy-safe by design.</p>
+        <div class="cs-loop-step">
+          <div class="cs-loop-num">03</div>
+          <div class="cs-loop-label">Zero personal data involved</div>
+          <p class="cs-loop-body">Critical: the extension doesn’t parse or record any personal data from the person receiving the connection request. Privacy-safe by design.</p>
         </div>
       </div>
     </div>
 
-    <!-- Icon iterations -->
-    <div style="margin-top:36px;">
-      <div class="icon-iter-row" style="display:flex;gap:24px;align-items:flex-start;">
-        <figure style="margin:0;flex:0 0 340px;max-width:340px;">
-          <img src="assets/Icon Ideation.png" alt="Icon iteration explorations for Draggit" style="width:100%;border-radius:14px;display:block;border:1px solid var(--border);box-shadow:0 8px 28px rgba(0,0,0,.08);" width="1016" height="1556" loading="lazy" decoding="async">
-          <p class="img-caption" style="margin-top:12px;">Icon ideation sketches, exploring drag metaphors before landing on the 6-dot grip</p>
-        </figure>
-        <div style="flex:1;padding-top:8px;">
-          <div style="background:rgba(37,99,235,0.08);border-radius:16px;padding:20px 24px;">
-            <div style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#2563EB;margin-bottom:12px;">Informal test</div>
-            <p style="font-size:16px;color:var(--ink);line-height:1.7;margin:0;">Showed two icon options to two friends. Both picked the 6 dots. Both guessed “drag” without prompting.</p>
-          </div>
-        </div>
+    <!-- Icon ideation + informal test -->
+    <div class="icon-test" style="margin-top:48px;">
+      <div class="icon-test-copy">
+        <div class="cs-whats-next-label">Informal test</div>
+        <p class="icon-test-title">Both friends picked the 6-dot grip without being told what it meant.</p>
+        <p class="cs-body" style="margin-bottom:0;">I showed two icon options to two friends. Both chose the six dots. Both guessed “drag” without prompting. That was enough for me to stop iterating the metaphor and move on to the build.</p>
       </div>
+      <figure class="icon-test-figure">
+        <img src="assets/Icon Ideation.png" alt="Icon iteration explorations for Draggit" width="1016" height="1556" loading="lazy" decoding="async">
+        <figcaption class="img-caption">Icon ideation sketches, exploring drag metaphors before landing on the 6-dot grip</figcaption>
+      </figure>
     </div>
   </div>
 
   <!-- 03 BUILD PROCESS -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="build">
     <div class="cs-sec-label"><span class="n">03</span> Build process</div>
-    <h2 class="cs-sec-title">Vibecoded with AI tools.</h2>
-    <p class="cs-body">I didn’t just prompt-and-paste. I treated AI as a specialized collaborator on each phase of the build, with a different tool playing a different role. The design and product decisions stayed mine throughout.</p>
+    <h2 class="cs-sec-title">How I built it with AI.</h2>
+    <p class="cs-body">I used different AI tools for different jobs: feasibility, the PRD, the code, the icon iterations. I still owned every product call, reviewed every output, and debugged when LinkedIn’s DOM misbehaved.</p>
 
-    <!-- AI vertical timeline -->
-    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
-      <div style="display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;">
-        <div style="width:48px;height:48px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
-          <img src="assets/Chat GPT logo.jpg" alt="ChatGPT" style="width:100%;height:100%;object-fit:cover;" width="980" height="980" loading="lazy" decoding="async">
+    <div class="cs-loop ai-build-grid">
+      <div class="cs-loop-step">
+        <div style="width:40px;height:40px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;">
+          <img src="assets/Chat GPT logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" width="980" height="980" loading="lazy" decoding="async">
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px 24px;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:8px;">ChatGPT: feasibility check</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.65;margin:0;">Before writing code, used ChatGPT to evaluate the technical feasibility of each solution option. Key question: <em>what can a Chrome extension actually do to LinkedIn’s DOM?</em> Confirmed injecting a drag handle via content script was viable.</p>
-        </div>
+        <div class="cs-loop-num">01</div>
+        <div class="cs-loop-label">ChatGPT: feasibility check</div>
+        <p class="cs-loop-body">Before writing code, I asked ChatGPT what a Chrome extension can actually do to LinkedIn’s DOM. That confirmed a content-script drag handle was viable.</p>
       </div>
-      <div style="display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;">
-        <div style="width:48px;height:48px;border-radius:50%;background:#CC5B2B;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
-          <img src="assets/claude_logo.jpeg" alt="Claude" style="width:100%;height:100%;object-fit:cover;" width="200" height="200" loading="lazy" decoding="async">
+      <div class="cs-loop-step">
+        <div style="width:40px;height:40px;border-radius:50%;background:#CC5B2B;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;">
+          <img src="assets/claude_logo.jpeg" alt="" style="width:100%;height:100%;object-fit:cover;" width="200" height="200" loading="lazy" decoding="async">
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px 24px;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:8px;">Claude: built the PRD</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.65;margin:0;">Wrote the full PRD, translating interaction specs, edge cases, and design decisions into structured engineering requirements. Having a PRD meant Cursor had clear context and constraints, not just vibes.</p>
-        </div>
+        <div class="cs-loop-num">02</div>
+        <div class="cs-loop-label">Claude: built the PRD</div>
+        <p class="cs-loop-body">I wrote the full PRD: interactions, edge cases, and design decisions spelled out for engineering. Cursor worked better with that context than with loose prompts.</p>
       </div>
-      <div style="display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;">
-        <div style="width:48px;height:48px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
-          <img src="assets/Cursor_logo.png" alt="Cursor" style="width:100%;height:100%;object-fit:cover;" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="cs-loop-step">
+        <div style="width:40px;height:40px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;">
+          <img src="assets/Cursor_logo.png" alt="" style="width:100%;height:100%;object-fit:cover;" width="1024" height="1024" loading="lazy" decoding="async">
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px 24px;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:8px;">Cursor: built the product</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.65;margin:0;">Built the Chrome extension: manifest, content script, drag logic, position memory. I directed the build, reviewed every output, debugged failures, and iterated when LinkedIn’s dynamic DOM caused issues. Cursor wrote code; I owned the product.</p>
-        </div>
+        <div class="cs-loop-num">03</div>
+        <div class="cs-loop-label">Cursor: built the product</div>
+        <p class="cs-loop-body">Built the Chrome extension: manifest, content script, drag logic, position memory. I directed the build, reviewed every output, and debugged when LinkedIn’s DOM caused issues.</p>
       </div>
-      <div style="display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;">
-        <div style="width:48px;height:48px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
-          <img src="assets/Figma Make Logo.png" alt="Figma Make" style="width:72%;height:72%;object-fit:contain;" width="278" height="284" loading="lazy" decoding="async">
+      <div class="cs-loop-step">
+        <div style="width:40px;height:40px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;">
+          <img src="assets/Figma Make Logo.png" alt="" style="width:72%;height:72%;object-fit:contain;" width="278" height="284" loading="lazy" decoding="async">
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px 24px;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:12px;text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:8px;">Figma Make: iterated the icon</div>
-          <p style="font-size:13px;color:rgba(12,12,12,0.65);line-height:1.65;margin:0;">Rapidly explored UI variations of the drag handle and icon: color, size, shape, hover states without touching code each time. Landed on the 6-dot grid that tested best with real users.</p>
-        </div>
+        <div class="cs-loop-num">04</div>
+        <div class="cs-loop-label">Figma Make: iterated the icon</div>
+        <p class="cs-loop-body">Rapidly explored drag handle and icon variations without touching code each time. Landed on the 6-dot grid that tested best with real users.</p>
       </div>
     </div>
   </div>
 
   <!-- THE PRODUCT -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="product">
     <div class="cs-sec-label"><span class="n">04</span> The product</div>
-    <h2 class="cs-sec-title">One drag. Full context restored.</h2>
-    <p class="cs-body" style="font-size:15px;font-weight:500;letter-spacing:.01em;">The Product: Connect with Convenience</p>
+    <h2 class="cs-sec-title">Drag the modal. Keep the profile in view.</h2>
+    <p class="cs-body" style="font-size:15px;font-weight:500;letter-spacing:.01em;">What shipped: a small handle on the modal you can move anywhere on screen.</p>
 
     <video aria-label="Draggit prototype walkthrough video" loop muted playsinline class="vid-zoom lazy-vid" style="width:72%;border-radius:20px;display:block;margin:32px auto;box-shadow:0 24px 64px rgba(0,0,0,.18);" preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video>
 
@@ -747,33 +779,32 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 05 CHALLENGES -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="challenges">
     <div class="cs-sec-label"><span class="n">05</span> Challenges</div>
-    <h2 class="cs-sec-title">Rejected by Chrome. Debugged. Resubmitted.</h2>
+    <h2 class="cs-sec-title">Chrome rejected the first submission.</h2>
 
-    <p class="cs-body" style="margin-top:24px;margin-bottom:32px;">After submitting, I received a rejection email. I was gutted, I’d put real work into this. But I decided to sit with it, read through the manifest carefully, understand exactly why Chrome had flagged it, and fix it properly. I’d gotten this far. I wasn’t stopping at the finish line.</p>
+    <p class="cs-body" style="margin-top:24px;margin-bottom:32px;">The first store submission came back rejected. I was gutted. I’d put real work into ConnectRight. I read the manifest line by line, figured out which permission was too broad, scoped it down, renamed the extension Draggit, and resubmitted.</p>
 
-    <div class="ba-row">
-      <div class="ba-card ba-red">
-        <div class="ba-label"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#C2413A;margin-right:8px;vertical-align:1px;" aria-hidden="true"></span>Submission 1: rejected</div>
-        <div class="ba-title">ConnectRight</div>
-        <p class="ba-text">Overly broad manifest permission flagged by Chrome. No appeal. Fix and resubmit.</p>
+    <div class="cs-eval challenge-grid">
+      <div class="cs-eval-item is-rejected">
+        <div class="cs-eval-kicker">Submission 1: rejected</div>
+        <div class="cs-eval-title">ConnectRight</div>
+        <p class="cs-eval-body">Overly broad manifest permission flagged by Chrome. No appeal. Fix and resubmit.</p>
       </div>
-      <div class="ba-arrow">→</div>
-      <div class="ba-card ba-green" id="draggit-approved-v2" style="position:relative;overflow:hidden;">
+      <div class="cs-eval-item is-approved" id="draggit-approved-v2" style="overflow:hidden;">
         <canvas id="confetti-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
-        <div class="ba-label"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1A8F4A;margin-right:8px;vertical-align:1px;" aria-hidden="true"></span>Submission 2: approved</div>
-        <div class="ba-title">Draggit</div>
-        <p class="ba-text">Scoped permission to minimum needed. Rewrote manifest fields. Approved within 72 hours.</p>
+        <div class="cs-eval-kicker">Submission 2: approved</div>
+        <div class="cs-eval-title">Draggit</div>
+        <p class="cs-eval-body">Scoped permission to minimum needed. Rewrote manifest fields. Approved within 72 hours.</p>
       </div>
     </div>
   </div>
 
   <!-- 06 IMPACT -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="impact">
     <div class="cs-sec-label"><span class="n">06</span> Impact</div>
-    <h2 class="cs-sec-title">Goal met. Then some.</h2>
-    <p class="cs-body" style="margin-bottom:32px;">From a personal frustration to a live product with real users, the goal of fixing the friction and shipping it publicly was fully realised.</p>
+    <h2 class="cs-sec-title">It’s live, and people use it.</h2>
+    <p class="cs-body" style="margin-bottom:32px;">I started with my own annoyance at the Add Note modal. It’s on the Chrome Web Store now, with active users and a 5★ rating. The friction I felt is the one other people told me they felt too.</p>
     <div class="impact-row" style="grid-template-columns:repeat(3,1fr);">
       <div class="impact-card"><div class="impact-n in-g">✓</div><div class="impact-l">Live on Chrome Web Store</div></div>
       <div class="impact-card"><div class="impact-n in-g">20+</div><div class="impact-l">Active users</div></div>
@@ -782,59 +813,50 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 07 REFLECTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="reflection">
     <div class="cs-sec-label"><span class="n">07</span> Reflection</div>
-    <h2 class="cs-sec-title" style="font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(28px, 3.9vw, 44px);text-transform: none;letter-spacing: 0;color:var(--ink);margin-bottom:32px;">What I took away.</h2>
+    <h2 class="cs-sec-title" style="margin-bottom:32px;">What I took away.</h2>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-      <!-- Card 1 -->
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 28px;">
-        <div style="margin-bottom:20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.257a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .906-.143Z"/></svg></div>
-        <div style="font-size:16px;font-weight: 600;color:var(--ink);margin-bottom:12px;">Build fast. Fail fast. Learn faster.</div>
-        <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">Simply animating a concept in Figma gave me everything I needed: validation that the pain was real, and early feedback on what features people actually wanted. I didn’t need a polished prototype, a rough animation was enough to get signal.</p>
+    <div class="learnings-grid">
+      <div class="learning">
+        <p class="l-text"><strong>A rough animation was enough to test the idea.</strong> I posted a quick Figma animation on LinkedIn before I wrote production code. People replied within hours saying they had the same problem. That was enough for me to keep going.</p>
       </div>
-      <!-- Card 2 -->
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 28px;">
-        <div style="margin-bottom:20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z"/></svg></div>
-        <div style="font-size:16px;font-weight: 600;color:var(--ink);margin-bottom:12px;">Rejection is a debugging task.</div>
-        <p style="font-size:14px;line-height:1.75;color:rgba(12,12,12,0.62);margin:0;">The Chrome Store rejection forced me to understand the permission model properly. Highest-value moment of the whole build.</p>
+      <div class="learning">
+        <p class="l-text"><strong>The rejection taught me the permission model.</strong> Fixing the manifest after rejection meant I finally understood what Chrome allows and why. Annoying in the moment, but probably the most useful hour of the whole project.</p>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER CTA -->
-  <div class="cs-footer green-foot">
-    <div class="cs-footer-inner">
-      <h3 class="cs-footer-title">Try Draggit yourself.</h3>
-      <p class="cs-footer-sub">Live on the Chrome Web Store · Free · No account needed · Works immediately</p>
-      <div class="cs-footer-btns">
-        <a href="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf?utm_source=item-share-cb" target="_blank" class="fb-primary" rel="noopener noreferrer">↗ Open on Chrome Web Store</a>
-        <a href="mailto:rheamittal0401@gmail.com" class="fb-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58A3.09 3.09 0 0 0 4.62 20.25h14.76a3.09 3.09 0 0 0 3.12-3V8.67l-8.29 5.493a1.5 1.5 0 0 1-1.62 0L1.5 8.67Z"/><path d="M21 6.257V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v.257l9 5.985 9-5.985Z"/></svg> Say hello to Rhea</a>
-      </div>
+  <div class="cs-contact cs-reveal">
+    <h2 class="cs-contact-title">Let's get in touch.</h2>
+    <p class="cs-contact-sub">Try Draggit on the Chrome Web Store, or reach out if you want to talk through how it was built.</p>
+    <div class="cs-contact-actions">
+      <a href="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="cs-contact-btn">↗ Open on Chrome Web Store</a>
+      <a href="mailto:rheamittal0401@gmail.com" class="cs-contact-btn secondary">Contact me</a>
     </div>
   </div>
 
-  <!-- VIEW MORE PROJECTS -->
-  <div style="padding:48px 0;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">View more projects</div>
-      <a href="work.html" style="font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:100px;transition:color .2s,border-color .2s;" onmouseenter="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();this.style.borderColor='rgba(0,0,0,.2)'" onmouseleave="this.style.color='';this.style.borderColor=''">View all 8 ↗</a>
+  <div class="cs-more cs-reveal">
+    <div class="cs-more-head">
+      <div class="cs-more-label">More projects</div>
+      <a href="work.html" class="cs-more-all">View all ↗</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <a href="cliqueprize.html" style="display:block;text-decoration:none;color:inherit;background:rgba(125,26,46,.06);border:1px solid rgba(125,26,46,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(125,26,46,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(125,26,46,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#C4566A;margin-bottom:12px;">B2B SaaS platform</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">CliquePrize</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Small businesses deserved a landing page that spoke their language. We rebuilt it.</p>
+    <div class="cs-more-grid">
+      <a href="cliqueprize.html" class="cs-more-card" style="--nc:#7D1A2E;">
+        <div class="cs-more-tag">B2B SaaS · Visual design</div>
+        <div class="cs-more-title">Redesigned and rewrote the landing page</div>
+        <p class="cs-more-desc">Redesigned and rewrote the landing page for SMBs to fit client expectations.</p>
       </a>
-      <a href="opsiq.html" style="display:block;text-decoration:none;color:inherit;background:rgba(59,111,212,.06);border:1px solid rgba(59,111,212,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(59,111,212,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(59,111,212,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#7EB8FF;margin-bottom:12px;">AI dashboard [NDA]</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">OpsIQ</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Small businesses had the data. They couldn’t use it. We built the tool that changes that.</p>
+      <a href="opsiq.html" class="cs-more-card" style="--nc:#3B6FD4;">
+        <div class="cs-more-tag">AI dashboard [NDA]</div>
+        <div class="cs-more-title">Operations Dashboards optimized for SMBs</div>
+        <p class="cs-more-desc">Operations Dashboards optimized for SMBs. Interviewed, researched, and designed a dashboard that connected fragmented data.</p>
       </a>
     </div>
   </div>
 
-</div><!-- /cs-content -->
+  </div><!-- /cs-main -->
+</div><!-- /cs-shell -->
 
 <script>
 // ─── HAMBURGER ───
@@ -977,6 +999,7 @@ if (productFeatures) {
 <script src="scripts/lazy-vid.js"></script>
 <script src="scripts/nav-pill.js" defer></script>
 </main>
+<script src="scripts/case-study-toc.js" defer></script>
 <script src="scripts/a11y.js" defer></script>
 </body>
 </html>

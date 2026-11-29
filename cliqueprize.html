@@ -5,16 +5,19 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5F4F0">
-<title>CliquePrize | Rhea Mittal</title>
+<title>Redesigned and rewrote the landing page | Rhea Mittal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=textwidth2">
+<link rel="stylesheet" href="styles/case-study-shell.css?v=textwidth2">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 :root {
+  --cs-accent: #7D1A2E;
+  --cs-accent-bg: rgba(125,26,46,0.07);
   --glass-bg: rgba(245,244,240,0.94);
   --glass-bg-strong: #FFFFFF;
   --glass-border: rgba(12,12,12,0.08);
@@ -33,7 +36,7 @@ html { scroll-behavior: smooth; }
   --white: #FFFFFF;
 }
 
-body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 
 
 
@@ -236,24 +239,32 @@ nav > * { pointer-events: auto; }
 .cs-hs-n { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 31px; letter-spacing: 0; color: #fff; line-height: 1; }
 .cs-hs-l { font-size: 11px; letter-spacing: 0.01em; text-transform: none; color: rgba(255,255,255,.3); margin-top: 4px; font-weight: 500; }
 
-/* ─── CONTENT WRAPPER ─── */
-.cs-content { max-width: 1000px; margin: 0 auto; padding: 0 56px 140px; }
 
 /* ─── OVERVIEW META ─── */
 .cs-overview {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  margin: 56px 0 80px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 48px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 48px 0 72px;
+  background: transparent;
 }
-.cs-ov-cell { padding: 28px 32px; border-right: 1px solid var(--border); background: var(--white); }
+.cs-overview:has(> .cs-ov-cell:nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cs-ov-cell { padding: 0; border: none; background: transparent; }
 .cs-ov-cell:last-child { border-right: none; }
-.cs-ov-label { font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
-.cs-ov-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-
+.cs-ov-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 8px; line-height: 1.3;
+}
+.cs-ov-val { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
 /* ─── SECTION ANATOMY ─── */
 .cs-section { margin-bottom: 96px; }
 .cs-sec-label {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 16px;
   display: flex; align-items: center; gap: 12px;
 }
@@ -267,7 +278,7 @@ nav > * { pointer-events: auto; }
   font-size: clamp(22px, 2.73vw, 34px); line-height: 1.06;
   letter-spacing: 0; text-transform: none; margin-bottom: 28px;
 }
-.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: 720px; margin-bottom: 24px; }
+.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: none; width: 100%; margin-bottom: 24px; }
 .cs-body + .cs-body { margin-top: -8px; }
 
 /* ─── IMAGE CAPTION ─── */
@@ -348,16 +359,6 @@ nav > * { pointer-events: auto; }
 .in-g { color: var(--green); }
 .in-o { color: var(--green); }
 
-/* ─── LEARNINGS ─── */
-.learning {
-  background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px;
-  display: flex; gap: 20px; align-items: flex-start; margin-bottom: 2px; transition: border-color .2s;
-}
-.learning:hover { border-color: rgba(12,12,12,0.18); }
-.l-ico { display: none; }
-.l-text { font-size: 15px; line-height: 1.7; color: rgba(12,12,12,0.65); }
-.l-text strong { color: var(--ink); font-weight: 600; }
-
 /* ─── CALLOUT STRIP ─── */
 .callout-strip { border-radius: 14px; padding: 24px 32px; display: flex; align-items: center; gap: 20px; margin: 24px 0; }
 .callout-strip.green-strip { background: var(--green-bg); border: 1px solid rgba(125,26,46,.25); }
@@ -391,17 +392,6 @@ nav > * { pointer-events: auto; }
 .cs-hero-video { aspect-ratio: 16 / 9; background: rgba(0,0,0,.2); }
 .vid-zoom.vid-expanded { width: 100% !important; border-radius: 10px !important; }
 
-/* ─── FOOTER CTA ─── */
-.cs-footer { border-radius: 22px; overflow: hidden; margin-top: 80px; border: 1px solid var(--border); }
-.cs-footer-inner { padding: 64px 56px; text-align: center; position: relative; }
-.cs-footer.orange-foot { background: #3D0A22; }
-.cs-footer-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 41px; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 12px; }
-.cs-footer-sub { color: rgba(255,255,255,.4); font-size: 16px; margin-bottom: 32px; }
-.cs-footer-btns { display: flex; gap: 12px; justify-content: center; }
-.fb-primary { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,.35); color: #fff; display:inline-flex; align-items:center; gap:8px; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
-.fb-primary:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
-.fb-ghost { display:inline-flex; align-items:center; gap:8px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.65); background: transparent; padding: 16px 32px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .2s, color .2s; }
-.fb-ghost:hover { border-color: rgba(255,255,255,.5); color: rgba(255,255,255,.9); }
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 900px) {
@@ -411,10 +401,7 @@ nav > * { pointer-events: auto; }
   .nav-cta { display: none; }
   .nav-burger { display: flex; }
   .cs-hero-band { padding: 100px 20px 64px; }
-  .cs-content { padding: 0 20px 100px; }
-  .cs-overview { grid-template-columns: 1fr 1fr !important; }
-  .cs-ov-cell:nth-child(even) { border-right: none; }
-  .cs-ov-cell:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .cs-overview { grid-template-columns: 1fr 1fr !important; gap: 28px 32px; }
   .cards-g3 { grid-template-columns: 1fr 1fr; }
   .cards-g2 { grid-template-columns: 1fr; }
   .impact-row { grid-template-columns: 1fr 1fr; }
@@ -424,16 +411,12 @@ nav > * { pointer-events: auto; }
   .proc-rail { flex-direction: column; border-radius: 16px; }
   .proc-step { border-right: none; border-bottom: 1px solid var(--border); }
   .proc-step:last-child { border-bottom: none; }
-  .cs-footer-inner { padding: 40px 24px; }
-  .cs-footer-title { font-size: 28px; }
 }
 @media (max-width: 600px) {
   .cards-g3 { grid-template-columns: 1fr; }
   .cs-hero-stats { flex-direction: column; width: 100%; border: none; gap: 0; }
   .cs-hs { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); padding: 20px 0; }
-  .cs-overview { grid-template-columns: 1fr; }
-  .cs-ov-cell { border-right: none !important; border-top: 1px solid var(--border); }
-  .cs-ov-cell:first-child { border-top: none; }
+  .cs-overview { grid-template-columns: 1fr; gap: 24px; }
 }
 
 .footer-bar { border-top: 1px solid var(--border); padding: 20px 56px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
@@ -458,7 +441,7 @@ nav > * { pointer-events: auto; }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
-<body>
+<body class="cs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
@@ -493,18 +476,34 @@ nav > * { pointer-events: auto; }
 <div class="cs-hero-band">
   <div class="cs-hero-inner">
     <div class="cs-hero-kicker"><span class="live-dot"></span> Product design · Live in production</div>
-    <h1 class="cs-hero-h1">Rewrote the pitch.<br>Rebuilt the page.</h1>
-    <p class="cs-hero-desc">CliquePrize wasn’t connecting with their target users. I rebuilt the landing page’s IA and UX writing around 4 core questions every SMB owner actually asks, driving a 24% lift in CTR.</p>
+    <h1 class="cs-hero-h1">Redesigned and rewrote<br>the landing page</h1>
+    <p class="cs-hero-desc">The brief was “redesign the homepage.” I spent the first week finding out who actually lands there, then rebuilt copy, structure, and UI around small business owners who had never heard of the product.</p>
     <video class="cs-hero-video vid-zoom lazy-vid" aria-label="CliquePrize redesigned landing page hero walkthrough" loop muted playsinline style="width:65%;border-radius:20px;display:block;margin:40px auto 0;box-shadow:0 24px 64px rgba(0,0,0,.45);" preload="none" data-src="assets/CliquePrize/Full redesigned page, mobile + desktop_hero.mp4" poster="assets/posters/full-redesigned-page-mobile-desktop-hero.jpg"></video>
   </div>
 </div>
 
 
-<!-- MAIN CONTENT -->
-<div class="cs-content">
+<!-- MAIN CONTENT SHELL -->
+<div class="cs-shell">
 
-  <!-- OVERVIEW META -->
-  <div class="cs-overview cs-reveal" style="grid-template-columns:repeat(5,1fr);">
+  <aside class="cs-toc" aria-label="On this page" id="csToc">
+    <div class="cs-toc-label">On this page</div>
+    <a href="#overview" data-toc="overview">Overview</a>
+    <a href="#goal" data-toc="goal">Goal</a>
+    <a href="#context" data-toc="context">Context</a>
+    <a href="#research" data-toc="research">Research</a>
+    <a href="#ia" data-toc="ia">Information architecture</a>
+    <a href="#design-system" data-toc="design-system">Design system</a>
+    <a href="#redesign" data-toc="redesign">Visual redesign</a>
+    <a href="#writing" data-toc="writing">UX writing</a>
+    <a href="#impact" data-toc="impact">Impact</a>
+    <a href="#reflection" data-toc="reflection">Reflection</a>
+  </aside>
+
+  <div class="cs-main">
+
+  <div class="cs-section cs-reveal" id="overview">
+    <div class="cs-overview">
     <div class="cs-ov-cell"><div class="cs-ov-label">Hired as</div><div class="cs-ov-val">UX Designer</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Hats worn</div><div class="cs-ov-val">PM &middot; Product Designer &middot; UX Writer &middot; Visual Designer</div></div>
     <div class="cs-ov-cell"><div class="cs-ov-label">Team</div><div class="cs-ov-val">Rhea &middot; Software Engineers &middot; CEO</div></div>
@@ -512,93 +511,138 @@ nav > * { pointer-events: auto; }
     <div class="cs-ov-cell"><div class="cs-ov-label">Tools</div><div class="cs-ov-val">Figma, Adobe XD, Competitive Research</div></div>
   </div>
 
-  <!-- THE GOAL -->
-  <div class="cs-reveal" style="margin-bottom:80px;">
-    <div style="font-size:11px;font-weight:500;letter-spacing: 0.01em;text-transform: none;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:12px;">The goal <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
-    <div style="background:var(--green-bg);border:1px solid rgba(125,26,46,.2);border-radius:18px;overflow:hidden;">
-      <div style="padding:32px 36px 28px;">
-        <p style="font-size:18px;line-height:1.65;color:var(--ink);max-width:680px;margin:0 0 28px;font-weight:500;">Redesign the CliquePrize landing page so potential users could feel the product’s sophistication and be compelled to act. The brief was a design ask. The underlying need was a CTR problem.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(125,26,46,.15);padding-top:24px;">
-          <div style="padding-right:28px;border-right:1px solid rgba(125,26,46,.15);">
-            <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--green);margin-bottom:8px;">The brief</div>
-            <p style="font-size:13px;line-height:1.6;color:rgba(0,0,0,.6);margin:0;">Redesign the landing page. No user data, no success metric, no clear direction provided.</p>
-          </div>
-          <div style="padding-left:28px;">
-            <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--green);margin-bottom:8px;">The constraint</div>
-            <p style="font-size:13px;line-height:1.6;color:rgba(0,0,0,.6);margin:0;">6 weeks. Early-stage startup. No existing user base to test with.</p>
-          </div>
+    <div class="cs-onemin">
+      <div class="cs-onemin-label">Project at a glance</div>
+      <div class="cs-onemin-grid">
+        <div>
+          <div class="cs-onemin-item-label">The brief</div>
+          <p class="cs-onemin-item-body">Redesign the landing page. No user data, no success metric, no clear direction provided.</p>
         </div>
+        <div>
+          <div class="cs-onemin-item-label">The constraint</div>
+          <p class="cs-onemin-item-body">6 weeks. Early-stage startup. No existing user base to test with.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">Approach</div>
+          <p class="cs-onemin-item-body">One week of research with SMB owners, then IA, design system, and copy-led visual redesign.</p>
+        </div>
+        <div>
+          <div class="cs-onemin-item-label">Outcome</div>
+          <p class="cs-onemin-item-body">24% CTR increase · 18% app download lift · 60% faster dev handoff</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="cs-body" style="margin-bottom:8px;">How the work moved</p>
+    <div class="cs-process">
+      <div class="cs-process-step">
+        <div class="cs-process-num">01</div>
+        <div>
+          <div class="cs-process-label">Research</div>
+          <div class="cs-process-sub">One week with SMB owners before wireframes</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">02</div>
+        <div>
+          <div class="cs-process-label">IA + system</div>
+          <div class="cs-process-sub">Four questions, then 15+ components</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">03</div>
+        <div>
+          <div class="cs-process-label">Rewrite + redesign</div>
+          <div class="cs-process-sub">Copy, hierarchy, pricing, comparison</div>
+        </div>
+      </div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">04</div>
+        <div>
+          <div class="cs-process-label">Ship</div>
+          <div class="cs-process-sub">Live site · CTR and download lift</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section cs-reveal" id="goal">
+    <div class="cs-sec-label">The goal</div>
+    <h2 class="cs-sec-title">Make the product clear in the first few seconds.</h2>
+    <p class="cs-body">Redesign the landing page so SMB owners understand what CliquePrize does, trust it enough to keep scrolling, and click through to try it. Leadership cared about clicks. I started with language and page hierarchy, then visual design.</p>
+    <div class="sol-feat-meta" style="margin-bottom:0;">
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">The brief</div>
+        <p class="sol-feat-meta-v">Redesign the landing page. No user data, no success metric, no clear direction provided.</p>
+      </div>
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">Constraint</div>
+        <p class="sol-feat-meta-v">6 weeks. Early-stage startup. No existing user base to test with.</p>
       </div>
     </div>
   </div>
 
   <!-- 00 CONTEXT -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="context">
     <div class="cs-sec-label"><span class="n">00</span> Context</div>
-    <h2 class="cs-sec-title">THE BRIEF CALLED FOR A REDESIGN. I STARTED WITH RESEARCH.</h2>
-    <p class="cs-body" style="margin-bottom:28px;">Brief: redesign the landing page. No user data. No success metric. No direction. Before a single screen in Figma, I made the case for a research-first approach.</p>
-    <figure style="margin:0 0 20px;">
+    <h2 class="cs-sec-title">The brief said redesign. I asked for a week to research first.</h2>
+    <p class="cs-body" style="margin-bottom:28px;">I walked in with: redesign the landing page. No analytics, no defined success metric, no written audience. I pushed for one week of research before wireframes so we knew who the page was actually for.</p>
+    <figure style="margin:0 0 28px;">
       <img src="assets/CliquePrize/Original Landing Page.png" alt="Original CliquePrize landing page" style="width:100%;border-radius:14px;display:block;box-shadow:0 12px 40px rgba(0,0,0,.12);border:1px solid var(--border);" width="1482" height="798" loading="lazy" decoding="async">
       <figcaption class="img-caption">The original landing page: “Reach. Nurture. Convert.” spoke to no one in particular</figcaption>
     </figure>
-    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 24px;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-          <div style="width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;"></div>
-          <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--green);">Research push</div>
-        </div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:14px;text-transform: none;letter-spacing: 0;margin-bottom:8px;">1 week. I found the users myself.</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0;">Early-stage startup with no existing user base. I asked for one week before opening Figma. Ran competitive analysis, observed the live page, and recruited SMB owners from my own network for informal sessions.</p>
+    <div class="cs-eval" style="margin:0;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-kicker">Research push</div>
+        <div class="cs-eval-title">1 week. I found the users myself.</div>
+        <p class="cs-eval-body">Early-stage startup with no existing user base. I asked for one week before opening Figma. Ran competitive analysis, observed the live page, and recruited SMB owners from my own network for informal sessions.</p>
       </div>
-      <div style="background:var(--green-bg);border:1px solid rgba(125,26,46,.2);border-radius:14px;padding:24px 24px;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-          <div style="width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;"></div>
-          <div style="font-size:10px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--green);">Key insight</div>
-        </div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:14px;text-transform: none;letter-spacing: 0;margin-bottom:8px;">The problem wasn’t aesthetic. It was linguistic.</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0;">The page wasn’t speaking to the right person. SMB owners couldn’t see themselves in the story. Not because the product was weak, but because every word was written for someone else.</p>
+      <div class="cs-eval-item">
+        <div class="cs-eval-kicker">Key insight</div>
+        <div class="cs-eval-title">The page spoke the wrong language.</div>
+        <p class="cs-eval-body">SMB owners couldn’t see themselves in “Reach. Nurture. Convert.” The product made sense once you were inside it. On the homepage, every headline sounded like it was written for a marketer who already knew the category.</p>
       </div>
     </div>
   </div>
 
   <!-- 01 RESEARCH & DISCOVERY -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="research">
     <div class="cs-sec-label"><span class="n">01</span> Research &amp; discovery</div>
-    <h2 class="cs-sec-title">From finding the SMBs to the SMBs’ findings.</h2>
+    <h2 class="cs-sec-title">I talked to SMB owners, then mapped what they said.</h2>
 
-    <!-- Research Methods -->
-    <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--muted);margin-bottom:12px;">Research methods</div>
-    <div class="proc-rail" style="margin-bottom:48px;">
-      <div class="proc-step">
-        <div class="proc-step-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#7D1A2E" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 0 1 0-1.113ZM17.25 12a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 0 1 10.5 0Z"/></svg></div>
-        <div class="proc-step-label">Observational</div>
-        <div class="proc-step-sub">Watched eye movement on the live page</div>
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.01em;color:var(--cs-accent);margin-bottom:20px;display:flex;align-items:center;gap:12px;">Research methods <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+    <div class="cs-process" style="margin-bottom:40px;">
+      <div class="cs-process-step">
+        <div class="cs-process-num">01</div>
+        <div>
+          <div class="cs-process-label">Observational</div>
+          <div class="cs-process-sub">Watched eye movement on the live page</div>
+        </div>
       </div>
-      <div class="proc-step">
-        <div class="proc-step-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#7D1A2E" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 0 1-3.476.383.39.39 0 0 0-.297.17l-2.755 3.944a.75.75 0 0 1-1.248 0l-2.755-3.944a.39.39 0 0 0-.297-.17 48.9 48.9 0 0 1-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97Z"/></svg></div>
-        <div class="proc-step-label">Interviews</div>
-        <div class="proc-step-sub">SMB owners, language, trust signals, decision triggers</div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">02</div>
+        <div>
+          <div class="cs-process-label">Interviews</div>
+          <div class="cs-process-sub">SMB owners, language, trust signals, decision triggers</div>
+        </div>
       </div>
-      <div class="proc-step active">
-        <div class="proc-step-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#7D1A2E" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z"/></svg></div>
-        <div class="proc-step-label">Competitive analysis</div>
-        <div class="proc-step-sub">RafflePress &amp; ViralSweep as messaging lenses</div>
+      <div class="cs-process-step">
+        <div class="cs-process-num">03</div>
+        <div>
+          <div class="cs-process-label">Competitive analysis</div>
+          <div class="cs-process-sub">RafflePress &amp; ViralSweep as messaging lenses</div>
+        </div>
       </div>
     </div>
 
-    <!-- Primary Research -->
-    <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:16px;display:flex;align-items:center;gap:12px;">Primary research <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.01em;color:var(--cs-accent);margin-bottom:16px;display:flex;align-items:center;gap:12px;">Primary research <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
     <p class="cs-body" style="margin-bottom:20px;">Observational sessions on the live page showed where attention dropped. Interviews with SMB owners revealed what language they actually used when talking about their own businesses, and how far the page was from meeting them there.</p>
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:48px;display:flex;gap:16px;align-items:flex-start;">
-      <div style="font-family:'Lato',sans-serif;font-size:37px;color:var(--green);line-height:.65;flex-shrink:0;opacity:.5;">“</div>
-      <div>
-        <p style="font-family:'Lato',sans-serif;font-size:14px;font-style:normal;color:var(--ink);line-height:1.65;margin-bottom:12px;">I don’t need an overly complex explanation of what something does. Just explain what you do and how I can use it.</p>
-        <div style="font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">SMB owner, research interview 2025</div>
-      </div>
+    <div class="cs-quote" style="margin-bottom:40px;">
+      <p class="cs-quote-text">“I don’t need an overly complex explanation of what something does. Just explain what you do and how I can use it.”</p>
+      <div class="cs-quote-attr">SMB owner, research interview 2025</div>
     </div>
 
-    <!-- Secondary Research -->
-    <div style="font-size:11px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:16px;display:flex;align-items:center;gap:12px;">Secondary research <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.01em;color:var(--cs-accent);margin-bottom:16px;display:flex;align-items:center;gap:12px;">Secondary research <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
 
     <!-- Competitive analysis image -->
     <figure style="margin:0 0 20px;">
@@ -608,60 +652,57 @@ nav > * { pointer-events: auto; }
       <figcaption class="img-caption">Competitive analysis: RafflePress, ViralSweep, and CliquePrize. My note on the original: “Is this $29 per giveaway? Per what?” The copy assumed knowledge SMB owners didn’t have.</figcaption>
     </figure>
 
-    <!-- 3 findings in horizontal row -->
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:13px;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:8px;">Finding 01</div>
-        <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;">The hero needs the core use case</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.55;margin:0;">“Grow Your Email List” converts immediately. “Reach. Nurture. Convert.” requires translation the visitor shouldn’t have to do.</p>
+    <div class="cs-loop" style="margin-bottom:0;">
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">01</div>
+        <div class="cs-loop-label">The hero needs the core use case</div>
+        <p class="cs-loop-body">“Grow Your Email List” converts immediately. “Reach. Nurture. Convert.” requires translation the visitor shouldn’t have to do.</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:13px;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:8px;">Finding 02</div>
-        <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;">Show the product from the customer’s perspective</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.55;margin:0;">RafflePress shows the giveaway widget: what the customer experiences. CliquePrize showed the admin panel. Wrong perspective, wrong audience signal.</p>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">02</div>
+        <div class="cs-loop-label">Show the product from the customer’s perspective</div>
+        <p class="cs-loop-body">RafflePress shows the giveaway widget: what the customer experiences. CliquePrize showed the admin panel. Wrong perspective, wrong audience signal.</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:13px;text-transform: none;letter-spacing: 0.01em;color:var(--green);margin-bottom:8px;">Finding 03</div>
-        <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;">Both competitors surface value before pricing</div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.55;margin:0;">CliquePrize had no pricing on the homepage at all. A critical trust gap for SMBs evaluating a new tool.</p>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">03</div>
+        <div class="cs-loop-label">Surface value before pricing</div>
+        <p class="cs-loop-body">CliquePrize had no pricing on the homepage at all. A critical trust gap for SMBs evaluating a new tool.</p>
       </div>
     </div>
   </div>
 
   <!-- 02 INFORMATION ARCHITECTURE -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="ia">
     <div class="cs-sec-label"><span class="n">02</span> Information architecture</div>
     <h2 class="cs-sec-title">I restructured the page around four questions.</h2>
 
-    <div style="background:var(--green-bg);border:1px solid rgba(125,26,46,.2);border-radius:12px;padding:20px 24px;margin-bottom:28px;">
-      <div style="font-size:11px;font-weight: 600;letter-spacing: 0.01em;text-transform: none;color:var(--green);margin-bottom:8px;">Pivotal reframe</div>
-      <p style="font-size:14px;color:var(--ink);line-height:1.6;margin:0;">The original copy assumed the user already understood the product. Every headline was written for someone who had already bought in. I flipped it: write for the SMB owner who has never heard of CliquePrize, and make the value land in the first five seconds.</p>
+    <div class="sol-feat-meta" style="margin-bottom:36px;">
+      <div class="sol-feat-meta-row">
+        <div class="sol-feat-meta-k">Reframe</div>
+        <p class="sol-feat-meta-v">The old copy assumed visitors already understood giveaways and digital promotions. I rewrote for someone landing cold: explain the product in plain language and make the value obvious in the first five seconds.</p>
+      </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:40px;">
-      <div style="padding:28px 24px;border-right:1px solid var(--border);">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:rgba(17,16,9,.06);line-height:1;margin-bottom:8px;">Q1</div>
-        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;">“What is this?”</div>
-        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Hero headline answers immediately in plain language. No jargon, no features.</div>
-        <div style="margin-top:16px;font-size:11px;font-weight:600;color:var(--green);text-transform: none;letter-spacing: 0.01em;">&rarr; Hero</div>
+    <div class="cs-loop" style="margin-bottom:40px;">
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">Q1</div>
+        <div class="cs-loop-label">“What is this?”</div>
+        <p class="cs-loop-body">Hero headline answers immediately in plain language. No jargon, no features. → Hero</p>
       </div>
-      <div style="padding:28px 24px;border-right:1px solid var(--border);background:var(--green-bg);">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:rgba(217,79,24,.1);line-height:1;margin-bottom:8px;">Q2</div>
-        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;">“Why do I need this?”</div>
-        <div style="font-size:12px;color:var(--muted);line-height:1.5;">User pain first, features second. Consequences before capabilities.</div>
-        <div style="margin-top:16px;font-size:11px;font-weight:600;color:var(--green);text-transform: none;letter-spacing: 0.01em;">→ Problem section</div>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">Q2</div>
+        <div class="cs-loop-label">“Why do I need this?”</div>
+        <p class="cs-loop-body">User pain first, features second. Consequences before capabilities. → Problem section</p>
       </div>
-      <div style="padding:28px 24px;border-right:1px solid var(--border);">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:rgba(17,16,9,.06);line-height:1;margin-bottom:8px;">Q3</div>
-        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;">“Why CliquePrize?”</div>
-        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Social proof, trust signals, differentiators, moved up from after pricing.</div>
-        <div style="margin-top:16px;font-size:11px;font-weight:600;color:var(--green);text-transform: none;letter-spacing: 0.01em;">→ Features + proof</div>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">Q3</div>
+        <div class="cs-loop-label">“Why CliquePrize?”</div>
+        <p class="cs-loop-body">Social proof, trust signals, differentiators, moved up from after pricing. → Features + proof</p>
       </div>
-      <div style="padding:28px 24px;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:rgba(17,16,9,.06);line-height:1;margin-bottom:8px;">Q4</div>
-        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;">“What does it cost?”</div>
-        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Pricing last, after the user has a reason to care. Renamed tiers, clear feature diff.</div>
-        <div style="margin-top:16px;font-size:11px;font-weight:600;color:var(--green);text-transform: none;letter-spacing: 0.01em;">&rarr; Pricing</div>
+      <div class="cs-loop-step">
+        <div class="cs-loop-num">Q4</div>
+        <div class="cs-loop-label">“What does it cost?”</div>
+        <p class="cs-loop-body">Pricing last, after the user has a reason to care. Renamed tiers, clear feature diff. → Pricing</p>
       </div>
     </div>
 
@@ -672,23 +713,23 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 03 DESIGN SYSTEM -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="design-system">
     <div class="cs-sec-label"><span class="n">03</span> Design system</div>
-    <h2 class="cs-sec-title">Starting the design system.</h2>
-    <p class="cs-body">Before designing the landing page, I built the component library. CliquePrize has three distinct user types: Contestants, Sponsors, and Publishers. Each has different needs, trust signals, and entry points. Building a shared component language first meant the landing page could scale to serve all three without rebuilding from scratch each time. 15+ components: buttons, cards, inputs, nav, pricing tables, and mobile UI, all documented with states, specs, and three separate colour token sets for dev handoff.</p>
+    <h2 class="cs-sec-title">I built the design system before the page.</h2>
+    <p class="cs-body">CliquePrize serves Contestants, Sponsors, and Publishers. Each group needs different trust signals and entry points. I documented 15+ components (buttons, cards, inputs, nav, pricing, mobile UI) with states, specs, and three colour token sets so engineering could ship the landing page and future surfaces from the same library.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:32px;">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:var(--green);line-height:1;margin-bottom:4px;">15+</div>
-        <div style="font-size:13px;color:var(--muted);">Components: buttons, cards, inputs, nav, pricing, mobile UI</div>
+    <div class="cs-eval" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 32px;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(28px,3vw,37px);color:var(--cs-accent);margin-bottom:8px;">15+</div>
+        <p class="cs-eval-body">Components: buttons, cards, inputs, nav, pricing, mobile UI</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:var(--green);line-height:1;margin-bottom:4px;">3</div>
-        <div style="font-size:13px;color:var(--muted);">User types with separate colour tokens: Contestants, Sponsors, Publishers</div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(28px,3vw,37px);color:var(--cs-accent);margin-bottom:8px;">3</div>
+        <p class="cs-eval-body">User types with separate colour tokens: Contestants, Sponsors, Publishers</p>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;">
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:37px;color:var(--green);line-height:1;margin-bottom:4px;">60%</div>
-        <div style="font-size:13px;color:var(--muted);">Faster dev handoff: every component documented with states and specs</div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(28px,3vw,37px);color:var(--cs-accent);margin-bottom:8px;">60%</div>
+        <p class="cs-eval-body">Faster dev handoff: every component documented with states and specs</p>
       </div>
     </div>
 
@@ -699,10 +740,10 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 04 VISUAL REDESIGN -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="redesign">
     <div class="cs-sec-label"><span class="n">04</span> Visual redesign</div>
-    <h2 class="cs-sec-title">Redesigned to fit the product and the people it was built for.</h2>
-    <p class="cs-body">I rewrote and redesigned the landing page from the ground up, not to make it look better, but to make it match the product it was selling and the users it was selling to.</p>
+    <h2 class="cs-sec-title">The redesign matched the product and the SMB owner.</h2>
+    <p class="cs-body">I rewrote and redesigned the page end to end: plainer hero, customer-facing product shots, pricing and comparison where research said SMBs expect them, and copy that answers “what is this?” without insider jargon.</p>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;">
       <div>
@@ -728,10 +769,10 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 05 UX WRITING -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="writing">
     <div class="cs-sec-label"><span class="n">05</span> UX writing &amp; feature work</div>
-    <h2 class="cs-sec-title">Highlights of the changes made.</h2>
-    <p class="cs-body" style="margin-bottom:40px;">The work went beyond copy edits - each change was grounded in competitive analysis, user research, or usability findings. Here’s what changed and why.</p>
+    <h2 class="cs-sec-title">What I changed and why.</h2>
+    <p class="cs-body" style="margin-bottom:40px;">Each change tied back to research or competitive analysis. These two moves mattered most for trust and conversion.</p>
 
     <!-- Change 01: Pricing Transparency -->
     <div style="border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:40px;background:var(--white);">
@@ -766,7 +807,7 @@ nav > * { pointer-events: auto; }
         </div>
       </div>
       <div style="padding:20px 24px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0;">SMB owners compare 3–5 tools before committing. I built the table to surface CliquePrize’s unique edges — like geo-targeting — honestly, without overpromising on feature parity.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0;">SMB owners compare 3 to 5 tools before they commit. I built the table to show where CliquePrize wins (geo-targeting, for example) without faking full feature parity with incumbents.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:#C93A52;">Before</span><span style="font-size:12px;color:var(--muted);">No comparison context</span></div>
           <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:10px;font-weight: 600;text-transform: none;letter-spacing: 0.01em;color:var(--green);">After</span><span style="font-size:12px;color:var(--muted);">Side-by-side table with honest parity signals</span></div>
@@ -787,79 +828,73 @@ nav > * { pointer-events: auto; }
   </div>
 
   <!-- 06 IMPACT -->
-  <div id="impact" class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="impact">
     <div class="cs-sec-label"><span class="n">06</span> Impact</div>
-    <h2 class="cs-sec-title">Shipped. Live. CEO-endorsed.</h2>
+    <h2 class="cs-sec-title">What moved after launch.</h2>
 
-    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-bottom:32px;align-items:stretch;">
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="background:var(--green-bg);border:1px solid rgba(217,79,24,.15);border-radius:16px;padding:24px;flex:1;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:41px;color:var(--green);line-height:1;">24%</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">CTR increase</div>
-        </div>
-        <div style="background:var(--green-bg);border:1px solid rgba(217,79,24,.15);border-radius:16px;padding:24px;flex:1;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:41px;color:var(--green);line-height:1;">18%</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">App download lift</div>
-        </div>
-        <div style="background:var(--green-bg);border:1px solid rgba(125,26,46,.15);border-radius:16px;padding:24px;flex:1;">
-          <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:41px;color:var(--green);line-height:1;">60%</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Faster dev handoff</div>
-        </div>
+    <div class="cs-eval" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 32px;">
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(32px,3.5vw,41px);color:var(--cs-accent);margin-bottom:8px;">24%</div>
+        <p class="cs-eval-body">CTR increase</p>
       </div>
-      <div style="background:#3D0D18;border-radius:16px;padding:36px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;">
-        <div style="position:absolute;top:-20px;left:24px;font-family:'Lato',sans-serif;font-size:125px;font-weight: 600;color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;">“</div>
-        <div style="font-family:'Lato',sans-serif;font-size:16px;font-style:normal;color:rgba(255,255,255,.85);line-height:1.65;margin-bottom:20px;position:relative;">She took ownership across the full design process, from the design system to the homepage redesign, with a strong focus on clarity, usability, and user-centered messaging. She was <strong style="color:#fff;font-style:normal;">detail-oriented</strong>, <strong style="color:#fff;font-style:normal;">easy to collaborate with</strong>, demonstrated a <strong style="color:#fff;font-style:normal;">strong product mindset</strong>, and knows how to <strong style="color:#fff;font-style:normal;">work closely with engineers</strong>.</div>
-        <div style="font-size:12px;color:rgba(255,255,255,.65);text-transform: none;letter-spacing: 0.01em;position:relative;">Rob Salerno, CEO</div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(32px,3.5vw,41px);color:var(--cs-accent);margin-bottom:8px;">18%</div>
+        <p class="cs-eval-body">App download lift</p>
       </div>
+      <div class="cs-eval-item">
+        <div class="cs-eval-title" style="font-size:clamp(32px,3.5vw,41px);color:var(--cs-accent);margin-bottom:8px;">60%</div>
+        <p class="cs-eval-body">Faster dev handoff</p>
+      </div>
+    </div>
+    <div class="cs-quote">
+      <p class="cs-quote-text">“She took ownership across the full design process, from the design system to the homepage redesign, with a strong focus on clarity, usability, and user-centered messaging. She was detail-oriented, easy to collaborate with, demonstrated a strong product mindset, and knows how to work closely with engineers.”</p>
+      <div class="cs-quote-attr">Rob Salerno, CEO</div>
     </div>
 
   </div>
 
   <!-- 07 REFLECTION -->
-  <div class="cs-section cs-reveal">
+  <div class="cs-section cs-reveal" id="reflection">
     <div class="cs-sec-label"><span class="n">07</span> Reflection</div>
     <h2 class="cs-sec-title">What I took away.</h2>
-    <div class="learning cs-reveal">
-      <div class="l-ico"></div>
-      <div class="l-text"><strong>The most important design decision wasn’t visual, it was insisting on research first.</strong> The brief assumed aesthetics. The research revealed a language problem. That reframe shaped everything.</div>
-    </div>
-  </div>
-
-  <!-- FOOTER CTA -->
-  <div class="cs-footer orange-foot cs-reveal">
-    <div class="cs-footer-inner">
-      <h3 class="cs-footer-title">See it live.</h3>
-      <p class="cs-footer-sub">CliquePrize is live and in active market validation</p>
-      <div class="cs-footer-btns">
-        <a href="https://cliqueprize.com" class="fb-primary">&#x2197; View Live Site</a>
-        <a href="mailto:rheamittal0401@gmail.com" class="fb-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58A3.09 3.09 0 0 0 4.62 20.25h14.76a3.09 3.09 0 0 0 3.12-3V8.67l-8.29 5.493a1.5 1.5 0 0 1-1.62 0L1.5 8.67Z"/><path d="M21 6.257V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v.257l9 5.985 9-5.985Z"/></svg> Say hello to Rhea</a>
+    <div class="learnings-grid">
+      <div class="learning cs-reveal">
+        <p class="l-text"><strong>Insisting on research first changed the whole project.</strong> Everyone expected a visual refresh. Interviews showed the real gap was language and hierarchy. Once I had that, wireframes and copy got much easier.</p>
       </div>
     </div>
   </div>
 
-  <!-- NEXT PROJECTS -->
-  <div style="padding:48px 0 0;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-      <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:var(--muted);">View more projects</div>
-      <a href="work.html" style="font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:100px;transition:color .2s,border-color .2s;">View all 8 &#x2197;</a>
+  <div class="cs-contact cs-reveal">
+    <h2 class="cs-contact-title">Let’s get in touch.</h2>
+    <p class="cs-contact-sub">CliquePrize is live and in active market validation. Happy to walk through the redesign.</p>
+    <div class="cs-contact-actions">
+      <a href="https://cliqueprize.com" target="_blank" rel="noopener noreferrer" class="cs-contact-btn">↗ View Live Site</a>
+      <a href="mailto:rheamittal0401@gmail.com" class="cs-contact-btn secondary">Contact me</a>
+      <a href="work.html" class="cs-contact-back">← Back to all work</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <a href="draggit.html" style="display:block;text-decoration:none;color:inherit;background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(37,99,235,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(37,99,235,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#2563EB;margin-bottom:12px;">LinkedIn Chrome extension</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">Draggit</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Solo built &amp; shipped. A Chrome extension that fixes a daily LinkedIn UX pain.</p>
-        <span style="font-size:20px;color:rgba(12,12,12,.3);">&rarr;</span>
+  </div>
+
+  <div class="cs-more cs-reveal">
+    <div class="cs-more-head">
+      <div class="cs-more-label">More projects</div>
+      <a href="work.html" class="cs-more-all">View all ↗</a>
+    </div>
+    <div class="cs-more-grid">
+      <a href="draggit.html" class="cs-more-card" style="--nc:#2563EB;">
+        <div class="cs-more-tag">LinkedIn Chrome extension</div>
+        <div class="cs-more-title">Feature I’d love to see on LinkedIn</div>
+        <p class="cs-more-desc">Feature I'd love to see on LinkedIn. A Chrome extension that makes the connection modal draggable.</p>
       </a>
-      <a href="opsiq.html" style="display:block;text-decoration:none;color:inherit;background:rgba(59,111,212,.06);border:1px solid rgba(59,111,212,.12);border-radius:20px;padding:36px 40px;cursor:pointer;transition:border-color .2s,transform .2s;" onmouseenter="this.style.borderColor='rgba(59,111,212,.3)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.borderColor='rgba(59,111,212,.12)';this.style.transform='translateY(0)'">
-        <div style="font-size:11px;text-transform: none;letter-spacing: 0.01em;color:#7EB8FF;margin-bottom:12px;">AI dashboard [NDA]</div>
-        <div style="font-family:'Lato',sans-serif;font-weight: 600;font-size:25px;text-transform: none;letter-spacing: 0;color:#0C0C0C;margin-bottom:8px;">OpsIQ</div>
-        <p style="font-size:13px;color:rgba(12,12,12,.5);line-height:1.5;margin:0 0 20px;">Small businesses had the data. They couldn’t use it. We built the tool that changes that.</p>
-        <span style="font-size:20px;color:rgba(12,12,12,.3);">&rarr;</span>
+      <a href="opsiq.html" class="cs-more-card" style="--nc:#3B6FD4;">
+        <div class="cs-more-tag">AI dashboard [NDA]</div>
+        <div class="cs-more-title">Operations Dashboards optimized for SMBs</div>
+        <p class="cs-more-desc">Operations Dashboards optimized for SMBs. Interviewed, researched, and designed a dashboard that connected fragmented data.</p>
       </a>
     </div>
   </div>
 
-</div><!-- /cs-content -->
+  </div><!-- /cs-main -->
+</div><!-- /cs-shell -->
 
 <script>
 /* Hamburger open/close */
@@ -905,6 +940,7 @@ document.querySelectorAll('.vid-zoom').forEach(function(el) {
 <script src="scripts/lazy-vid.js"></script>
 <script src="scripts/nav-pill.js" defer></script>
 </main>
+<script src="scripts/case-study-toc.js" defer></script>
 <script src="scripts/a11y.js" defer></script>
 </body>
 </html>

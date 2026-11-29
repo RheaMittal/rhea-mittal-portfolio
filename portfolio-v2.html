@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=socials-home1">
 <style>
 /* ─── RESET & BASE ─── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -318,6 +318,15 @@ body.c4-curtain.c4-revealed nav {
 .proj-tab.active { background: var(--ink); color: #F5F4F0; border-color: var(--ink); box-shadow: none; }
 .proj-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+.view-all-projects {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink); color: var(--bg);
+  padding: 16px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background-color .2s;
+}
+.view-all-projects:hover { background: #2A2A28; color: var(--bg); }
+
 /* Work 2-col grid */
 .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 .wk-card { border-radius:20px; padding:40px; cursor:pointer; display:flex; flex-direction:column; min-height:380px; transition:transform var(--card-duration) var(--card-ease),box-shadow var(--card-duration) var(--card-ease),border-color var(--card-duration) var(--card-ease); text-decoration:none; }
@@ -337,165 +346,65 @@ body.c4-curtain.c4-revealed nav {
 .wk-cta:hover { opacity:.75; }
 
 
-/* Project Cards */
-.cards-stack { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 48px; }
+/* Project Cards — compact vertical layout */
+.cards-stack { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 24px; }
 
 .p-card {
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden; cursor: pointer;
   display: flex; flex-direction: column;
   transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease), border-color var(--card-duration) var(--card-ease);
   border: 1px solid rgba(12,12,12,0.08);
   background: #FFFFFF;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   transform: translateZ(0);
-  min-height: 480px;
   box-shadow: var(--card-shadow-rest);
+  text-decoration: none;
+  color: inherit;
 }
-.p-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); border-color: rgba(12,12,12,0.12); }
+.p-card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); border-color: rgba(12,12,12,0.12); }
 .p-card:active { transform: translateY(-1px); box-shadow: var(--card-shadow-active); transition-duration: .15s; }
 
-/* Text side (right) */
-.pc-left { padding: 32px 36px 40px; display: flex; flex-direction: column; justify-content: flex-start; background: #fff; flex: 1; }
-.pc-status { font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(12,12,12,.62); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
-.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22C55E; flex-shrink: 0; }
-@keyframes lp { 0%,100%{opacity:1}50%{opacity:.35} }
-.pc-title { font-family:'Lato',sans-serif; font-size: 28px; font-weight: 600; color: #0A0A0A; line-height: 1.15; letter-spacing: -0.01em; text-transform: none; margin-bottom: 16px; }
-.pc-title em { font-style: normal; display: block; }
-.pc-types { font-size: 13px; color: rgba(12,12,12,.48); margin-bottom: 16px; line-height: 1.6; letter-spacing: 0; }
-.pc-types strong { color: rgba(0,0,0,.6); font-weight: 600; }
-.pc-desc { font-size: 15px; line-height: 1.7; color: rgba(12,12,12,.62); margin: 0 0 20px; }
-.pc-stats { display: flex; gap: 0; margin: 20px 0; padding: 20px 0; border-top: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06); }
-.pc-stat { display: flex; flex-direction: column; gap: 4px; flex: 1; padding-right: 16px; border-right: 1px solid rgba(0,0,0,.06); margin-right: 16px; }
-.pc-stat:last-child { border-right: none; margin-right: 0; }
-.pc-stat-n { font-family:'Lato',sans-serif; font-size: 20px; font-weight: 600; color: #0A0A0A; line-height: 1; font-variant-numeric: tabular-nums; }
-.pc-stat-l { font-size: 12px; color: rgba(12,12,12,.48); text-transform: none; letter-spacing: 0; font-weight: 500; }
-.pc-cta { margin-top: 4px; }
-.pc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; cursor: pointer; transition: opacity .2s var(--ease), transform .15s var(--ease); text-transform: none; }
-.p-card:hover .pc-btn { opacity: .88; }
-.pc-btn:active { transform: scale(0.98); }
-
-/* Visual side (top in grid layout) */
-.pc-right { position: relative; display: flex; align-items: center; justify-content: center; padding: 32px 28px; overflow: hidden; flex: 0 0 300px; }
-
-/* Draggit, LinkedIn blue */
-.card-d { background: #fff; border-color: rgba(37,99,235,0.15); }
-.card-d .pc-title em { color: #2563EB; }
-.card-d .pc-right { background: #2563EB; }
-.card-d .pc-btn { background: #2563EB; color: #fff; }
-
-/* CliquePrize, Crimson */
-.card-c { background: #fff; border-color: rgba(125,26,46,0.15); }
-.card-c .pc-title em { color: #7D1A2E; }
-.card-c .pc-right { background: #7D1A2E; }
-.card-c .pc-btn { background: #7D1A2E; color: #fff; }
-
-/* GrowthOps, Dark Navy */
-.card-g { background: #fff; border-color: rgba(26,29,179,0.15); }
-.card-g .pc-title em { color: #1A1DB3; }
-.card-g .pc-right { background: #1A1DB3; }
-.card-g .pc-btn { background: #1A1DB3; color: #fff; }
-
-/* Salesforce Capstone */
-.card-sf { background: #fff; border-color: rgba(0,158,219,0.18); }
-.card-sf .pc-title em { color: #009EDB; }
-.card-sf .pc-right { background: #B3DAFF; padding: 0; overflow: hidden; }
-.card-sf .pc-btn { background: #009EDB; color: #fff; }
-
-/* Card browser mockup (for right panels) */
-.card-browser {
-  background: #fff; border-radius: 14px; overflow: hidden; width: 100%; max-width: 360px;
-  box-shadow: 0 6px 20px rgba(var(--shadow-color), .12);
-  transform: perspective(1000px) rotateY(-7deg) rotateX(3deg);
-  transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease);
+/* Visual top */
+.pc-visual { width: 100%; aspect-ratio: 16/10; overflow: hidden; position: relative; flex-shrink: 0; }
+.pc-visual video, .pc-visual img:not(.pc-logo) {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform var(--card-duration) var(--card-ease);
 }
-.p-card:hover .card-browser { transform: perspective(1000px) rotateY(-2deg) rotateX(1deg); }
-.cb-bar { background: #E8E8E8; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.cb-url { flex: 1; background: #fff; border-radius: 4px; padding: 4px 12px; font-size: 11px; color: #777; }
-.cb-screen { background: #f5f5f5; min-height: 280px; display: flex; align-items: center; justify-content: center; }
-.cb-screen img { width: 100%; display: block; object-fit: cover; }
-.cb-ph { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 32px; }
-.cb-ph-ico { font-size: 32px; opacity: .18; }
-.cb-ph-lbl { font-size: 10px; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: rgba(0,0,0,.22); }
-
-/* Draggit demo video in card */
-.draggit-vid {
-  width: 100%; height: 100%; min-height: 240px;
-  display: block; object-fit: cover;
+.pc-visual--fit { display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; }
+.pc-visual--fit video, .pc-visual--fit img:not(.pc-logo) {
+  width: 100%; height: auto;
+  max-height: 100%;
+  object-fit: contain;
   border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
-  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
-  transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease);
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
 }
+.card-c .pc-visual--fit { background: #7D1A2E; }
+.pc-visual--logo { display: flex; align-items: center; justify-content: center; }
+.pc-logo {
+  max-width: 48%; max-height: 42%; width: auto; height: auto; object-fit: contain;
+  position: relative; z-index: 1;
+  transition: transform var(--card-duration) var(--card-ease);
+  transform-origin: center center;
+}
+.p-card:hover .pc-visual--logo .pc-logo { transform: scale(1.1); }
+.p-card:hover .pc-visual--screens:not(.pc-visual--fit) video,
+.p-card:hover .pc-visual--screens:not(.pc-visual--fit) img:not(.pc-logo) { transform: translateY(-10px) scale(1.03); }
+.p-card:hover .pc-visual--fit video,
+.p-card:hover .pc-visual--fit img:not(.pc-logo) { transform: translateY(-8px); }
 
-/* CP + OpsIQ full-bleed videos — same tilt on hover */
-.card-vid {
-  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
-  transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease);
-}
-.p-card:hover .card-vid { transform: perspective(1200px) rotateY(-1deg) rotateX(0.5deg); }
+/* Body */
+.pc-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; background: #fff; }
+/* Soft tags: styles/design-system.css */
+.pc-title { font-family:'Lato',sans-serif; font-size: clamp(20px, 2vw, 26px); font-weight: 600; color: #0A0A0A; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; }
+.pc-title em { font-style: normal; color: inherit; }
+.pc-desc { font-size: 16px; line-height: 1.55; color: rgba(12,12,12,.62); margin: 0; }
 
-/* Video + draggit-vid entrance — fires when parent card becomes visible */
-.p-card.reveal .draggit-vid,
-.p-card.reveal .card-vid {
-  opacity: 0; transform: perspective(1200px) rotateY(-12deg) rotateX(5deg) translateY(20px);
-  transition: opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s;
-}
-.p-card.reveal.visible .draggit-vid,
-.p-card.reveal.visible .card-vid {
-  opacity: 1; transform: perspective(1200px) rotateY(-6deg) rotateX(2deg) translateY(0);
-}
-.p-card:hover .draggit-vid { transform: perspective(1200px) rotateY(-1deg) rotateX(0.5deg); }
-
-/* Mini browser in card */
-.mini-browser {
-  background: #1C1C1E; border-radius: 12px; overflow: hidden; width: 100%; max-width: 460px;
-  box-shadow: 0 8px 24px rgba(var(--shadow-color), .20);
-  transform: perspective(1000px) rotateY(-7deg) rotateX(3deg);
-  transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease);
-}
-.p-card:hover .mini-browser { transform: perspective(1000px) rotateY(-2deg) rotateX(1deg); }
-.mb-bar { background: #2C2C2E; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.mb-dots { display: flex; gap: 4px; }
-.mb-dots span { width: 10px; height: 10px; border-radius: 50%; }
-.d-r{background:#FF5F57}.d-y{background:#FFBD2E}.d-g{background:#28CA41}
-.mb-url { flex: 1; background: #3A3A3C; border-radius: 4px; padding: 4px 12px; font-size: 11px; color: #98989F; }
-.mb-body { background: #F3F2EF; padding: 16px; }
-.li-topbar { background: white; border-radius: 5px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
-.li-logo { font-size: 14px; font-weight: 600; color: #0077B5; }
-.li-q { flex: 1; background: #EEF3F8; border-radius: 3px; padding: 4px 8px; font-size: 10px; color: #aaa; }
-.li-prow { background: white; border-radius: 6px; padding: 8px; display: flex; gap: 8px; align-items: center; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
-.li-av { width: 28px; height: 28px; border-radius: 50%; background: #FF6B35; flex-shrink:0; }
-.li-pn { font-size: 10px; font-weight: 600; color: #1A1A1A; }
-.li-pt { font-size: 9px; color: #666; }
-.li-cbtn { margin-left:auto; background: #0077B5; color: white; padding: 4px 8px; border-radius: 100px; font-size: 9px; font-weight: 600; }
-.modal-over { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 12px; }
-.li-modal { background: white; border-radius: 8px; padding: 16px; width: 100%; position: relative; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
-.lm-h { display: flex; justify-content: space-between; margin-bottom: 8px; }
-.lm-title { font-size: 11px; font-weight: 600; color: #111; }
-.lm-x { font-size: 11px; color: #999; }
-.lm-f { width: 100%; background: #f5f5f5; border: 1px solid #ddd; border-radius: 3px; padding: 4px 8px; font-size: 9px; color: #555; margin-bottom: 8px; }
-.lm-ta { width: 100%; background: #f5f5f5; border: 1px solid #ddd; border-radius: 3px; padding: 4px 8px; font-size: 9px; color: #555; height: 44px; margin-bottom: 8px; }
-.lm-ft { display: flex; justify-content: space-between; }
-.lm-send { background: #0077B5; color: white; padding: 4px 12px; border-radius: 100px; font-size: 9px; font-weight: 600; }
-.lm-cancel { font-size: 9px; color: #0077B5; }
-.drag-badge { position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 50%; background: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; box-shadow: none; }
-
-/* CP mockup */
-.cp-mock { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
-.cp-screen { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(var(--shadow-color), .18); transform: perspective(1000px) rotateY(-7deg) rotateX(3deg); transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease); }
-.p-card:hover .cp-screen { transform: perspective(1000px) rotateY(-2deg) rotateX(1deg); }
-.cp-hdr { background: #111; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
-.cp-bd { background: #F7F6F2; padding: 12px; }
-.cp-nav { background: white; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-.cp-nt { font-size: 11px; font-weight: 600; color: #111; }
-.cp-nb { background: #D94F18; color: white; padding: 4px 8px; border-radius: 100px; font-size: 9px; font-weight: 600; }
-.cp-card { background: white; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 8px; }
-.cp-cl { font-size: 9px; color: #999; text-transform: none; letter-spacing: 0.01em; margin-bottom: 4px; }
-.cp-ch { font-size: 11px; font-weight: 600; color: #111; margin-bottom: 4px; }
-.cp-cs { font-size: 10px; color: #666; }
-.cp-ct { display: inline-block; background: rgba(240,96,48,.1); color: #D94F18; padding: 2px 8px; border-radius: 100px; font-size: 9px; font-weight: 600; margin-top: 4px; }
+/* Accent borders */
+.card-d { border-color: rgba(37,99,235,0.15); }
+.card-c { border-color: rgba(125,26,46,0.15); }
+.card-g { border-color: rgba(26,29,179,0.15); }
+.card-sf { border-color: rgba(0,158,219,0.18); }
+.card-sf .pc-visual--logo { background: #B3DAFF; }
 
 /* ─── TOOLS SECTION ─── */
 .tools-section {
@@ -601,19 +510,42 @@ body.c4-curtain.c4-revealed nav {
   transition: border-color .2s, color .2s;
 }
 .contact-email:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
-.contact-right {}
-.contact-socials { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 32px; }
-.social-row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 24px; border-bottom: 1px solid var(--border);
-  text-decoration: none; color: var(--ink);
-  transition: background-color .2s var(--ease);
+.contact-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
 }
-.social-row:last-child { border-bottom: none; }
-.social-row:hover { background: #FFFFFF; }
-.social-row-name { font-size: 14px; font-weight: 500; }
-.social-row-arrow { font-size: 18px; color: var(--muted); transition: transform .2s, color .2s; }
-.social-row:hover .social-row-arrow { transform: translate(3px,-3px); color: var(--ink); }
+.contact-socials {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+}
+.social-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: currentColor;
+}
+.social-icon:hover {
+  background: #FFFFFF;
+  border-color: rgba(12,12,12,0.16);
+  transform: translateY(-2px);
+}
 .footer-bar {
   border-top: 1px solid var(--border); padding: 24px 56px;
   display: flex; align-items: center; justify-content: space-between;
@@ -626,18 +558,33 @@ body.c4-curtain.c4-revealed nav {
   transition: opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94);
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
-/* Cards get a stronger entrance */
-.p-card.reveal { transform: translateY(16px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-.p-card.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+/* Cards get a stronger staggered entrance */
+.p-card.reveal {
+  opacity: 0;
+  transform: translateY(36px) scale(0.97);
+  transition:
+    opacity .7s cubic-bezier(.22, 1, .36, 1),
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    box-shadow var(--card-duration) var(--card-ease),
+    border-color var(--card-duration) var(--card-ease);
+}
+.p-card.reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+.p-card.reveal.visible:hover { transform: translateY(-3px) scale(1); }
+.p-card.reveal.visible:active { transform: translateY(-1px) scale(1); }
 .reveal-d1 { transition-delay: .1s; }
 /* Case study inner scroll reveal */
 .cs-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94); }
 .cs-reveal.cs-visible { opacity: 1; transform: translateY(0); }
 .reveal-d2 { transition-delay: .2s; }
 .reveal-d3 { transition-delay: .3s; }
-/* Card column stagger: left column appears first, right column ~0.8s later */
+/* Card column stagger */
 .card-col-left { transition-delay: 0s; }
-.card-col-right { transition-delay: .12s; }
+.card-col-right { transition-delay: .1s; }
+.p-card.reveal.card-col-left:nth-of-type(n+3) { transition-delay: .08s; }
+.p-card.reveal.card-col-right:nth-of-type(n+4) { transition-delay: .16s; }
 .reveal-d4 { transition-delay: .4s; }
 
 /* ─── CASE STUDY ACCENT OVERRIDES ─── */
@@ -735,24 +682,30 @@ body.locked { overflow: hidden; }
 
 /* Overview meta row */
 .cs-overview {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  margin-bottom: 80px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 48px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 48px 0 72px;
+  background: transparent;
 }
-.cs-ov-cell {
-  padding: 28px 32px;
-  border-right: 1px solid var(--border);
-  background: var(--white);
+.cs-overview:has(> .cs-ov-cell:nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
+.cs-ov-cell { padding: 0; border: none; background: transparent; }
 .cs-ov-cell:last-child { border-right: none; }
-.cs-ov-label { font-size: 11px; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
-.cs-ov-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-
+.cs-ov-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(12,12,12,0.38); margin-bottom: 8px; line-height: 1.3;
+}
+.cs-ov-val { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
 /* Section anatomy */
 .cs-section { margin-bottom: 96px; }
 
 .cs-sec-label {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 16px;
   display: flex; align-items: center; gap: 12px;
 }
@@ -773,7 +726,7 @@ body.locked { overflow: hidden; }
   font-size: 12px; color: var(--muted); margin-top: 12px;
   line-height: 1.5; text-align: center; letter-spacing: 0;
 }
-.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: 720px; margin-bottom: 24px; }
+.cs-body { font-size: 16px; line-height: 1.8; color: rgba(0,0,0,.65); max-width: none; width: 100%; margin-bottom: 24px; }
 .cs-body + .cs-body { margin-top: -8px; }
 
 /* Italic callout */
@@ -1119,12 +1072,10 @@ body.locked { overflow: hidden; }
   .c4-chip { border-radius: 8px; }
   #c4 .hero-desc { font-size: 16px; }
   .work { padding-left: 24px; padding-right: 24px; }
-  .cards-stack { grid-template-columns: 1fr; gap: 16px; }
-  .pc-right { flex: 0 0 220px; }
-  .pc-left { padding: 28px 28px 36px; }
-  .pc-title { font-size: 22px; }
-  .pc-stats { gap: 0; }
-  .pc-stat-n { font-size: 16px; }
+  .cards-stack { grid-template-columns: 1fr; column-gap: 20px; row-gap: 20px; }
+  .pc-body { padding: 22px 24px 26px; }
+  .pc-title { font-size: clamp(20px, 4.5vw, 24px); }
+  .pc-desc { font-size: 15px; }
 
   /* ── CONTACT / FOOTER ── */
   .contact-section { margin: 0 24px; padding: 72px 0 56px; }
@@ -1137,12 +1088,7 @@ body.locked { overflow: hidden; }
   .cs-topbar-meta { display: none; }
   .cs-hero-band { padding: 56px 20px 64px; }
   .cs-hero-h1 { font-size: clamp(25px, 6.24vw, 44px); letter-spacing: -1px; }
-  .cs-overview { grid-template-columns: 1fr 1fr; }
-  .cs-ov-cell:nth-child(2) { border-right: none; }
-  .cs-ov-cell:nth-child(3) { border-top: 1px solid var(--border); }
-  .cs-ov-cell:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
-
-  /* ── SECTION LAYOUTS ── */
+  .cs-overview { grid-template-columns: 1fr 1fr; gap: 28px 32px; }/* ── SECTION LAYOUTS ── */
   .sec-split { grid-template-columns: 1fr; gap: 24px; }
   .cards-g3, .cards-g2 { grid-template-columns: 1fr; }
   .img-2up, .img-3up { grid-template-columns: 1fr; }
@@ -1185,9 +1131,7 @@ body.locked { overflow: hidden; }
   .ba-row { grid-template-columns: 1fr; }
   .ba-arrow { display: none; }
   .cs-col3 { grid-template-columns: 1fr !important; }
-  .cs-overview { grid-template-columns: 1fr; }
-  .cs-ov-cell { border-right: none !important; border-top: 1px solid var(--border); }
-  .cs-ov-cell:first-child { border-top: none; }
+  .cs-overview { grid-template-columns: 1fr; gap: 24px; }
   .impact-row { grid-template-columns: 1fr; }
 }
 
@@ -1251,7 +1195,7 @@ body.locked { overflow: hidden; }
     <div class="center" id="c4Center">
       <p class="hero-kicker">Product designer · Builder · MS-HCI Indiana University</p>
       <h1 class="hero-h1">I design<br>&amp; I <span class="accent scramble">ship.</span></h1>
-      <p class="hero-desc">I’m <span class="name-hl">Rhea Mittal</span>, a product designer recently featured on the <a class="feat-link" href="https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal" target="_blank" rel="noopener noreferrer">Open Doors newsletter</a>. I work end-to-end from research and prototyping to shipping and testing.</p>
+      <p class="hero-desc">I’m <span class="name-hl">Rhea Mittal</span>, a product designer based in <span class="name-hl">SF</span>, recently featured on the <a class="feat-link" href="https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal" target="_blank" rel="noopener noreferrer">Open Doors newsletter</a>. I work end-to-end from research and prototyping to shipping and testing.</p>
       <div class="hero-chips">
         <span class="hero-chip">Capstone @ Salesforce</span>
         <span class="hero-chip">MS-HCI @ Indiana University</span>
@@ -1299,76 +1243,63 @@ body.locked { overflow: hidden; }
 
       <!-- SALESFORCE CAPSTONE CARD -->
       <a href="salesforce.html" class="p-card card-sf reveal card-col-left">
-        <div class="pc-right" style="position:relative;align-items:center;justify-content:center;flex-direction:column;">
-          <img src="assets/salesforce/logos/salesforce-logo.png" alt="Salesforce" style="height:120px;width:auto;display:block;" width="1280" height="896" loading="lazy" decoding="async">
+        <div class="pc-visual pc-visual--logo">
           <div class="glass-badge">People’s Choice Award</div>
+          <img class="pc-logo" src="assets/salesforce/logos/salesforce-logo.png" alt="Salesforce" style="max-height:72px;" width="1280" height="896" loading="lazy" decoding="async">
         </div>
-        <div class="pc-left">
-          <div class="pc-status">Capstone · IUI × Salesforce Trailhead</div>
-          <div class="pc-title">Designing adaptive engagement<em> for evolving learner needs</em></div>
-          <div class="pc-types">User research · Product design · AI features</div>
-          <p class="pc-desc">Redesigned re-engagement for Trailhead’s power users. Two AI features. 11 interviews, 5 regions.</p>
-          <div class="pc-stats">
-            <div class="pc-stat"><span class="pc-stat-n">11</span><span class="pc-stat-l">Users interviewed</span></div>
-            <div class="pc-stat"><span class="pc-stat-n">6/8</span><span class="pc-stat-l">Prefer Solve</span></div>
-            <div class="pc-stat"><span class="pc-stat-n">5</span><span class="pc-stat-l">Person team</span></div>
+        <div class="pc-body">
+          <div class="pc-pills">
+            <span class="pc-pill pc-pill--desktop">Desktop</span>
+            <span class="pc-pill pc-pill--b2c">B2C</span>
           </div>
-          <div class="pc-cta"><span class="pc-btn">View case study →</span></div>
+          <div class="pc-title">AI Features within Salesforce Trailhead</div>
+          <p class="pc-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
         </div>
       </a>
 
       <!-- DRAGGIT CARD -->
       <a href="draggit.html" class="p-card card-d reveal card-col-right">
-        <div class="pc-right" style="padding:44px 28px;">
-          <video class="draggit-vid lazy-vid" aria-label="Draggit Chrome extension demo — draggable LinkedIn connect modal" loop muted playsinline preload="none" data-src="assets/Draggit_web.mp4" style="width:100%;height:100%;min-height:240px;object-fit:cover;display:block;border-radius:12px;" poster="assets/posters/draggit-web.jpg"></video>
+        <div class="pc-visual pc-visual--screens">
+          <video class="lazy-vid" aria-label="Draggit Chrome extension demo — draggable LinkedIn connect modal" loop muted playsinline preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video>
         </div>
-        <div class="pc-left">
-          <div class="pc-status"><span class="live-dot"></span> Built &amp; shipped · Solo</div>
-          <div class="pc-title">I noticed a friction.<em>I built the fix.</em></div>
-          <div class="pc-types">Product design · UX engineering · Chrome Web Store</div>
-          <p class="pc-desc">LinkedIn’s connect modal covers the profile you’re writing to. I built a Chrome extension that makes it draggable, solo and end to end.</p>
-          <div class="pc-stats">
-            <div class="pc-stat"><span class="pc-stat-n">20+</span><span class="pc-stat-l">Active users</span></div>
-            <div class="pc-stat"><span class="pc-stat-n">5★</span><span class="pc-stat-l">Chrome Store</span></div>
-            <div class="pc-stat"><span class="pc-stat-n">Nov ‘25</span><span class="pc-stat-l">Shipped</span></div>
+        <div class="pc-body">
+          <div class="pc-pills">
+            <span class="pc-pill pc-pill--shipped">Shipped</span>
+            <span class="pc-pill pc-pill--play">Play</span>
           </div>
-          <div class="pc-cta"><span class="pc-btn">View case study →</span></div>
+          <div class="pc-title">Feature I’d love to see on LinkedIn</div>
+          <p class="pc-desc">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
         </div>
       </a>
 
       <!-- CLIQUEPRIZE CARD -->
       <a href="cliqueprize.html" class="p-card card-c reveal card-col-left">
-        <div class="pc-right" style="padding:44px 28px;">
-          <video class="card-vid lazy-vid" aria-label="CliquePrize landing page walkthrough" loop muted playsinline preload="none" poster="assets/CliquePrize/Original Landing Page.png" data-src="assets/CliquePrize/Full redesigned page, mobile + desktop_hero.mp4" style="width:100%;height:100%;min-height:240px;object-fit:cover;display:block;border-radius:12px;"></video>
+        <div class="pc-visual pc-visual--screens pc-visual--fit" style="background:#7D1A2E;">
+          <video class="lazy-vid" aria-label="CliquePrize landing page walkthrough" loop muted playsinline preload="none" poster='assets/CliquePrize/Redesigned, clean, "The Digital Promotions App for Brick-and-Mortar Growth".png' data-src="assets/CliquePrize/Full redesigned page, mobile + desktop_web.mp4"></video>
         </div>
-        <div class="pc-left">
-          <div class="pc-status"><span class="live-dot"></span> Internship · Live in production</div>
-          <div class="pc-title">Rewrote the pitch.<em>Rebuilt the page.</em></div>
-          <div class="pc-types">UX research · UX writing · Design system</div>
-          <p class="pc-desc">Rebuilt a small business landing page around 4 questions owners actually ask. Shipped live.</p>
-          <div class="pc-stats">
-            <div class="pc-stat"><span class="pc-stat-n">24%</span><span class="pc-stat-l">CTR lift</span></div>
-            <div class="pc-stat"><span class="pc-stat-n">18%</span><span class="pc-stat-l">App downloads</span></div>
-            <div class="pc-stat"><span class="pc-stat-n">15+</span><span class="pc-stat-l">Components</span></div>
+        <div class="pc-body">
+          <div class="pc-pills">
+            <span class="pc-pill pc-pill--desktop">Desktop</span>
+            <span class="pc-pill pc-pill--shipped">Shipped</span>
+            <span class="pc-pill pc-pill--b2b">B2B</span>
           </div>
-          <div class="pc-cta"><span class="pc-btn">View case study →</span></div>
+          <div class="pc-title">Redesigned and rewrote the landing page</div>
+          <p class="pc-desc">Researched the core users, SMBs, and redesigned the company website to fit client expectations.</p>
         </div>
       </a>
 
       <!-- OPSIQ CARD -->
       <a href="opsiq.html" class="p-card card-g reveal card-col-right">
-        <div class="pc-right" style="padding:44px 28px;">
-          <video class="card-vid lazy-vid" aria-label="OpsIQ AI dashboard walkthrough" loop muted playsinline preload="none" data-src="assets/ABC Company/OpsIQ Dashboard Walkthrough_hero.mp4" style="width:100%;height:100%;min-height:240px;object-fit:cover;display:block;border-radius:12px;" poster="assets/posters/opsiq-dashboard-walkthrough-hero.jpg"></video>
+        <div class="pc-visual pc-visual--screens">
+          <video class="lazy-vid" aria-label="OpsIQ AI dashboard walkthrough" loop muted playsinline preload="none" data-src="assets/ABC Company/OpsIQ Dashboard Walkthrough_hero.mp4" poster="assets/posters/opsiq-dashboard-walkthrough-hero.jpg"></video>
         </div>
-        <div class="pc-left">
-          <div class="pc-status">Client project · NDA</div>
-          <div class="pc-title">Small businesses had the data.<em>They couldn’t use it.</em></div>
-          <div class="pc-types">UX research · AI dashboard · Design system</div>
-          <p class="pc-desc">We built a dashboard that turns scattered small business data into one clear next move.</p>
-          <div class="pc-stats">
-            <div class="pc-stat"><span class="pc-stat-n">4</span><span class="pc-stat-l">Team members</span></div>
+        <div class="pc-body">
+          <div class="pc-pills">
+            <span class="pc-pill pc-pill--desktop">Desktop</span>
+            <span class="pc-pill pc-pill--b2b">B2B</span>
           </div>
-          <div class="pc-cta"><span class="pc-btn">View case study →</span></div>
+          <div class="pc-title">Operations Dashboards optimized for SMBs</div>
+          <p class="pc-desc">Interviewed, researched, and designed an operations dashboard that connected fragmented data across tools.</p>
         </div>
       </a>
 
@@ -1376,7 +1307,7 @@ body.locked { overflow: hidden; }
 
     <!-- View all projects CTA -->
     <div style="text-align:center;margin-top:56px;padding-bottom:16px;">
-      <a href="work.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:16px 24px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:background-color .2s;" onmouseenter="this.style.background='#2A2A28'" onmouseleave="this.style.background=''">View all projects →</a>
+      <a href="work.html" class="view-all-projects">View all projects →</a>
     </div>
 
   </section>
@@ -1399,8 +1330,8 @@ body.locked { overflow: hidden; }
       <!-- DRAGGIT -->
       <a href="draggit.html" class="wk-card" data-cats="all b2c ai" style="display:block;text-decoration:none;color:inherit;background:#0A1628;">
         <div class="wk-tag" style="color:#5B8DEF;">LinkedIn Chrome extension · Built &amp; shipped</div>
-        <h3 class="wk-title" style="color:#fff;">I noticed a friction.<br><em style="color:#2563EB;">I built the fix.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">A Chrome extension that fixes LinkedIn’s “Add Note” modal by making it draggable. Designed, built, and shipped solo in 2 weeks.</p>
+        <h3 class="wk-title" style="color:#fff;">Feature I’d love to see<br><em style="color:#2563EB;">on LinkedIn</em></h3>
+        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
         <div class="wk-metrics">
           <div><div class="wk-stat-n" style="color:#fff;">20+</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Active users</div></div>
           <div><div class="wk-stat-n" style="color:#fff;">5★</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Chrome Store</div></div>
@@ -1412,8 +1343,8 @@ body.locked { overflow: hidden; }
       <!-- CLIQUEPRIZE -->
       <a href="cliqueprize.html" class="wk-card" data-cats="all b2b" style="display:block;text-decoration:none;color:inherit;background:#160810;">
         <div class="wk-tag" style="color:#C4566A;">B2B SaaS platform · Live in production</div>
-        <h3 class="wk-title" style="color:#fff;">Rewrote the pitch.<br><em style="color:#C4566A;">Rebuilt the page.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">The company wasn’t getting through to their target users. We rebuilt the site’s IA and UX writing around 4 core questions SMBs were looking to be answered.</p>
+        <h3 class="wk-title" style="color:#fff;">Redesigned and rewrote<br><em style="color:#C4566A;">the landing page</em></h3>
+        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Researched the core users, SMBs, and redesigned the company website to fit client expectations.</p>
         <div class="wk-metrics">
           <div><div class="wk-stat-n" style="color:#fff;">24%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">CTR lift</div></div>
           <div><div class="wk-stat-n" style="color:#fff;">15+</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Components</div></div>
@@ -1427,8 +1358,8 @@ body.locked { overflow: hidden; }
       <!-- OPSIQ -->
       <a href="opsiq.html" class="wk-card" data-cats="all b2b ai" style="display:block;text-decoration:none;color:inherit;background:#0F1A2E;">
         <div class="wk-tag" style="color:#7EB8FF;">AI dashboard [NDA] · Client project</div>
-        <h3 class="wk-title" style="color:#fff;">Small businesses had the data.<br><em style="color:#3B6FD4;">They couldn’t use it.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">We built a dashboard that turns scattered small business data into one clear next move.</p>
+        <h3 class="wk-title" style="color:#fff;">Operations Dashboards<br><em style="color:#3B6FD4;">optimized for SMBs</em></h3>
+        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Interviewed, researched, and designed an operations dashboard that connected fragmented data across tools.</p>
         <div class="wk-metrics">
           <div><div class="wk-stat-n" style="color:#fff;">4</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Person team</div></div>
           <div><div class="wk-stat-n" style="color:#fff;">15+</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Screens</div></div>
@@ -1455,7 +1386,7 @@ body.locked { overflow: hidden; }
       <!-- HAVELLS -->
       <a class="wk-card" data-cats="all b2c hardware" href="https://rheamittalportfolio.framer.website/havells" target="_blank" style="background:#181200;" rel="noopener noreferrer">
         <div class="wk-tag" style="color:#F0A500;">User research · Industrial design</div>
-        <h3 class="wk-title" style="color:#fff;">I spent a semester in Indian kitchens.<br><em style="color:#F0A500;">Then redesigned the fan.</em></h3>
+        <h3 class="wk-title" style="color:#fff;">Indian kitchens,<br><em style="color:#F0A500;">then a redesigned fan.</em></h3>
         <p class="wk-desc" style="color:rgba(255,255,255,.55);">User research and product development for Havells, one of India’s largest electrical equipment manufacturers.</p>
         <div class="wk-metrics">
           <div><div class="wk-stat-n" style="color:#fff;">Research</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Led</div></div>
@@ -1468,7 +1399,7 @@ body.locked { overflow: hidden; }
       <!-- ACCENTURE -->
       <a class="wk-card" data-cats="all b2c hardware" href="https://rheamittalportfolio.framer.website/accenture" target="_blank" style="background:#0E0816;" rel="noopener noreferrer">
         <div class="wk-tag" style="color:#A855F7;">Industrial design · Transportation</div>
-        <h3 class="wk-title" style="color:#fff;">I designed for a mobility future<br><em style="color:#A855F7;">that didn’t exist yet.</em></h3>
+        <h3 class="wk-title" style="color:#fff;">Designed for a mobility future<br><em style="color:#A855F7;">that didn’t exist yet.</em></h3>
         <p class="wk-desc" style="color:rgba(255,255,255,.55);">Transportation design and user research at Accenture, exploring future mobility systems and how people will move through the world.</p>
         <div class="wk-metrics">
           <div><div class="wk-stat-n" style="color:#fff;">Transport</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Design</div></div>
@@ -1483,7 +1414,7 @@ body.locked { overflow: hidden; }
       <!-- CANVAS -->
       <a class="wk-card" data-cats="all b2c" href="canvas.html" style="background:#180404;">
         <div class="wk-tag" style="color:#E63B2E;">User research · AI integration · 2024</div>
-        <h3 class="wk-title" style="color:#fff;">Integrating AI into the<br><em style="color:#E63B2E;">world’s most-used LMS.</em></h3>
+        <h3 class="wk-title" style="color:#fff;">AI for the world’s<br><em style="color:#E63B2E;">most-used LMS.</em></h3>
         <p class="wk-desc" style="color:rgba(255,255,255,.55);">Redesigned Canvas’s quiz creation flow for educators, integrating AI generation, autosave, and progress indicators. Research-backed across 3 fidelity levels, validated with 8+ faculty.</p>
         <div class="wk-metrics">
           <div><div class="wk-stat-n" style="color:#E63B2E;">62%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Faster task time</div></div>
@@ -1595,7 +1526,6 @@ body.locked { overflow: hidden; }
 <section class="contact-section reveal">
   <div class="contact-inner">
     <div class="contact-left">
-      <div class="contact-kicker">Open to full-time roles · Indianapolis → anywhere</div>
       <h2 class="contact-h">Got an idea?<br><em>Let’s chat.</em></h2>
       <a href="mailto:rheamittal0401@gmail.com" class="contact-email">
         rheamittal0401@gmail.com ↗
@@ -1603,21 +1533,14 @@ body.locked { overflow: hidden; }
     </div>
     <div class="contact-right">
       <div class="contact-socials">
-        <a href="https://www.linkedin.com/in/rhea-mittal/" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">LinkedIn</span>
-          <span class="social-row-arrow">↗</span>
+        <a href="https://www.linkedin.com/in/rhea-mittal/" target="_blank" class="social-icon" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
-        <a href="https://github.com/RheaMittal" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">GitHub</span>
-          <span class="social-row-arrow">↗</span>
+        <a href="https://github.com/RheaMittal" target="_blank" class="social-icon" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.754-1.333-1.754-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         </a>
-        <a href="https://medium.com/@rheamittal0401" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">Medium</span>
-          <span class="social-row-arrow">↗</span>
-        </a>
-        <a href="https://www.behance.net/rheadmittal" target="_blank" class="social-row" rel="noopener noreferrer">
-          <span class="social-row-name">Behance</span>
-          <span class="social-row-arrow">↗</span>
+        <a href="https://medium.com/@rheamittal0401" target="_blank" class="social-icon" rel="noopener noreferrer" aria-label="Medium">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z"/></svg>
         </a>
       </div>
     </div>
@@ -1703,9 +1626,26 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+}, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* Fallback: if a reveal never intersects (tall hero / odd viewport), force it on */
+function flushRevealsNearView() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 1.15 && r.bottom > -80) {
+      el.classList.add('visible');
+      el.querySelectorAll('.reveal:not(.visible)').forEach(child => child.classList.add('visible'));
+      revealObserver.unobserve(el);
+    }
+  });
+}
+window.addEventListener('load', () => {
+  flushRevealsNearView();
+  setTimeout(flushRevealsNearView, 1400);
+});
+window.addEventListener('scroll', flushRevealsNearView, { passive: true });
 
 /* ── LOGO GARDEN ── */
 (function initLogoGarden() {
@@ -1772,8 +1712,10 @@ document.querySelectorAll('.p-card').forEach(card => {
   });
 });
 
-/* ── LAZY VIDEOS — load src + play only when near viewport ── */
+/* ── LAZY VIDEOS — load near viewport, first frame static, play on card hover ── */
 (function initLazyVideos() {
+  const hovering = new WeakSet();
+
   function resolveSrc(raw) {
     if (!raw) return '';
     return raw.split('/').map(function (part) {
@@ -1783,32 +1725,73 @@ document.querySelectorAll('.p-card').forEach(card => {
     }).join('/');
   }
   function loadVideo(video) {
-    if (video.dataset.loaded === 'true') return;
+    if (video.dataset.loaded === 'true') {
+      return video.readyState >= 2
+        ? Promise.resolve()
+        : new Promise(function (resolve) {
+            video.addEventListener('loadeddata', function () { resolve(); }, { once: true });
+            video.addEventListener('error', function () { resolve(); }, { once: true });
+          });
+    }
     const src = video.dataset.src;
-    if (!src) return;
+    if (!src) return Promise.resolve();
     video.src = resolveSrc(src);
     video.load();
     video.dataset.loaded = 'true';
+    return new Promise(function (resolve) {
+      if (video.readyState >= 2) resolve();
+      else {
+        video.addEventListener('loadeddata', function () { resolve(); }, { once: true });
+        video.addEventListener('error', function () { resolve(); }, { once: true });
+      }
+    });
+  }
+  function freezeFirstFrame(v) {
+    if (hovering.has(v) || v.dataset.frozen === 'true') return;
+    const hold = function () {
+      if (hovering.has(v)) return;
+      try { v.pause(); if (v.currentTime > 0.05) v.currentTime = 0; } catch (e) {}
+      v.dataset.frozen = 'true';
+    };
+    if (v.readyState >= 2) hold();
+    else v.addEventListener('loadeddata', hold, { once: true });
+  }
+  function playOnHover(v) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    hovering.add(v);
+    loadVideo(v).then(function () {
+      if (!hovering.has(v)) return;
+      v.play().catch(function () {});
+    });
+  }
+  function stopOnLeave(v) {
+    hovering.delete(v);
+    v.pause();
+    try { v.currentTime = 0; } catch (e) {}
   }
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) {
-        loadVideo(v);
-        const play = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; v.play().catch(() => {}); };
-        if (v.readyState >= 2) play();
-        else {
-          v.addEventListener('loadeddata', play, { once: true });
-          v.addEventListener('canplay', play, { once: true });
-        }
-      } else if (!v.paused) {
-        v.pause();
+        loadVideo(v).then(function () { freezeFirstFrame(v); });
+      } else if (!v.paused && !hovering.has(v)) {
+        stopOnLeave(v);
       }
     });
   }, { threshold: 0, rootMargin: '200px 0px' });
 
-  document.querySelectorAll('.lazy-vid').forEach(v => obs.observe(v));
+  document.querySelectorAll('.lazy-vid').forEach(v => {
+    obs.observe(v);
+    const card = v.closest('.p-card, .wk-card, a');
+    if (!card) return;
+    card.addEventListener('pointerenter', () => playOnHover(v));
+    card.addEventListener('pointerleave', () => stopOnLeave(v));
+    card.addEventListener('focusin', () => playOnHover(v));
+    card.addEventListener('focusout', (e) => {
+      if (!card.contains(e.relatedTarget)) stopOnLeave(v);
+    });
+  });
 })();
 
 /* ── WORK FILTER TABS ── */
@@ -1879,16 +1862,6 @@ if (toolsGrid) {
     });
   });
 }
-
-/* ── SOCIAL ROW underline-slide ── */
-document.querySelectorAll('.social-row').forEach(row => {
-  row.addEventListener('mouseenter', function() {
-    this.style.paddingLeft = '30px';
-  });
-  row.addEventListener('mouseleave', function() {
-    this.style.paddingLeft = '';
-  });
-});
 
 // Confetti — scoped to Draggit approved card
 (function() {

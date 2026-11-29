@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F5F4F0">
 <title>Work | Rhea Mittal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="styles/design-system.css">
+<link rel="stylesheet" href="styles/design-system.css?v=textwidth2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,15 +54,28 @@ body {
 
 /* Nav styles: styles/nav.css */
 
-/* PAGE */
-.page-wrap { max-width: 1240px; margin: 0 auto; padding: 140px 56px 120px; }
+/* PAGE — aligned with playground / about header scale */
+.page-wrap { max-width: 1240px; margin: 0 auto; padding: 100px 56px 120px; }
 
 /* HEADER */
-.work-header { display:flex; align-items:center; border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:20px; }
-.work-label { font-size:11px; font-weight:500; letter-spacing: 0.01em; text-transform: none; color:var(--muted); }
-.work-display { font-family:'Lato',sans-serif; font-weight: 600; font-size:clamp(34px, 4.68vw, 62px); letter-spacing: -0.02em; line-height:1.05; text-transform: none; color:var(--ink); margin-bottom:16px; }
-.work-display em { color:var(--green); font-style: normal; font-weight: 600; }
-.work-intro { font-family:'Open Sans',system-ui,sans-serif; font-size:15px; line-height:1.7; color:var(--muted); max-width:620px; margin:0 0 32px; }
+.work-header { margin-bottom: 20px; }
+.work-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.01em;
+  text-transform: none; color: var(--muted);
+  display: flex; align-items: center; gap: 12px;
+}
+.work-display {
+  font-family: 'Lato', sans-serif; font-weight: 600;
+  font-size: clamp(34px, 4.68vw, 62px);
+  letter-spacing: 0; line-height: .92; text-transform: none;
+  color: var(--ink); margin-bottom: 24px;
+}
+.work-display em { color: var(--green); font-style: normal; font-weight: 600; }
+.work-intro {
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 17px; line-height: 1.85; color: var(--muted);
+  max-width: 560px; margin: 0 0 40px;
+}
 
 /* FILTER TABS */
 .work-tabs { display:flex; gap:8px; margin-bottom:32px; flex-wrap:wrap; align-items:center; }
@@ -77,47 +90,75 @@ body {
 .work-ai-cta-arrow { font-size:clamp(22px, 2.6vw, 34px); font-weight: 600; line-height:1; transition:transform .2s; flex-shrink:0; }
 
 /* GRID */
-.work-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.work-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; row-gap:24px; }
 .wk-card { background:#fff; border:1px solid rgba(0,0,0,.07); border-radius:20px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform var(--card-duration) var(--card-ease),box-shadow var(--card-duration) var(--card-ease),border-color var(--card-duration) var(--card-ease); text-decoration:none; box-shadow:var(--card-shadow-rest); }
-.wk-card:hover { transform:translateY(-2px); box-shadow:var(--card-shadow-hover); border-color:rgba(0,0,0,.10); }
+.wk-card:hover { transform:translateY(-3px); box-shadow:var(--card-shadow-hover); border-color:rgba(0,0,0,.10); }
 .wk-card:active { transform:translateY(-1px); box-shadow:var(--card-shadow-active); transition-duration:.15s; }
 .wk-card.wk-hidden { display:none !important; }
 
 /* Card visual header */
-.wk-visual { width:100%; aspect-ratio:16/9; overflow:hidden; position:relative; flex-shrink:0; }
-.wk-visual video, .wk-visual img { width:100%; height:100%; object-fit:cover; display:block; }
-.wk-visual-brand { width:100%; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative; overflow:hidden; }
-.wk-brand-name { font-family:'Lato',sans-serif; font-weight: 600; font-size:clamp(28px, 3.9vw, 50px); letter-spacing: 0; text-transform: none; color:rgba(255,255,255,.95); position:relative; z-index:1; }
-.wk-visual-brand::after { content:none; }
+.wk-visual { width:100%; aspect-ratio:16/10; overflow:hidden; position:relative; flex-shrink:0; }
+.wk-visual video, .wk-visual img:not(.wk-logo) { width:100%; height:100%; object-fit:cover; display:block; transition:transform var(--card-duration) var(--card-ease); }
+.wk-visual--fit { display:flex; align-items:center; justify-content:center; padding:28px; box-sizing:border-box; }
+.wk-visual--fit video, .wk-visual--fit img:not(.wk-logo) {
+  width:100%; height:auto;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:12px;
+  box-shadow:0 10px 28px rgba(0,0,0,.22);
+}
+.wk-visual--logo { display:flex; align-items:center; justify-content:center; }
+.wk-logo { max-width:48%; max-height:42%; width:auto; height:auto; object-fit:contain; position:relative; z-index:1; transition:transform var(--card-duration) var(--card-ease); transform-origin:center center; }
+.wk-card:hover .wk-visual--logo .wk-logo { transform:scale(1.1); }
+.wk-card:hover .wk-visual--screens:not(.wk-visual--fit) video,
+.wk-card:hover .wk-visual--screens:not(.wk-visual--fit) img:not(.wk-logo) { transform:translateY(-10px) scale(1.03); }
+.wk-card:hover .wk-visual--fit video,
+.wk-card:hover .wk-visual--fit img:not(.wk-logo) { transform:translateY(-8px); }
 
 /* Card body */
-.wk-body { padding:32px 36px 36px; display:flex; flex-direction:column; flex:1; }
-.wk-tag { font-size:13px; text-transform: none; letter-spacing: 0; margin-bottom:16px; font-weight:500; color:var(--muted); }
-.wk-title { font-family:'Lato',sans-serif; font-weight: 600; font-size:clamp(22px, 2.18vw, 32px); letter-spacing: -0.01em; line-height:1.15; text-transform: none; margin-bottom:12px; color:var(--ink); }
-.wk-title em { font-style:normal; }
-.wk-desc { font-size:14px; line-height:1.8; color:var(--muted); flex:1; margin-bottom:24px; }
-.wk-metrics { display:flex; gap:24px; padding-top:20px; border-top:1px solid var(--border); margin-bottom:24px; }
-.wk-stat-n { font-family:'Lato',sans-serif; font-weight: 600; font-size:clamp(16px, 1.4vw, 20px); letter-spacing:1px; color:var(--ink); line-height:1; }
-.wk-stat-l { font-size:11px; text-transform: none; letter-spacing: 0.01em; color:var(--muted); margin-top:4px; }
-.wk-cta { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; padding:12px 20px; border-radius:10px; align-self:flex-start; transition:opacity .2s,transform .2s; text-decoration:none; }
-.wk-cta:hover { opacity:.8; }
+.wk-body { padding:24px 28px 28px; display:flex; flex-direction:column; flex:1; }
+/* Soft tags: styles/design-system.css */
+.wk-title { font-family:'Lato',sans-serif; font-weight:600; font-size:clamp(20px, 2vw, 26px); letter-spacing:-0.01em; line-height:1.2; text-transform:none; margin-bottom:10px; color:var(--ink); }
+.wk-title em { font-style:normal; color:inherit; }
+.wk-desc { font-size:16px; line-height:1.55; color:var(--muted); margin:0; }
 
 /* Reveal */
 .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s cubic-bezier(.25,.46,.45,.94), transform .6s cubic-bezier(.25,.46,.45,.94); }
 .reveal.visible { opacity:1; transform:translateY(0); }
+.wk-card.reveal {
+  opacity: 0;
+  transform: translateY(36px) scale(0.97);
+  transition:
+    opacity .7s cubic-bezier(.22, 1, .36, 1),
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    box-shadow var(--card-duration) var(--card-ease),
+    border-color var(--card-duration) var(--card-ease);
+}
+.wk-card.reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+.wk-card.reveal.visible:hover { transform: translateY(-3px) scale(1); }
+.wk-card.reveal.visible:active { transform: translateY(-1px) scale(1); }
+.wk-card.reveal:nth-child(2) { transition-delay: .08s; }
+.wk-card.reveal:nth-child(3) { transition-delay: .04s; }
+.wk-card.reveal:nth-child(4) { transition-delay: .12s; }
+.wk-card.reveal:nth-child(5) { transition-delay: .08s; }
+.wk-card.reveal:nth-child(6) { transition-delay: .16s; }
+.wk-card.reveal:nth-child(7) { transition-delay: .12s; }
+.wk-card.reveal:nth-child(8) { transition-delay: .20s; }
+.wk-card.reveal:nth-child(9) { transition-delay: .16s; }
 
 /* FOOTER */
 .work-footer { border-top:1px solid var(--border); padding:24px 56px; display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--muted); max-width:100%; }
 
 @media(max-width:900px){
-  .wk-title{font-size:clamp(22px,4vw,30px);}
-  .wk-desc{font-size:13px;}
+  .wk-title{font-size:clamp(20px,4.5vw,24px);}
+  .wk-desc{font-size:15px;}
+  .wk-body{padding:22px 24px 26px;}
   nav { padding:16px 24px; }
   .nav-pill { display:none; }
   .nav-cta { display:none; }
   .nav-burger { display:flex; }
-  .page-wrap { padding:100px 24px 80px; }
-  .work-grid { grid-template-columns:1fr; }
+  .page-wrap { padding:88px 24px 80px; }
+  .work-grid { grid-template-columns:1fr; column-gap:20px; row-gap:20px; }
   .work-footer { padding:20px 24px; flex-direction:column; gap:8px; text-align:center; }
 }
 </style>
@@ -160,7 +201,7 @@ body {
     <span class="work-label">All work · 2021 to present</span>
   </div>
   <h1 class="work-display">Designed &amp; <em>shipped</em></h1>
-  <p class="work-intro">This is my proudest work as a product designer. These projects showcase my skills in empathizing with users, creating, designing, and shipping products, then going back to test them with users.</p>
+  <p class="work-intro">I’m a product designer and I design for user behavior. My work below illustrates how I have been able to achieve that.</p>
 
   <!-- Filter tabs -->
   <div class="work-tabs" role="tablist" aria-label="Work categories">
@@ -174,173 +215,140 @@ body {
   <!-- 2-col grid -->
   <div class="work-grid">
 
-    <!-- ROW 1: Salesforce + Draggit -->
-
     <!-- SALESFORCE CAPSTONE -->
-    <a class="wk-card reveal" data-cats="all b2b ai" href="salesforce.html" style="background:#fff;border:1px solid rgba(0,158,219,0.18);position:relative;">
-      <div class="glass-badge">People’s Choice Award</div>
-      <div class="wk-visual-brand" style="background:#B3DAFF;">
-        <img src="assets/salesforce/logos/salesforce-logo.png" alt="Salesforce" style="height:120px;width:auto;display:block;position:relative;z-index:1;" width="1280" height="896" loading="lazy" decoding="async">
+    <a class="wk-card reveal" data-cats="all b2c ai" href="salesforce.html" style="border-color:rgba(0,158,219,0.18);">
+      <div class="wk-visual wk-visual--logo" style="background:#B3DAFF;">
+        <div class="glass-badge">People’s Choice Award</div>
+        <img class="wk-logo" src="assets/salesforce/logos/salesforce-logo.png" alt="Salesforce" style="max-height:72px;" width="1280" height="896" loading="lazy" decoding="async">
       </div>
       <div class="wk-body">
-        <div class="wk-tag" style="color:#009EDB;">Capstone · IUI × Salesforce Trailhead</div>
-        <h2 class="wk-title" style="color:#111009;">Designing adaptive engagement<br><em style="color:#009EDB;">for evolving learner needs</em></h2>
-        <p class="wk-desc" style="color:rgba(17,16,9,.55);">A 10-month capstone with Salesforce Trailhead, redesigning engagement for power users who had plateaued. Research across 5 global regions, two AI features, end to end.</p>
-        <div class="wk-metrics" style="border-top-color:rgba(17,16,9,.1);">
-          <div><div class="wk-stat-n" style="color:#111009;">11</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Users interviewed</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">6/8</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Prefer Solve</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">5</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Person team</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--desktop">Desktop</span>
+          <span class="wk-pill wk-pill--b2c">B2C</span>
         </div>
-        <span class="wk-cta" style="background:#009EDB;color:#fff;">View case study →</span>
+        <h2 class="wk-title">AI Features within Salesforce Trailhead</h2>
+        <p class="wk-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
       </div>
     </a>
 
     <!-- DRAGGIT -->
-    <a class="wk-card reveal" data-cats="all b2c ai" href="draggit.html" style="background:#fff;border:1px solid rgba(37,99,235,0.15);">
-      <div class="wk-visual">
-        <video aria-label="Draggit Chrome extension demo — draggable LinkedIn connect modal" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/Draggit_web.mp4" style="width:100%;height:100%;object-fit:cover;" poster="assets/posters/draggit-web.jpg"></video>
+    <a class="wk-card reveal" data-cats="all b2c ai" href="draggit.html" style="border-color:rgba(37,99,235,0.15);">
+      <div class="wk-visual wk-visual--screens">
+        <video aria-label="Draggit Chrome extension demo — draggable LinkedIn connect modal" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video>
       </div>
       <div class="wk-body">
-        <div class="wk-tag" style="color:#2563EB;">LinkedIn Chrome extension · Built &amp; shipped</div>
-        <h2 class="wk-title" style="color:#111009;">I noticed a friction.<br><em style="color:#2563EB;">I built the fix.</em></h2>
-        <p class="wk-desc" style="color:rgba(17,16,9,.55);">LinkedIn’s connect modal covers the profile you’re writing to. I built a Chrome extension that makes it draggable, solo and end to end.</p>
-        <div class="wk-metrics" style="border-top-color:rgba(17,16,9,.1);">
-          <div><div class="wk-stat-n" style="color:#111009;">20+</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Active users</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">5★</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Chrome Store</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">Solo</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">End to end</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--shipped">Shipped</span>
+          <span class="wk-pill wk-pill--play">Play</span>
         </div>
-        <span class="wk-cta" style="background:#2563EB;color:#fff;">View case study →</span>
+        <h2 class="wk-title">Feature I’d love to see on LinkedIn</h2>
+        <p class="wk-desc">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
       </div>
     </a>
 
     <!-- CLIQUEPRIZE -->
-    <a class="wk-card reveal" data-cats="all b2b" href="cliqueprize.html" style="background:#fff;border:1px solid rgba(125,26,46,0.15);">
-      <div class="wk-visual">
-        <video aria-label="CliquePrize landing page walkthrough video" loop muted playsinline preload="none" class="wk-vid lazy-vid" poster="assets/CliquePrize/Original Landing Page.png" data-src="assets/CliquePrize/Full redesigned page, mobile + desktop_hero.mp4" style="width:100%;height:100%;object-fit:cover;"></video>
+    <a class="wk-card reveal" data-cats="all b2b" href="cliqueprize.html" style="border-color:rgba(125,26,46,0.15);">
+      <div class="wk-visual wk-visual--screens wk-visual--fit" style="background:#7D1A2E;">
+        <video aria-label="CliquePrize landing page walkthrough video" loop muted playsinline preload="none" class="wk-vid lazy-vid" poster='assets/CliquePrize/Redesigned, clean, "The Digital Promotions App for Brick-and-Mortar Growth".png' data-src="assets/CliquePrize/Full redesigned page, mobile + desktop_web.mp4"></video>
       </div>
       <div class="wk-body">
-        <div class="wk-tag" style="color:#7D1A2E;">B2B SaaS platform · Live in production</div>
-        <h2 class="wk-title" style="color:#111009;">Rewrote the pitch.<br><em style="color:#7D1A2E;">Rebuilt the page.</em></h2>
-        <p class="wk-desc" style="color:rgba(17,16,9,.55);">CliquePrize wasn’t connecting with their target users. We rebuilt the landing page’s IA and UX writing around 4 core questions every SMB owner actually asks.</p>
-        <div class="wk-metrics" style="border-top-color:rgba(17,16,9,.1);">
-          <div><div class="wk-stat-n" style="color:#111009;">24%</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">CTR lift</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">15+</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Components</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">60%</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Faster handoff</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--desktop">Desktop</span>
+          <span class="wk-pill wk-pill--shipped">Shipped</span>
+          <span class="wk-pill wk-pill--b2b">B2B</span>
         </div>
-        <span class="wk-cta" style="background:#7D1A2E;color:#fff;">View case study →</span>
+        <h2 class="wk-title">Redesigned and rewrote the landing page</h2>
+        <p class="wk-desc">Researched the core users, SMBs, and redesigned the company website to fit client expectations.</p>
       </div>
     </a>
 
-    <!-- ROW 2: OpsIQ + Freetown Village -->
-
     <!-- OPSIQ -->
-    <a class="wk-card reveal" data-cats="all b2b ai" href="opsiq.html" style="background:#fff;border:1px solid rgba(26,29,179,0.15);">
-      <div class="wk-visual">
-        <video aria-label="OpsIQ AI dashboard walkthrough video" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/ABC Company/OpsIQ Dashboard Walkthrough_hero.mp4" style="width:100%;height:100%;object-fit:cover;" poster="assets/posters/opsiq-dashboard-walkthrough-hero.jpg"></video>
+    <a class="wk-card reveal" data-cats="all b2b ai" href="opsiq.html" style="border-color:rgba(26,29,179,0.15);">
+      <div class="wk-visual wk-visual--screens">
+        <video aria-label="OpsIQ AI dashboard walkthrough video" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/ABC Company/OpsIQ Dashboard Walkthrough_hero.mp4" poster="assets/posters/opsiq-dashboard-walkthrough-hero.jpg"></video>
       </div>
       <div class="wk-body">
-        <div class="wk-tag" style="color:#1A1DB3;">AI dashboard [NDA] · Client project</div>
-        <h2 class="wk-title" style="color:#111009;">Small businesses had the data.<br><em style="color:#3B6FD4;">They couldn’t use it.</em></h2>
-        <p class="wk-desc" style="color:rgba(17,16,9,.55);">We built a dashboard that turns scattered small business data into one clear next move.</p>
-        <div class="wk-metrics" style="border-top-color:rgba(17,16,9,.1);">
-          <div><div class="wk-stat-n" style="color:#111009;">4</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Person team</div></div>
-          <div><div class="wk-stat-n" style="color:#111009;">15+</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Screens</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--desktop">Desktop</span>
+          <span class="wk-pill wk-pill--b2b">B2B</span>
         </div>
-        <span class="wk-cta" style="background:#1A1DB3;color:#fff;">View case study →</span>
+        <h2 class="wk-title">Operations Dashboards optimized for SMBs</h2>
+        <p class="wk-desc">Interviewed, researched, and designed an operations dashboard that connected fragmented data across tools.</p>
       </div>
     </a>
 
     <!-- FREETOWN VILLAGE -->
-    <a class="wk-card reveal" data-cats="all b2c" href="freetown-village.html" style="background:#fff;border:1px solid rgba(139,58,26,0.15);">
-      <div class="wk-visual">
-        <video aria-label="Freetown Village platform landing page walkthrough" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/Freetown village/Landing Page_hero.mp4" style="width:100%;height:100%;object-fit:cover;" poster="assets/posters/landing-page-hero.jpg"></video>
+    <a class="wk-card reveal" data-cats="all b2c" href="freetown-village.html" style="border-color:rgba(139,58,26,0.15);">
+      <div class="wk-visual wk-visual--screens">
+        <video aria-label="Freetown Village platform landing page walkthrough" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/Freetown village/Landing Page_hero.mp4" poster="assets/posters/landing-page-hero.jpg"></video>
       </div>
       <div class="wk-body">
-        <div class="wk-tag" style="color:#8B3A1A;">UX research · Visual design</div>
-        <h2 class="wk-title">A 40-year museum, <em style="color:#D4845A;">invisible to Gen Z.</em></h2>
-        <p class="wk-desc">Led research and prototype for a platform helping young Black Americans find cultural grounding through interactive storytelling.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n">92%</div><div class="wk-stat-l">Recommend</div></div>
-          <div><div class="wk-stat-n">3</div><div class="wk-stat-l">Core features</div></div>
-          <div><div class="wk-stat-n">2025</div><div class="wk-stat-l">Project</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--mobile">Mobile</span>
+          <span class="wk-pill wk-pill--b2c">B2C</span>
         </div>
-        <span class="wk-cta" style="background:#D4845A;color:#fff;">View case study →</span>
+        <h2 class="wk-title">A 40-year museum, invisible to Gen Z.</h2>
+        <p class="wk-desc">Research and prototype for cultural storytelling that reaches young audiences.</p>
       </div>
     </a>
 
-    <!-- ROW 3: Havells + Accenture -->
-
     <!-- HAVELLS -->
     <a class="wk-card reveal" data-cats="all b2c hardware" href="havells.html">
-      <div class="wk-visual-brand" style="background:#BA151B;">
-        <img src="assets/Havells Logo.png" alt="Havells" style="max-width:52%;max-height:40%;object-fit:contain;position:relative;z-index:1;" width="351" height="240" loading="lazy" decoding="async">
+      <div class="wk-visual wk-visual--logo" style="background:#BA151B;">
+        <img class="wk-logo" src="assets/Havells Logo.png" alt="Havells" width="351" height="240" loading="lazy" decoding="async">
       </div>
       <div class="wk-body">
-        <div class="wk-tag">User research · Industrial design</div>
-        <h2 class="wk-title">I spent a semester in Indian kitchens. <em style="color:#BA151B;">Then redesigned the fan.</em></h2>
-        <p class="wk-desc">50+ field studies across 8 states, 150+ concepts iterated, and 2 prototypes accepted by Havells’ CXD team for further development.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n">50+</div><div class="wk-stat-l">Field studies</div></div>
-          <div><div class="wk-stat-n">150+</div><div class="wk-stat-l">Concepts</div></div>
-          <div><div class="wk-stat-n">2/10+</div><div class="wk-stat-l">Accepted</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--hardware">Hardware</span>
+          <span class="wk-pill wk-pill--b2c">B2C</span>
         </div>
-        <span class="wk-cta" style="background:#BA151B;color:#fff;">View case study →</span>
+        <h2 class="wk-title">Indian kitchens, then a redesigned fan.</h2>
+        <p class="wk-desc">Field research across 8 states that led to two accepted prototypes.</p>
       </div>
     </a>
 
     <!-- ACCENTURE -->
     <a class="wk-card reveal" data-cats="all b2c hardware" href="accenture.html">
-      <div class="wk-visual-brand" style="background:#7B2FBE;">
-        <img src="assets/accenture.png" alt="Accenture" style="max-width:52%;max-height:40%;object-fit:contain;position:relative;z-index:1;" width="2000" height="527" loading="lazy" decoding="async">
+      <div class="wk-visual wk-visual--logo" style="background:#7B2FBE;">
+        <img class="wk-logo" src="assets/accenture.png" alt="Accenture" width="2000" height="527" loading="lazy" decoding="async">
       </div>
       <div class="wk-body">
-        <div class="wk-tag">Industrial design · Urban mobility</div>
-        <h2 class="wk-title">I designed for a mobility future <em style="color:#7B2FBE;">that didn’t exist yet.</em></h2>
-        <p class="wk-desc">Accenture-partnered brief at BESIGN: 50+ interviews, 25+ AI-assisted concepts, shortlisted in top 10 from the cohort.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n">50+</div><div class="wk-stat-l">Interviews</div></div>
-          <div><div class="wk-stat-n">Top 10</div><div class="wk-stat-l">Shortlisted</div></div>
-          <div><div class="wk-stat-n">SDG 11</div><div class="wk-stat-l">Focus area</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--concept">Concept</span>
+          <span class="wk-pill wk-pill--b2c">B2C</span>
         </div>
-        <span class="wk-cta" style="background:#7B2FBE;color:#fff;">View case study →</span>
+        <h2 class="wk-title">Designed for a mobility future that didn’t exist yet.</h2>
+        <p class="wk-desc">Urban mobility concepts for an Accenture-partnered BESIGN brief.</p>
       </div>
     </a>
 
-    <!-- ROW 4: Canvas + TechGuy -->
-
     <!-- CANVAS -->
     <a class="wk-card reveal" data-cats="all b2c" href="canvas.html">
-      <div class="wk-visual-brand" style="background:#CC0000;">
-        <img src="assets/canvas-white.png" alt="Canvas" style="max-width:48%;max-height:52%;object-fit:contain;position:relative;z-index:1;" width="600" height="165" loading="lazy" decoding="async">
+      <div class="wk-visual wk-visual--logo" style="background:#CC0000;">
+        <img class="wk-logo" src="assets/canvas-white.png" alt="Canvas" width="600" height="165" loading="lazy" decoding="async">
       </div>
       <div class="wk-body">
-        <div class="wk-tag">User research · AI integration</div>
-        <h2 class="wk-title">Integrating AI into the <em style="color:#B30000;">world’s most-used LMS.</em></h2>
-        <p class="wk-desc">Research and design for integrating AI features into Canvas, the learning management system used by millions of students worldwide.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n">62%</div><div class="wk-stat-l">Faster task time</div></div>
-          <div><div class="wk-stat-n">30%</div><div class="wk-stat-l">Fewer clicks</div></div>
-          <div><div class="wk-stat-n">8+</div><div class="wk-stat-l">Educators tested</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--desktop">Desktop</span>
+          <span class="wk-pill wk-pill--b2c">B2C</span>
         </div>
-        <span class="wk-cta" style="background:#B30000;color:#fff;">View case study →</span>
+        <h2 class="wk-title">AI for the world’s most-used LMS.</h2>
+        <p class="wk-desc">Research and design for integrating AI into Canvas.</p>
       </div>
     </a>
 
     <!-- TECHGUY -->
-    <a class="wk-card reveal" data-cats="all b2b b2c" href="techguy.html" style="background:#fff;border:1px solid rgba(64,94,171,0.15);">
-      <div class="wk-visual">
+    <a class="wk-card reveal" data-cats="all b2b b2c" href="techguy.html" style="border-color:rgba(64,94,171,0.15);">
+      <div class="wk-visual wk-visual--screens">
         <video aria-label="TechGuy product suite hero walkthrough" loop muted playsinline preload="none" class="lazy-vid" poster="assets/TechGuy/Admin dashboard.png" data-src="assets/TechGuy/Techguy Hero page_hero.mp4"></video>
       </div>
       <div class="wk-body">
-        <div class="wk-tag" style="color:#405EAB;">UI/UX design · Team lead · 2021</div>
-        <h2 class="wk-title" style="color:#111;">Three products.<br><em style="color:#405EAB;">One design language.</em></h2>
-        <p class="wk-desc" style="color:rgba(17,16,9,.55);">Led a 4-person team designing 3 products simultaneously for an on-demand electronics repair platform: customer app, technician app, and operations dashboard. Built on a shared design system.</p>
-        <div class="wk-metrics" style="border-top-color:rgba(17,16,9,.1);">
-          <div><div class="wk-stat-n" style="color:#111;">3</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Products shipped</div></div>
-          <div><div class="wk-stat-n" style="color:#111;">30%</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Faster dev cycles</div></div>
-          <div><div class="wk-stat-n" style="color:#111;">4</div><div class="wk-stat-l" style="color:rgba(17,16,9,.45);">Person team</div></div>
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--shipped">Shipped</span>
+          <span class="wk-pill wk-pill--b2b">B2B</span>
         </div>
-        <span class="wk-cta" style="background:#405EAB;color:#fff;">View case study →</span>
+        <h2 class="wk-title">Three products. One design language.</h2>
+        <p class="wk-desc">Customer app, technician app, and ops dashboard on one system.</p>
       </div>
     </a>
 
@@ -379,8 +387,10 @@ document.querySelectorAll('.work-tab').forEach(tab => {
   });
 });
 
-/* Lazy videos — load src + play only when near viewport */
+/* Lazy videos — load near viewport, stay on first frame, play only on card hover */
 (function initLazyVideos() {
+  const hovering = new WeakSet();
+
   function resolveSrc(raw) {
     if (!raw) return '';
     return raw.split('/').map(function (part) {
@@ -390,32 +400,73 @@ document.querySelectorAll('.work-tab').forEach(tab => {
     }).join('/');
   }
   function loadVideo(video) {
-    if (video.dataset.loaded === 'true') return;
+    if (video.dataset.loaded === 'true') {
+      return video.readyState >= 2
+        ? Promise.resolve()
+        : new Promise(function (resolve) {
+            video.addEventListener('loadeddata', function () { resolve(); }, { once: true });
+            video.addEventListener('error', function () { resolve(); }, { once: true });
+          });
+    }
     const src = video.dataset.src;
-    if (!src) return;
+    if (!src) return Promise.resolve();
     video.src = resolveSrc(src);
     video.load();
     video.dataset.loaded = 'true';
+    return new Promise(function (resolve) {
+      if (video.readyState >= 2) resolve();
+      else {
+        video.addEventListener('loadeddata', function () { resolve(); }, { once: true });
+        video.addEventListener('error', function () { resolve(); }, { once: true });
+      }
+    });
+  }
+  function freezeFirstFrame(v) {
+    if (hovering.has(v) || v.dataset.frozen === 'true') return;
+    const hold = function () {
+      if (hovering.has(v)) return;
+      try { v.pause(); if (v.currentTime > 0.05) v.currentTime = 0; } catch (e) {}
+      v.dataset.frozen = 'true';
+    };
+    if (v.readyState >= 2) hold();
+    else v.addEventListener('loadeddata', hold, { once: true });
+  }
+  function playOnHover(v) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    hovering.add(v);
+    loadVideo(v).then(function () {
+      if (!hovering.has(v)) return;
+      v.play().catch(function () {});
+    });
+  }
+  function stopOnLeave(v) {
+    hovering.delete(v);
+    v.pause();
+    try { v.currentTime = 0; } catch (e) {}
   }
 
   const vidObs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) {
-        loadVideo(v);
-        const play = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; v.play().catch(() => {}); };
-        if (v.readyState >= 2) play();
-        else {
-          v.addEventListener('loadeddata', play, { once: true });
-          v.addEventListener('canplay', play, { once: true });
-        }
-      } else if (!v.paused) {
-        v.pause();
+        loadVideo(v).then(function () { freezeFirstFrame(v); });
+      } else if (!v.paused && !hovering.has(v)) {
+        stopOnLeave(v);
       }
     });
   }, { threshold: 0, rootMargin: '200px 0px' });
 
-  document.querySelectorAll('.lazy-vid').forEach(v => vidObs.observe(v));
+  document.querySelectorAll('.lazy-vid').forEach(v => {
+    vidObs.observe(v);
+    const card = v.closest('.wk-card, .p-card, a');
+    if (!card) return;
+    card.addEventListener('pointerenter', () => playOnHover(v));
+    card.addEventListener('pointerleave', () => stopOnLeave(v));
+    card.addEventListener('focusin', () => playOnHover(v));
+    card.addEventListener('focusout', (e) => {
+      if (!card.contains(e.relatedTarget)) stopOnLeave(v);
+    });
+  });
 })();
 
 /* Scroll-play videos — direct src, play when card is in view */
@@ -431,10 +482,14 @@ document.querySelectorAll('.work-tab').forEach(tab => {
   document.querySelectorAll('.scroll-vid').forEach(v => scrollObs.observe(v));
 })();
 
-/* Scroll reveal */
+/* Scroll reveal — cards animate in as they enter view */
 const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
-}, { threshold: 0.1 });
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visible');
+    revealObs.unobserve(e.target);
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
 /* Hamburger */
