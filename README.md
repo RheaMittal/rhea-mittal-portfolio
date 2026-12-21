@@ -60,7 +60,7 @@ Document notable changes with every GitHub commit. Newest first.
 
 ### 2026-08-07 — Collage scroll dead-zone fix
 
-- **Homepage collage** (`portfolio-v2.html` / `scripts/hero-collage.js`): after the collage clears (auto-dismiss, hint click, or scroll), `#c4` collapses from the disperse runway to `100vh` (`.runway-collapsed`) so the next wheel/trackpad scroll moves real page content (logo garden / rest of site) instead of leftover sticky runway.
+- **Homepage docking hero** (`portfolio-v2.html`, 2026-12-21): Slash and tiger illustrations sit beside the intro; on scroll Slash docks into a sticky left column and the docked image switches per project (Slash, tiger, presenting, sticky-note wall). The old collage (`scripts/hero-collage.js`) is no longer used by the homepage.
 - Shortened active runway from `320vh` → `140vh` while the curtain is dispersing.
 - Scroll-up at the top of the page expands the runway again so the collage can reassemble.
 - Synced the same runway collapse behavior on **Concept 4** in `hero-concepts.html`.

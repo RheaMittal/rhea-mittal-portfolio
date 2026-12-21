@@ -1192,25 +1192,71 @@ body.locked { overflow: hidden; }
   z-index: 10;
 }
 
-/* Selected work cards match the Work page: picture, name with plain tags, one line */
-.cards-stack { column-gap:32px; row-gap:56px; }
-.p-card, .p-card.reveal.visible { background:none; border:0 !important; border-radius:0; box-shadow:none; overflow:visible; }
-.p-card:hover, .p-card.reveal.visible:hover, .p-card.reveal.visible:active { transform:none; box-shadow:none; }
-.p-card.reveal { transition-delay:0s !important; }
-.pc-visual { border-radius:12px; border:1px solid rgba(12,12,12,.06); transition:box-shadow .3s ease; }
-.p-card:hover .pc-visual { box-shadow:var(--card-shadow-hover); }
-.pc-body, .pc-body { padding:16px 0 0; background:none; }
-.pc-meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-.pc-name { font-family:'Lato',sans-serif; font-size:16px; font-weight:600; color:var(--ink); }
-.pc-meta .pc-pills { margin:0; justify-content:flex-start; }
-.pc-meta .pc-pill { background:transparent; color:var(--ink); border:1px solid var(--border); }
-.pc-title { font-size:18px; font-weight:500; line-height:1.35; letter-spacing:0; margin:8px 0 0; }
-.pc-desc { display:none; }
-@media(max-width:900px){ .cards-stack{ row-gap:40px; } .pc-body{ padding:14px 0 0; } .pc-title{ font-size:17px; } }
+/* ═══ DOCKING HERO ═══ */
+.dk{--dock-w:320px;--dock-top:104px;position:relative;display:grid;grid-template-columns:var(--dock-w) minmax(0,1fr);column-gap:72px;max-width:1240px;margin:0 auto;padding:0 56px 120px;}
+.dk-left{position:sticky;top:var(--dock-top);align-self:start;height:calc(100svh - var(--dock-top));z-index:2;}
+.dk-intro{transform-origin:0 0;will-change:transform;}
+.dk-hi{font-size:14px;color:var(--muted);margin-bottom:8px;}
+.dk-h1{font-family:'Lato',sans-serif;font-weight:600;font-size:44px;line-height:1.02;letter-spacing:-.02em;color:var(--ink);}
+.dk-word{display:inline-block;color:var(--accent-ink);transition:opacity .25s ease,transform .25s ease;}
+.dk-word.is-out{opacity:0;transform:translateY(8px);}
+.dk-more{margin-top:20px;}
+.dk-desc{font-size:15px;line-height:1.6;color:var(--muted);}
+.dk-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;}
+.dk-tags li{font-size:12px;line-height:1;padding:8px 12px;border-radius:999px;background:#FFFFFF;border:1px solid var(--border);color:var(--ink);}
+.dk-cta{display:inline-block;margin-top:20px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;}
+.dk-cta:hover{opacity:.65;}
+.dk-hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);font:500 13px/1 'Open Sans',sans-serif;color:var(--ink);background:#FFFFFF;border:1px solid var(--border);border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:var(--card-shadow-rest);transition:opacity .3s ease;}
+.dk-right{padding-top:calc(70svh + 388px);padding-bottom:calc(30svh + 120px);}  /* keeps the left column pinned while the last project is on top */
+.dk-label{font-family:'Lato',sans-serif;font-size:13px;font-weight:500;color:var(--muted);margin:0 0 16px;}
+.dk-poster-slot{position:relative;width:220px;aspect-ratio:596/843;}
+.dk-poster{position:absolute;left:0;bottom:0;width:270px;height:382px;transform-origin:0 100%;z-index:5;border-radius:10px;overflow:hidden;display:block;
+  box-shadow:0 4px 14px rgba(12,12,12,.12);}
+.dk-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s ease;}
+.dk-poster img.is-on{opacity:1;}
+.dk-hero{position:fixed;inset:0;z-index:4;pointer-events:none;}
+.dk-hero-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 480px));text-align:center;z-index:1;}
+.dk-hero-text a{pointer-events:auto;}
+.dk-kicker{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:24px;}
+.dk-hero-h{font-family:'Lato',sans-serif;font-weight:600;font-size:clamp(56px,7.8vw,112px);line-height:1;letter-spacing:-.025em;margin-bottom:32px;color:var(--ink);}
+.dk-hero-h .accent{color:var(--accent-ink);}
+.dk-hero-desc{font-size:18px;line-height:1.7;color:var(--muted);max-width:560px;margin:0 auto;}
+.dk-hero-desc a.feat-link{font-weight:500;color:#0C0C0C;text-decoration:underline;text-underline-offset:3px;}
+.dk-hero-chips{justify-content:center;}
+.dk-sides{position:absolute;inset:0;z-index:0;}
+.dk-side{position:absolute;width:clamp(160px,min(18vw,42vh),280px);aspect-ratio:596/843;object-fit:cover;border-radius:10px;transform:translate(-50%,-50%) rotate(var(--rot));
+  box-shadow:0 4px 14px rgba(12,12,12,.12);}
+/* phones and reduced motion: no collage, no flying — a plain stacked page */
+.dk-static .dk-hero{display:none;}
+.dk-static .dk-poster{width:100%;height:100% !important;transform:none !important;}
+.dk-intro{margin-top:24px;}
+.dk-list{display:flex;flex-direction:column;gap:56px;}
+.dk-proj{display:block;text-decoration:none;color:inherit;}
+.dk-proj-pic{position:relative;aspect-ratio:2.3/1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(12,12,12,.06);transition:box-shadow .3s ease;}
+.dk-proj-pic img{max-width:40%;max-height:40%;object-fit:contain;transition:transform .5s var(--card-ease);}
+.dk-proj:hover .dk-proj-pic{box-shadow:var(--card-shadow-hover);}
+.dk-proj:hover .dk-proj-pic img{transform:scale(1.06);}
+.dk-proj:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px;}
+.dk-badge{position:absolute;top:16px;right:16px;font-size:12px;font-weight:500;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.92);color:var(--ink);}
+.dk-proj-meta{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;}
+.dk-proj-name{font-family:'Lato',sans-serif;font-size:16px;font-weight:600;color:var(--ink);}
+.dk-proj-pills{margin:0;justify-content:flex-start;}
+.dk-proj-pills .pc-pill{background:transparent;color:var(--ink);border:1px solid var(--border);}
+.dk-proj-line{font-family:'Lato',sans-serif;font-size:18px;font-weight:500;line-height:1.35;color:var(--ink);margin:8px 0 0;}
+@media (max-width:899px){
+  .dk{display:block;padding:96px 24px 80px;}
+  .dk-poster-slot{width:min(260px,70vw);}
+  .dk-list{gap:40px;}
+  .dk-proj-pic{aspect-ratio:16/10;}
+  .dk-left{position:static;height:auto;}
+  .dk-right{padding-top:56px;}
+  .dk-hint{display:none;}
+  .dk-h1{font-size:40px;}
+}
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
-<body class="c4-curtain">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 
 
@@ -1244,126 +1290,64 @@ body.locked { overflow: hidden; }
 
 <!-- Custom cursor -->
 
-<!-- ─── COLLAGE HERO (Concept 4) ─── -->
-<section class="hero" id="c4" aria-label="Introduction">
-  <div class="overlay">
-    <div class="center" id="c4Center">
-      <p class="hero-kicker">Product designer · Builder · MS-HCI Indiana University</p>
-      <h1 class="hero-h1">I design<br>&amp; I <span class="accent scramble">ship.</span></h1>
-      <p class="hero-desc">I’m <span class="name-hl">Rhea Mittal</span>, a product designer based in <span class="name-hl">SF</span>, recently featured on the <a class="feat-link" href="https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal" target="_blank" rel="noopener noreferrer">Open Doors newsletter</a>. I work end-to-end from research and prototyping to shipping and testing.</p>
-      <div class="hero-chips">
+<!-- ─── DOCKING HERO (test) — the pin board shrinks into the left column as the work scrolls in ─── -->
+<section class="dk" id="dk" aria-label="Introduction and selected work">
+  <div class="dk-hero" id="dkHero">
+    <div class="dk-hero-text" id="dkHeroText">
+      <p class="dk-kicker">Product designer · Builder · MS-HCI Indiana University</p>
+      <p class="dk-hero-h">I design<br>&amp; I <span class="accent">ship.</span></p>
+      <p class="dk-hero-desc">I’m <span class="name-hl">Rhea Mittal</span>, a product designer based in <span class="name-hl">SF</span>, recently featured on the <a class="feat-link" href="https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal" target="_blank" rel="noopener noreferrer">Open Doors newsletter</a>. I work end-to-end from research and prototyping to shipping and testing.</p>
+      <div class="hero-chips dk-hero-chips">
         <span class="hero-chip">Capstone @ Salesforce</span>
         <span class="hero-chip">MS-HCI @ Indiana University</span>
         <span class="hero-chip">Hackathon winner</span>
         <span class="hero-chip">People’s Choice Award, IU Capstone</span>
       </div>
-      <div class="btn-row">
-        <a class="cta" href="work.html">View my work</a>
+    </div>
+    <div class="dk-sides" id="dkSides" aria-hidden="true"><img class="dk-side dk-side--art" id="dkTiger" src="assets/art/tiger-illustration.png" alt="" style="--rot:3deg;" data-x="87" data-y="56"></div>
+  </div>
+  <div class="dk-left" id="dkLeft">
+    <div class="dk-poster-slot" id="dkSlot">
+      <div class="dk-poster" id="dkPoster"><img src="assets/art/slash-zine-cover.png" alt="Slash zine cover illustration" data-k="poster" class="is-on" fetchpriority="high"><img src="assets/art/tiger-illustration.png" alt="Illustration of a tiger in a sweater sitting on a stool" data-k="tiger" loading="lazy"><img src="assets/home/dock/presenting.jpg" alt="Rhea presenting research at a sticky-note wall" data-k="presenting" style="object-position:60% 40%;" loading="lazy"><img src="assets/home/dock/suggestions.jpg" alt="Wall of sticky-note suggestions from Spotify user research" data-k="suggestions" style="object-position:50% 45%;" loading="lazy"></div>
+    </div>
+    <div class="dk-intro" id="dkIntro">
+      <p class="dk-hi">Hi, I’m Rhea.</p>
+      <h1 class="dk-h1">I design<br>&amp; I <span class="dk-word" id="dkWord">ship.</span></h1>
+      <div class="dk-more" id="dkMore">
+        <p class="dk-desc">Product designer in SF, MS-HCI at Indiana University. I work end-to-end, from research and prototyping to shipping and testing.</p>
+        <a class="dk-cta" href="work.html">All work →</a>
       </div>
     </div>
-    <div class="c4-tint" id="c4Tint" aria-hidden="true"></div>
-    <div class="collage" id="collage"></div>
-    <button type="button" class="scroll-hint" id="c4Hint">Scroll to see the work <span class="arrow" aria-hidden="true">↓</span></button>
+    <button type="button" class="dk-hint" id="dkHint">Selected work <span aria-hidden="true">↓</span></button>
+  </div>
+
+  <div class="dk-right" id="work">
+    <h2 class="dk-label" id="dkLabel">Selected work</h2>
+    <div class="dk-list">
+    <a class="dk-proj" href="salesforce.html">
+      <div class="dk-proj-pic" style="background:#00A1E0;"><span class="dk-badge">People’s Choice Award</span><img src="assets/salesforce/logos/salesforce-logo-card.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="dk-proj-meta"><span class="dk-proj-name">Salesforce</span><div class="pc-pills dk-proj-pills"><span class="pc-pill pc-pill--desktop">Desktop</span><span class="pc-pill pc-pill--b2b">Enterprise</span></div></div>
+      <p class="dk-proj-line">AI Features within Salesforce Trailhead</p>
+    </a>
+    <a class="dk-proj" href="draggit.html">
+      <div class="dk-proj-pic" style="background:#0A66C2;"><img src="assets/draggit/linkedin-logo-card.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="dk-proj-meta"><span class="dk-proj-name">Draggit</span><div class="pc-pills dk-proj-pills"><span class="pc-pill pc-pill--shipped">Shipped</span><span class="pc-pill pc-pill--play">Play</span></div></div>
+      <p class="dk-proj-line">Feature I’d love to see on LinkedIn</p>
+    </a>
+    <a class="dk-proj" href="cliqueprize.html">
+      <div class="dk-proj-pic" style="background:#FFFFFF;"><img src="assets/cliqueprize/cliqueprize-logo-card.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="dk-proj-meta"><span class="dk-proj-name">CliquePrize</span><div class="pc-pills dk-proj-pills"><span class="pc-pill pc-pill--desktop">Desktop</span><span class="pc-pill pc-pill--shipped">Shipped</span><span class="pc-pill pc-pill--b2b">B2B</span></div></div>
+      <p class="dk-proj-line">Redesigned and rewrote the landing page</p>
+    </a>
+    <a class="dk-proj" href="spotify.html">
+      <div class="dk-proj-pic" style="background:#1DB954;"><img src="assets/spotify/spotify-logo.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="dk-proj-meta"><span class="dk-proj-name">Spotify</span><div class="pc-pills dk-proj-pills"><span class="pc-pill pc-pill--mobile">Mobile</span><span class="pc-pill pc-pill--uxr">UXR</span><span class="pc-pill pc-pill--b2c">Consumer</span></div></div>
+      <p class="dk-proj-line">A study of Spotify’s playlists, discovery, and social features</p>
+    </a>
+    </div>
   </div>
 </section>
 
-<!-- ─── HOMEPAGE ─── -->
-<div class="home-wrap">
-
-  <!-- Logo Garden -->
-  <div class="logo-garden-wrap">
-    <div class="logo-track">
-      <div class="logo-item"><span class="logo-name">Salesforce</span></div>
-      <div class="logo-item"><span class="logo-name">Trailhead</span></div>
-      <div class="logo-item"><span class="logo-name">Accenture</span></div>
-      <div class="logo-item"><span class="logo-name">Havells</span></div>
-      <div class="logo-item"><span class="logo-name">OpsIQ</span></div>
-      <div class="logo-item"><span class="logo-name">CliquePrize</span></div>
-      <div class="logo-item"><span class="logo-name">CometLab</span></div>
-      <div class="logo-item"><span class="logo-name">Indiana University</span></div>
-      <div class="logo-item"><span class="logo-name">TechGuy</span></div>
-    </div>
-  </div>
-
-  <!-- Work -->
-  <section id="work" class="work">
-    <h2 class="work-display-title reveal">Selected <em>work</em></h2>
-    <div class="cards-stack">
-
-      <!-- SALESFORCE CAPSTONE CARD -->
-      <a href="salesforce.html" class="p-card card-sf reveal card-col-left">
-        <div class="pc-visual pc-visual--logo" style="background:#00A1E0;">
-          <div class="glass-badge">People’s Choice Award</div>
-          <img class="pc-logo" src="assets/salesforce/logos/salesforce-logo-card.png" alt="Salesforce" width="728" height="534" loading="lazy" decoding="async">
-        </div>
-        <div class="pc-body">
-          <div class="pc-meta"><span class="pc-name">Salesforce</span><div class="pc-pills">
-            <span class="pc-pill pc-pill--desktop">Desktop</span>
-            <span class="pc-pill pc-pill--b2b">Enterprise</span>
-          </div></div>
-          <div class="pc-title">AI Features within Salesforce Trailhead</div>
-          <p class="pc-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
-        </div>
-      </a>
-
-      <!-- DRAGGIT CARD -->
-      <a href="draggit.html" class="p-card card-d reveal card-col-right">
-        <div class="pc-visual pc-visual--logo" style="background:#0A66C2;">
-          <img class="pc-logo" src="assets/draggit/linkedin-logo-card.png" alt="LinkedIn" width="900" height="233" loading="lazy" decoding="async">
-        </div>
-        <div class="pc-body">
-          <div class="pc-meta"><span class="pc-name">Draggit</span><div class="pc-pills">
-            <span class="pc-pill pc-pill--shipped">Shipped</span>
-            <span class="pc-pill pc-pill--play">Play</span>
-          </div></div>
-          <div class="pc-title">Feature I’d love to see on LinkedIn</div>
-          <p class="pc-desc">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
-        </div>
-      </a>
-
-      <!-- CLIQUEPRIZE CARD -->
-      <a href="cliqueprize.html" class="p-card card-c reveal card-col-left">
-        <div class="pc-visual pc-visual--logo" style="background:#FFFFFF;">
-          <img class="pc-logo" src="assets/cliqueprize/cliqueprize-logo-card.png" alt="CliquePrize" width="1744" height="259" loading="lazy" decoding="async">
-        </div>
-        <div class="pc-body">
-          <div class="pc-meta"><span class="pc-name">CliquePrize</span><div class="pc-pills">
-            <span class="pc-pill pc-pill--desktop">Desktop</span>
-            <span class="pc-pill pc-pill--shipped">Shipped</span>
-            <span class="pc-pill pc-pill--b2b">B2B</span>
-          </div></div>
-          <div class="pc-title">Redesigned and rewrote the landing page</div>
-          <p class="pc-desc">Researched the core users, SMBs, and redesigned the company website to fit client expectations.</p>
-        </div>
-      </a>
-
-      <!-- SPOTIFY CARD -->
-      <a href="spotify.html" class="p-card card-sp reveal card-col-right">
-        <div class="pc-visual pc-visual--logo" style="background:#1DB954;">
-          <img class="pc-logo" src="assets/spotify/spotify-logo.png" alt="Spotify" width="553" height="553" loading="lazy" decoding="async">
-        </div>
-        <div class="pc-body">
-          <div class="pc-meta"><span class="pc-name">Spotify</span><div class="pc-pills">
-            <span class="pc-pill pc-pill--mobile">Mobile</span>
-            <span class="pc-pill pc-pill--uxr">UXR</span>
-            <span class="pc-pill pc-pill--b2c">Consumer</span>
-          </div></div>
-          <div class="pc-title">A study of Spotify’s playlists, discovery, and social features</div>
-          <p class="pc-desc">A UX research study with 12 college students: interviews, affinity mapping, and think-aloud tasks.</p>
-        </div>
-      </a>
-
-    </div>
-
-    <!-- View all projects CTA -->
-    <div style="text-align:center;margin-top:56px;padding-bottom:16px;">
-      <a href="work.html" class="view-all-projects">View all projects →</a>
-    </div>
-
-  </section>
-
-
-</div><!-- /home-wrap -->
 
 <!-- ══ TESTIMONIALS SECTION ══ -->
 <div style="max-width:1240px;margin:0 auto;">
@@ -1977,8 +1961,63 @@ if (toolsGrid) {
 
 </script>
 
+
+<script>
+/* Docking hero: the intro sits in the middle with four images around it. On scroll the side images drift away,
+   the Slash poster docks in the left column, and the docked image then follows whichever project is on top. */
+(function(){
+  const dk=document.getElementById('dk'); if(!dk) return;
+  const $=id=>document.getElementById(id);
+  const slot=$('dkSlot'), poster=$('dkPoster'), intro=$('dkIntro'), more=$('dkMore'), hint=$('dkHint'), label=$('dkLabel'),
+        word=$('dkWord'), hero=$('dkHero'), heroText=$('dkHeroText'), sides=[...document.querySelectorAll('.dk-side')];
+  const pics=[...poster.querySelectorAll('img')], projs=[...document.querySelectorAll('.dk-proj')];
+  const keys=['poster','tiger','presenting','suggestions'];   /* Salesforce, Draggit, CliquePrize, Spotify */
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isStatic=()=>reduce||innerWidth<900;
+  const W=270, ease=t=>1-Math.pow(1-t,3), lerp=(a,b,t)=>a+(b-a)*t;
+  let shown='';
+  function show(k){
+    if(k===shown) return; shown=k;
+    pics.forEach(i=>i.classList.toggle('is-on',i.dataset.k===k));
+  }
+  function frame(){
+    const st=isStatic();
+    document.documentElement.classList.toggle('dk-static',st);
+    if(st){ show('poster'); intro.style.opacity=1; label.style.opacity=1; hint.style.opacity=0; return; }
+    const p=ease(Math.min(1,Math.max(0,scrollY/(innerHeight*.7))));
+    /* side images drift outward and fade */
+    const sp=Math.min(1,p*2);
+    sides.forEach(el=>{ const dx=(+el.dataset.x-50)*6*sp, dy=(+el.dataset.y-50)*4*sp;
+      el.style.transform=`translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(var(--rot))`; el.style.opacity=1-sp; });
+    heroText.style.opacity=Math.max(0,1-p*2.2);
+    heroText.style.transform=`translate(-50%,-50%) scale(${1-.06*p})`;
+    hero.style.visibility=p>=.99?'hidden':'visible';
+    /* which image: the poster until a project reaches the top half, then that project's image */
+    let k='poster';
+    if(p>=.99) projs.forEach((el,i)=>{ if(el.getBoundingClientRect().top<innerHeight*.6) k=keys[i]; });
+    show(k);
+    /* poster flight: from beside the intro to the docked frame (anchored bottom-left) */
+    const r=slot.getBoundingClientRect(), H=382;
+    const heroW=Math.min(280,Math.max(160,Math.min(innerWidth*.18,innerHeight*.42))); /* Slash leads */
+    const hs=heroW/W, hx=Math.max(innerWidth*.13,heroW/2+40), hy=innerHeight*.56;
+    const tg=document.getElementById('dkTiger'); if(tg){ tg.style.left=(innerWidth-hx)+'px'; tg.style.top=hy+'px'; }
+    const tx=lerp(hx-W*hs/2-r.left,0,p), ty=lerp(hy+H*hs/2-r.bottom,0,p);
+    poster.style.transform=`translate(${tx}px,${ty}px) scale(${lerp(hs,r.width/W,p)}) rotate(${lerp(-3,0,p)}deg)`;
+    const m=Math.max(0,(p-.85)/.15);
+    intro.style.opacity=m; label.style.opacity=m;
+    intro.style.pointerEvents=p>.9?'auto':'none';
+    hint.style.opacity=p<.15?1:0; hint.style.pointerEvents=p<.15?'auto':'none';
+  }
+  let raf; const req=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);};
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+  hint.addEventListener('click',()=>scrollTo({top:innerHeight*.7,behavior:reduce?'auto':'smooth'}));
+  if(!reduce){
+    const words=['ship.','research.','build.','test.']; let i=0;
+    setInterval(()=>{ word.classList.add('is-out'); setTimeout(()=>{ i=(i+1)%words.length; word.textContent=words[i]; word.classList.remove('is-out'); },250); },2400);
+  }
+})();
+</script>
 <script src="scripts/nav-pill.js" defer></script>
-<script src="scripts/hero-collage.js" defer></script>
 </main>
 <script src="scripts/a11y.js" defer></script>
 </body>
