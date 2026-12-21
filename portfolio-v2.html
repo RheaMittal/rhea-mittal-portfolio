@@ -1272,12 +1272,6 @@ body.locked { overflow: hidden; }
   <!-- Work -->
   <section id="work" class="work">
     <h2 class="work-display-title reveal">Selected <em>work</em></h2>
-    <div class="proj-tabs">
-      <button class="proj-tab active">Product &amp; UX design</button>
-      <a class="proj-tab" href="playground.html?tab=ai">AI products ↗</a>
-      <a class="proj-tab" href="playground.html?tab=motion">Visual &amp; motion graphics ↗</a>
-      <a class="proj-tab" href="playground.html?tab=mediums">Exploring mediums ↗</a>
-    </div>
     <div class="cards-stack">
 
       <!-- SALESFORCE CAPSTONE CARD -->
@@ -1289,7 +1283,7 @@ body.locked { overflow: hidden; }
         <div class="pc-body">
           <div class="pc-pills">
             <span class="pc-pill pc-pill--desktop">Desktop</span>
-            <span class="pc-pill pc-pill--b2c">B2C</span>
+            <span class="pc-pill pc-pill--b2b">Enterprise</span>
           </div>
           <div class="pc-title">AI Features within Salesforce Trailhead</div>
           <p class="pc-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
@@ -1336,6 +1330,7 @@ body.locked { overflow: hidden; }
           <div class="pc-pills">
             <span class="pc-pill pc-pill--mobile">Mobile</span>
             <span class="pc-pill pc-pill--uxr">UXR</span>
+            <span class="pc-pill pc-pill--b2c">Consumer</span>
           </div>
           <div class="pc-title">A study of Spotify’s playlists, discovery, and social features</div>
           <p class="pc-desc">A UX research study with 12 college students: interviews, affinity mapping, and think-aloud tasks.</p>
@@ -1351,137 +1346,6 @@ body.locked { overflow: hidden; }
 
   </section>
 
-  <!-- PLACEHOLDER for filter tabs/grid that was here (now moved to work.html) -->
-  <div style="display:none;">
-    <div class="work-tabs">
-      <button class="work-tab active" data-filter="all">All <span style="opacity:.45;font-size:11px;margin-left:4px;">9</span></button>
-      <button class="work-tab" data-filter="b2b">B2B</button>
-      <button class="work-tab" data-filter="b2c">B2C</button>
-      <button class="work-tab" data-filter="ai">AI powered products</button>
-      <button class="work-tab" data-filter="hardware">Hardware &amp; Software</button>
-    </div>
-
-    <!-- 2-col grid -->
-    <div class="work-grid">
-
-      <!-- ROW 1: Draggit + CliquePrize -->
-
-      <!-- DRAGGIT -->
-      <a href="draggit.html" class="wk-card" data-cats="all b2c ai" style="display:block;text-decoration:none;color:inherit;background:#0A1628;">
-        <div class="wk-tag" style="color:#5B8DEF;">LinkedIn Chrome extension · Built &amp; shipped</div>
-        <h3 class="wk-title" style="color:#fff;">Feature I’d love to see<br><em style="color:#2563EB;">on LinkedIn</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">20+</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Active users</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">5★</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Chrome Store</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">Solo</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">End-to-End</div></div>
-        </div>
-        <span class="wk-cta">Explore Case Study ↗</span>
-      </a>
-
-      <!-- CLIQUEPRIZE -->
-      <a href="cliqueprize.html" class="wk-card" data-cats="all b2b" style="display:block;text-decoration:none;color:inherit;background:#160810;">
-        <div class="wk-tag" style="color:#C4566A;">B2B SaaS platform · Live in production</div>
-        <h3 class="wk-title" style="color:#fff;">Redesigned and rewrote<br><em style="color:#C4566A;">the landing page</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Researched the core users, SMBs, and redesigned the company website to fit client expectations.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">24%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">CTR lift</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">15+</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Components</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">60%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Faster handoff</div></div>
-        </div>
-        <span class="wk-cta">Explore Case Study ↗</span>
-      </a>
-
-      <!-- ROW 2: OpsIQ + Freetown Village -->
-
-      <!-- OPSIQ -->
-      <a href="opsiq.html" class="wk-card" data-cats="all b2b ai" style="display:block;text-decoration:none;color:inherit;background:#0F1A2E;">
-        <div class="wk-tag" style="color:#7EB8FF;">AI dashboard [NDA] · Client project</div>
-        <h3 class="wk-title" style="color:#fff;">Operations Dashboards<br><em style="color:#3B6FD4;">optimized for SMBs</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Interviewed, researched, and designed an operations dashboard that connected fragmented data across tools.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">4</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Person team</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">15+</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Screens</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">AI</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Powered</div></div>
-        </div>
-        <span class="wk-cta">Explore Case Study ↗</span>
-      </a>
-
-      <!-- FREETOWN VILLAGE -->
-      <a class="wk-card" data-cats="all b2c" href="https://rheamittalportfolio.framer.website/freetown-village" target="_blank" style="background:#1A1008;" rel="noopener noreferrer">
-        <div class="wk-tag" style="color:#D4845A;">Visual design · Brand identity</div>
-        <h3 class="wk-title" style="color:#fff;">A 40-year museum,<br><em style="color:#D4845A;">invisible to Gen Z.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Visual design and brand identity for Freetown Village, an African American living history museum. History made tangible through design.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">Brand</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Identity</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">Visual</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Design</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">2024</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Project</div></div>
-        </div>
-        <span class="wk-cta">View project ↗</span>
-      </a>
-
-      <!-- ROW 3: Havells + Accenture -->
-
-      <!-- HAVELLS -->
-      <a class="wk-card" data-cats="all b2c hardware" href="https://rheamittalportfolio.framer.website/havells" target="_blank" style="background:#181200;" rel="noopener noreferrer">
-        <div class="wk-tag" style="color:#F0A500;">User research · Industrial design</div>
-        <h3 class="wk-title" style="color:#fff;">Indian kitchens,<br><em style="color:#F0A500;">then a redesigned fan.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">User research and product development for Havells, one of India’s largest electrical equipment manufacturers.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">Research</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Led</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">Industrial</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Design</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">2024</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Project</div></div>
-        </div>
-        <span class="wk-cta">View project ↗</span>
-      </a>
-
-      <!-- ACCENTURE -->
-      <a class="wk-card" data-cats="all b2c hardware" href="https://rheamittalportfolio.framer.website/accenture" target="_blank" style="background:#0E0816;" rel="noopener noreferrer">
-        <div class="wk-tag" style="color:#A855F7;">Industrial design · Transportation</div>
-        <h3 class="wk-title" style="color:#fff;">Designed for a mobility future<br><em style="color:#A855F7;">that didn’t exist yet.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Transportation design and user research at Accenture, exploring future mobility systems and how people will move through the world.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">Transport</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Design</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">User</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Research</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">2023</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Project</div></div>
-        </div>
-        <span class="wk-cta">View project ↗</span>
-      </a>
-
-      <!-- ROW 4: Canvas + TechGuy -->
-
-      <!-- CANVAS -->
-      <a class="wk-card" data-cats="all b2c" href="canvas.html" style="background:#180404;">
-        <div class="wk-tag" style="color:#E63B2E;">User research · AI integration · 2024</div>
-        <h3 class="wk-title" style="color:#fff;">AI for the world’s<br><em style="color:#E63B2E;">most-used LMS.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Redesigned Canvas’s quiz creation flow for educators, integrating AI generation, autosave, and progress indicators. Research-backed across 3 fidelity levels, validated with 8+ faculty.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#E63B2E;">62%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Faster task time</div></div>
-          <div><div class="wk-stat-n" style="color:#E63B2E;">30%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Fewer clicks</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">4</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Person team</div></div>
-        </div>
-        <span class="wk-cta">View case study ↗</span>
-      </a>
-
-      <!-- TECHGUY -->
-      <a class="wk-card" data-cats="all b2b b2c" href="techguy.html" style="background:#091828;">
-        <div class="wk-visual">
-          <video class="lazy-vid" aria-label="TechGuy product suite preview" loop muted playsinline preload="none" poster="assets/TechGuy/Admin dashboard.png" data-src="assets/TechGuy/Techguy Hero page_hero.mp4"></video>
-        </div>
-        <div class="wk-tag" style="color:#405EAB;">UI/UX design · Team lead · 2021</div>
-        <h3 class="wk-title" style="color:#fff;">Three products.<br><em style="color:#405EAB;">One design language.</em></h3>
-        <p class="wk-desc" style="color:rgba(255,255,255,.55);">Led a 4-person team designing 3 products simultaneously for an on-demand electronics repair platform: customer app, technician app, and operations dashboard. Built on a shared design system.</p>
-        <div class="wk-metrics">
-          <div><div class="wk-stat-n" style="color:#fff;">3</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Products shipped</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">30%</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Faster dev cycles</div></div>
-          <div><div class="wk-stat-n" style="color:#fff;">4</div><div class="wk-stat-l" style="color:rgba(255,255,255,.45);">Person team</div></div>
-        </div>
-        <span class="wk-cta">View case study ↗</span>
-      </a>
-
-    </div>
-  </section>
-  </div><!-- close hidden placeholder -->
 
 </div><!-- /home-wrap -->
 

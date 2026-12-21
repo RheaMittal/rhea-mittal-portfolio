@@ -211,17 +211,17 @@ body {
   <!-- Filter tabs -->
   <div class="work-tabs" role="tablist" aria-label="Work categories">
     <button class="work-tab active" data-filter="all" role="tab" aria-selected="true">All <span style="opacity:.45;font-size:11px;margin-left:4px;">10</span></button>
-    <button class="work-tab" data-filter="b2b" role="tab" aria-selected="false">B2B</button>
-    <button class="work-tab" data-filter="b2c" role="tab" aria-selected="false">B2C</button>
-    <button class="work-tab" data-filter="ai" role="tab" aria-selected="false">AI products</button>
-    <button class="work-tab" data-filter="hardware" role="tab" aria-selected="false">Hardware &amp; software</button>
+    <button class="work-tab" data-filter="ai" role="tab" aria-selected="false">AI</button>
+    <button class="work-tab" data-filter="b2b" role="tab" aria-selected="false">B2B &amp; enterprise</button>
+    <button class="work-tab" data-filter="b2c" role="tab" aria-selected="false">Consumer</button>
+    <button class="work-tab" data-filter="hardware" role="tab" aria-selected="false">Physical products</button>
   </div>
 
   <!-- 2-col grid -->
   <div class="work-grid">
 
     <!-- SALESFORCE CAPSTONE -->
-    <a class="wk-card reveal" data-cats="all b2c ai" href="salesforce.html" style="border-color:rgba(0,158,219,0.18);">
+    <a class="wk-card reveal" data-cats="all ai b2b" href="salesforce.html" style="border-color:rgba(0,158,219,0.18);">
       <div class="wk-visual wk-visual--logo" style="background:#00A1E0;">
         <div class="glass-badge">People’s Choice Award</div>
         <img class="wk-logo" src="assets/salesforce/logos/salesforce-logo-card.png" alt="Salesforce" width="728" height="534" loading="lazy" decoding="async">
@@ -229,15 +229,16 @@ body {
       <div class="wk-body">
         <div class="wk-pills">
           <span class="wk-pill wk-pill--desktop">Desktop</span>
-          <span class="wk-pill wk-pill--b2c">B2C</span>
+          <span class="wk-pill wk-pill--b2b">Enterprise</span>
         </div>
         <h2 class="wk-title">AI Features within Salesforce Trailhead</h2>
         <p class="wk-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
       </div>
     </a>
 
+
     <!-- DRAGGIT -->
-    <a class="wk-card reveal" data-cats="all b2c ai" href="draggit.html" style="border-color:rgba(10,102,194,0.22);">
+    <a class="wk-card reveal" data-cats="all ai b2c" href="draggit.html" style="border-color:rgba(10,102,194,0.22);">
       <div class="wk-visual wk-visual--logo" style="background:#0A66C2;">
         <img class="wk-logo" src="assets/Draggit/linkedin-logo-card.png" alt="LinkedIn" width="900" height="233" loading="lazy" decoding="async">
       </div>
@@ -250,6 +251,7 @@ body {
         <p class="wk-desc">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
       </div>
     </a>
+
 
     <!-- CLIQUEPRIZE -->
     <a class="wk-card reveal" data-cats="all b2b" href="cliqueprize.html" style="border-color:rgba(125,26,46,0.15);">
@@ -267,6 +269,7 @@ body {
       </div>
     </a>
 
+
     <!-- SPOTIFY -->
     <a class="wk-card reveal" data-cats="all b2c" href="spotify.html" style="border-color:rgba(29,185,84,0.25);">
       <div class="wk-visual wk-visual--logo" style="background:#1DB954;">
@@ -276,14 +279,16 @@ body {
         <div class="wk-pills">
           <span class="wk-pill wk-pill--mobile">Mobile</span>
           <span class="wk-pill wk-pill--uxr">UXR</span>
+          <span class="wk-pill wk-pill--b2c">Consumer</span>
         </div>
         <h2 class="wk-title">A study of Spotify’s playlists, discovery, and social features</h2>
         <p class="wk-desc">A UX research study with 12 college students: interviews, affinity mapping, and think-aloud tasks.</p>
       </div>
     </a>
 
+
     <!-- OPSIQ -->
-    <a class="wk-card reveal" data-cats="all b2b ai" href="opsiq.html" style="border-color:rgba(26,29,179,0.15);">
+    <a class="wk-card reveal" data-cats="all ai b2b" href="opsiq.html" style="border-color:rgba(26,29,179,0.15);">
       <div class="wk-visual wk-visual--screens">
         <video aria-label="OpsIQ AI dashboard walkthrough video" loop muted playsinline preload="none" class="wk-vid lazy-vid" data-src="assets/ABC Company/OpsIQ Dashboard Walkthrough_hero.mp4" poster="assets/posters/opsiq-dashboard-walkthrough-hero.jpg"></video>
       </div>
@@ -297,53 +302,9 @@ body {
       </div>
     </a>
 
-    <!-- FREETOWN VILLAGE -->
-    <a class="wk-card reveal" data-cats="all b2c" href="freetown-village.html" style="border-color:rgba(68,10,41,0.25);">
-      <div class="wk-visual wk-visual--logo" style="background:#440A29;">
-        <img class="wk-logo" src="assets/Freetown village/freetown-village-logo-card.png" alt="Freetown Village" width="655" height="343" loading="lazy" decoding="async">
-      </div>
-      <div class="wk-body">
-        <div class="wk-pills">
-          <span class="wk-pill wk-pill--desktop">Desktop</span>
-          <span class="wk-pill wk-pill--b2c">B2C</span>
-        </div>
-        <h2 class="wk-title">A 40-year museum, invisible to Gen Z.</h2>
-        <p class="wk-desc">Research and prototype for cultural storytelling that reaches young audiences.</p>
-      </div>
-    </a>
-
-    <!-- HAVELLS -->
-    <a class="wk-card reveal" data-cats="all b2c hardware" href="havells.html">
-      <div class="wk-visual wk-visual--logo" style="background:#BA151B;">
-        <img class="wk-logo" src="assets/Havells Logo.png" alt="Havells" width="351" height="240" loading="lazy" decoding="async">
-      </div>
-      <div class="wk-body">
-        <div class="wk-pills">
-          <span class="wk-pill wk-pill--hardware">Hardware</span>
-          <span class="wk-pill wk-pill--b2c">B2C</span>
-        </div>
-        <h2 class="wk-title">Indian kitchens, then a redesigned fan.</h2>
-        <p class="wk-desc">Field research across 8 states that led to two accepted prototypes.</p>
-      </div>
-    </a>
-
-    <!-- ACCENTURE -->
-    <a class="wk-card reveal" data-cats="all b2c hardware" href="accenture.html">
-      <div class="wk-visual wk-visual--logo" style="background:#7B2FBE;">
-        <img class="wk-logo" src="assets/accenture.png" alt="Accenture" width="2000" height="527" loading="lazy" decoding="async">
-      </div>
-      <div class="wk-body">
-        <div class="wk-pills">
-          <span class="wk-pill wk-pill--concept">Concept</span>
-          <span class="wk-pill wk-pill--b2c">B2C</span>
-        </div>
-        <h2 class="wk-title">Designed for a mobility future that didn’t exist yet.</h2>
-        <p class="wk-desc">Urban mobility concepts for an Accenture-partnered BESIGN brief.</p>
-      </div>
-    </a>
 
     <!-- CANVAS -->
-    <a class="wk-card reveal" data-cats="all b2c" href="canvas.html">
+    <a class="wk-card reveal" data-cats="all ai b2b" href="canvas.html">
       <div class="wk-visual wk-visual--logo" style="background:#CC0000;">
         <img class="wk-logo" src="assets/canvas-white.png" alt="Canvas" width="600" height="165" loading="lazy" decoding="async">
       </div>
@@ -351,12 +312,13 @@ body {
         <div class="wk-pills">
           <span class="wk-pill wk-pill--desktop">Desktop</span>
           <span class="wk-pill wk-pill--uxr">UXR</span>
-          <span class="wk-pill wk-pill--b2c">B2C</span>
+          <span class="wk-pill wk-pill--b2b">B2B</span>
         </div>
         <h2 class="wk-title">AI for the world’s most-used LMS.</h2>
         <p class="wk-desc">Research and design for integrating AI into Canvas.</p>
       </div>
     </a>
+
 
     <!-- TECHGUY -->
     <a class="wk-card reveal" data-cats="all b2b b2c" href="techguy.html" style="border-color:rgba(64,94,171,0.15);">
@@ -370,6 +332,53 @@ body {
         </div>
         <h2 class="wk-title">Three products. One design language.</h2>
         <p class="wk-desc">Customer app, technician app, and ops dashboard on one system.</p>
+      </div>
+    </a>
+
+    <!-- FREETOWN VILLAGE -->
+    <a class="wk-card reveal" data-cats="all b2c" href="freetown-village.html" style="border-color:rgba(68,10,41,0.25);">
+      <div class="wk-visual wk-visual--logo" style="background:#440A29;">
+        <img class="wk-logo" src="assets/Freetown village/freetown-village-logo-card.png" alt="Freetown Village" width="655" height="343" loading="lazy" decoding="async">
+      </div>
+      <div class="wk-body">
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--desktop">Desktop</span>
+          <span class="wk-pill wk-pill--b2c">Consumer</span>
+        </div>
+        <h2 class="wk-title">A 40-year museum, invisible to Gen Z.</h2>
+        <p class="wk-desc">Research and prototype for cultural storytelling that reaches young audiences.</p>
+      </div>
+    </a>
+
+
+    <!-- HAVELLS -->
+    <a class="wk-card reveal" data-cats="all b2c hardware" href="havells.html">
+      <div class="wk-visual wk-visual--logo" style="background:#BA151B;">
+        <img class="wk-logo" src="assets/Havells Logo.png" alt="Havells" width="351" height="240" loading="lazy" decoding="async">
+      </div>
+      <div class="wk-body">
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--hardware">Hardware</span>
+          <span class="wk-pill wk-pill--b2c">Consumer</span>
+        </div>
+        <h2 class="wk-title">Indian kitchens, then a redesigned fan.</h2>
+        <p class="wk-desc">Field research across 8 states that led to two accepted prototypes.</p>
+      </div>
+    </a>
+
+
+    <!-- ACCENTURE -->
+    <a class="wk-card reveal" data-cats="all hardware" href="accenture.html">
+      <div class="wk-visual wk-visual--logo" style="background:#7B2FBE;">
+        <img class="wk-logo" src="assets/accenture.png" alt="Accenture" width="2000" height="527" loading="lazy" decoding="async">
+      </div>
+      <div class="wk-body">
+        <div class="wk-pills">
+          <span class="wk-pill wk-pill--concept">Concept</span>
+          <span class="wk-pill wk-pill--hardware">Hardware</span>
+        </div>
+        <h2 class="wk-title">Designed for a mobility future that didn’t exist yet.</h2>
+        <p class="wk-desc">Urban mobility concepts for an Accenture-partnered BESIGN brief.</p>
       </div>
     </a>
 
