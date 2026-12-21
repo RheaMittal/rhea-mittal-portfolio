@@ -33,7 +33,7 @@ html { scroll-behavior: smooth; }
   --green-bg: rgba(29,168,85,0.08);
   --orange: #E8521A;
   --orange-bg: rgba(232,82,26,0.08);
-  --card-r: 20px;
+  --card-r: 12px;
   --white: #FFFFFF;
   --shadow-color: 80, 76, 68;
   --card-ease: cubic-bezier(.25, .46, .45, .94);
@@ -329,8 +329,8 @@ body.c4-curtain.c4-revealed nav {
 
 /* Work 2-col grid */
 .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.wk-card { border-radius:20px; padding:40px; cursor:pointer; display:flex; flex-direction:column; min-height:380px; transition:transform var(--card-duration) var(--card-ease),box-shadow var(--card-duration) var(--card-ease),border-color var(--card-duration) var(--card-ease); text-decoration:none; }
-.wk-visual { width:calc(100% + 80px); margin:-40px -40px 32px; aspect-ratio:16/9; overflow:hidden; position:relative; flex-shrink:0; border-radius:20px 20px 0 0; }
+.wk-card { border-radius:12px; padding:40px; cursor:pointer; display:flex; flex-direction:column; min-height:380px; transition:transform var(--card-duration) var(--card-ease),box-shadow var(--card-duration) var(--card-ease),border-color var(--card-duration) var(--card-ease); text-decoration:none; }
+.wk-visual { width:calc(100% + 80px); margin:-40px -40px 32px; aspect-ratio:16/9; overflow:hidden; position:relative; flex-shrink:0; border-radius:12px 12px 0 0; }
 .wk-visual video { width:100%; height:100%; object-fit:cover; display:block; }
 .wk-card:hover { transform:translateY(-3px); box-shadow:var(--card-shadow-hover-dark); }
 .wk-card:active { transform:translateY(-1px); box-shadow:var(--card-shadow-active); transition-duration:.15s; }
@@ -350,7 +350,7 @@ body.c4-curtain.c4-revealed nav {
 .cards-stack { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 24px; }
 
 .p-card {
-  border-radius: 20px;
+  border-radius: 12px;
   overflow: hidden; cursor: pointer;
   display: flex; flex-direction: column;
   transition: transform var(--card-duration) var(--card-ease), box-shadow var(--card-duration) var(--card-ease), border-color var(--card-duration) var(--card-ease);
@@ -407,6 +407,43 @@ body.c4-curtain.c4-revealed nav {
 .card-sf { border-color: rgba(0,158,219,0.18); }
 .card-sf .pc-visual--logo { background: #00A1E0; }
 
+
+/* ─── PLAYGROUND STRIP — section pins; vertical scroll drives the two-row track sideways (JS sets .pl-pin height) ─── */
+.pl-pin { position: relative; --pl-inset: max(56px, calc((100vw - 1240px) / 2 + 56px)); }
+.pl-sticky {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.pl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 var(--pl-inset); }
+.pl-head .work-display-title { margin-bottom: 32px; }
+.pl-all { margin-bottom: 36px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; font-weight: 500; color: var(--ink); text-decoration: none; transition: border-color .2s; white-space: nowrap; }
+.pl-all:hover { border-color: rgba(12,12,12,.25); }
+.pl-track {
+  --pl-media-h: clamp(128px, calc((100svh - 380px) / 2), 230px);
+  display: flex; flex-direction: column; gap: 24px;
+  width: max-content; padding: 0 var(--pl-inset);
+  will-change: transform;
+}
+.pl-row { display: flex; gap: 16px; }
+.pl-tile { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit; width: calc(var(--pl-media-h) * var(--r, 1.6)); flex-shrink: 0; }
+.pl-media { position: relative; height: var(--pl-media-h); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #EDE9E3; transition: box-shadow .3s ease; }
+.pl-media img, .pl-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.pl-tile:hover .pl-media, .pl-tile:focus-visible .pl-media { box-shadow: 0 16px 48px rgba(0,0,0,.14); }
+.pl-tile:hover .pl-media img, .pl-tile:hover .pl-media video { transform: scale(1.02); }
+.pl-media .ph-media { height: 100%; display: flex; align-items: center; justify-content: center; }
+.pl-media .ph-media-label { font-size: 12px; color: var(--muted); }
+.pl-cap { padding: 0 4px; }
+.pl-title { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 14px; line-height: 1.25; }
+@media (max-width: 900px) { .pl-pin { --pl-inset: 24px; } }
+/* Reduced motion: no pinning, plain sideways scroll */
+.pl-pin.is-static .pl-sticky { position: static; height: auto; padding: 80px 0; }
+.pl-pin.is-static .pl-track { width: auto; overflow-x: auto; }
+
+
+/* Apple-style continuous corners where supported (Chrome 139+); others keep the plain 12px radius */
+@supports (corner-shape: squircle) {
+  .wk-card, .wk-visual, .p-card, .pl-media, .tools-grid, .tm-card, .tm-arrow { corner-shape: superellipse(1.4); }
+}
 /* ─── TOOLS SECTION ─── */
 .tools-section {
   --tool-icon-size: 44px;
@@ -450,44 +487,46 @@ body.c4-curtain.c4-revealed nav {
 .tool-name { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 14px; text-transform: none; letter-spacing: 0; }
 .tool-use { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-/* ─── TESTIMONIALS ─── */
+/* ─── TESTIMONIALS — looping carousel. Cards use the same surface as the work cards:
+   white, hairline border, 12px corners, site card shadows. Brand colour only on the initials. ─── */
 .testimonials-section { padding: 80px 56px 80px; }
-.testimonials-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-  border: 1px solid var(--border); border-radius: var(--card-r); overflow: hidden;
-  margin-top: 32px;
+.tm-carousel { --tm-w: 560px; --tm-h: 320px; --tm-gap: 20px; --tm-half: min(690px, 50vw); position: relative; margin-top: 8px; width: 100vw; margin-left: calc(50% - 50vw); }
+.tm-stage { position: relative; height: calc(var(--tm-h) * 1.04 + 48px); overflow: hidden; width: calc(var(--tm-half) * 2); margin: 0 auto; }
+.tm-card {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--tm-w); height: var(--tm-h); margin: 0;
+  padding: 36px 40px 32px; border-radius: var(--card-r);
+  background: var(--white); color: var(--ink);
+  border: 1px solid rgba(0,0,0,.07);
+  box-shadow: var(--card-shadow-rest);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transform: translate(-50%, -50%) translateX(calc(var(--o, 0) * (var(--tm-w) + var(--tm-gap)))) scale(var(--s, 1));
+  opacity: var(--a, 1);
+  transition: transform .6s var(--card-ease), opacity .6s ease, box-shadow .6s ease;
+  cursor: pointer; user-select: none;
 }
-.testimonial-card {
-  padding: 40px 44px; background: var(--white);
-  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  position: relative; overflow: hidden;
-  transition: background .2s;
+.tm-card.is-active { box-shadow: var(--card-shadow-hover); cursor: default; }
+.tm-card.is-far { pointer-events: none; }
+.tm-mark { display: none; }
+.tm-q { font-family: 'Lato', sans-serif; font-weight: 400; font-size: 21px; line-height: 1.4; letter-spacing: -0.01em; margin: 0; color: rgba(12,12,12,.42); }
+.tm-q strong { font-weight: 400; color: var(--tm); } /* each company's brand colour, set per card */
+.tm-author { display: flex; align-items: center; gap: 12px; }
+.tm-av { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Lato', sans-serif; font-weight: 600; font-size: 11px; flex-shrink: 0; }
+.tm-name { display: block; font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 400; color: var(--ink); }
+.tm-role { display: block; font-size: 11px; color: rgba(12,12,12,.45); margin-top: 2px; }
+.tm-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--white); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: var(--card-shadow-rest);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
-.testimonial-card:hover { background: #FAF9F6; }
-.testimonial-card:nth-child(2n) { border-right: none; }
-.testimonial-card:nth-last-child(-n+2) { border-bottom: none; }
-.testimonial-q {
-  font-family: 'Lato', sans-serif; font-style: normal;
-  font-size: 15px; line-height: 1.75; color: var(--ink);
-  margin-bottom: 28px; position: relative; z-index: 1;
-}
-.testimonial-mark {
-  position: absolute; top: 20px; left: 36px;
-  font-family: 'Lato', sans-serif; font-size: 94px;
-  color: rgba(0,0,0,.05); line-height: 1; pointer-events: none;
-}
-.testimonial-author {
-  display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;
-}
-.testimonial-av {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: #ECEAE4;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Lato', sans-serif; font-weight: 600;
-  font-size: 13px; color: var(--ink); flex-shrink: 0;
-}
-.testimonial-name { font-size: 14px; font-weight: 600; color: var(--ink); }
-.testimonial-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tm-arrow:hover { border-color: rgba(12,12,12,.25); box-shadow: var(--card-shadow-hover); }
+.tm-arrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tm-prev { left: max(8px, calc(50% - var(--tm-half) + 8px)); }
+.tm-next { right: max(8px, calc(50% - var(--tm-half) + 8px)); }
+@media (prefers-reduced-motion: reduce) { .tm-card { transition: none; } }
 
 /* ─── CONTACT / FOOTER ─── */
 .contact-section {
@@ -1121,10 +1160,9 @@ body.locked { overflow: hidden; }
 
   /* ── TESTIMONIALS ── */
   .testimonials-section { padding: 56px 24px 60px; }
-  .testimonials-grid { grid-template-columns: 1fr; }
-  .testimonial-card { border-right: none !important; border-bottom: 1px solid var(--border); }
-  .testimonial-card:last-child { border-bottom: none; }
-  .testimonial-q { font-size: 16px; }
+  .tm-carousel { --tm-w: min(340px, 84vw); --tm-h: 340px; --tm-gap: 12px; }
+  .tm-card { padding: 24px; }
+  .tm-q { font-size: 18px; }
 }
 
 /* ── Challenges cards stay horizontal until very small ── */
@@ -1451,76 +1489,118 @@ body.locked { overflow: hidden; }
 <div style="max-width:1240px;margin:0 auto;">
 <section class="testimonials-section reveal">
   <h2 class="work-display-title">What people <em>say</em></h2>
-  <div class="testimonials-grid">
-
-    <div class="testimonial-card reveal reveal-d1">
-      <div class="testimonial-mark">“</div>
-      <p class="testimonial-q">Rhea is thoughtful, detail-oriented, and easy to collaborate with. She communicates well, takes feedback seriously, and approaches problems with a strong product mindset.</p>
-      <div class="testimonial-author">
-        <div class="testimonial-av">RS</div>
-        <div>
-          <div class="testimonial-name">Rob Salerno</div>
-          <div class="testimonial-role">CEO, CliquePrize</div>
-        </div>
-      </div>
+  <div class="tm-carousel" id="tmCarousel" role="region" aria-roledescription="carousel" aria-label="Testimonials">
+    <div class="tm-stage" aria-live="polite">
+      <figure class="tm-card" style="--tm:#7D1A2E;">
+        <span class="tm-mark" aria-hidden="true">“</span>
+        <blockquote class="tm-q">Rhea is thoughtful, detail-oriented, and easy to collaborate with. She communicates well, takes feedback seriously, and <strong>approaches problems with a strong product mindset</strong>.</blockquote>
+        <figcaption class="tm-author">
+          <span class="tm-av">RS</span>
+          <span><span class="tm-name">Rob Salerno</span><span class="tm-role">CEO, CliquePrize</span></span>
+        </figcaption>
+      </figure>
+      <figure class="tm-card" style="--tm:#405EAB;">
+        <span class="tm-mark" aria-hidden="true">“</span>
+        <blockquote class="tm-q">Rhea is an extremely hard-working and passionate designer. She involved herself immensely in her work and is also <strong>a very good listener</strong> which enables her to understand the required content in depth.</blockquote>
+        <figcaption class="tm-author">
+          <span class="tm-av">GM</span>
+          <span><span class="tm-name">Garv Mulchandani</span><span class="tm-role">CEO, TechGuy</span></span>
+        </figcaption>
+      </figure>
+      <figure class="tm-card" style="--tm:#7D1A2E;">
+        <span class="tm-mark" aria-hidden="true">“</span>
+        <blockquote class="tm-q">One of Rhea’s strengths is her ability to work closely with engineers and <strong>design solutions that are practical to build</strong>. She consistently communicated clearly with developers, and translated product requirements into clean, usable interfaces.</blockquote>
+        <figcaption class="tm-author">
+          <span class="tm-av">RS</span>
+          <span><span class="tm-name">Rob Salerno</span><span class="tm-role">CEO, CliquePrize</span></span>
+        </figcaption>
+      </figure>
+      <figure class="tm-card" style="--tm:#1F6F78;">
+        <span class="tm-mark" aria-hidden="true">“</span>
+        <blockquote class="tm-q">Rhea is always <strong>eager to learn and contribute</strong>, such as adopting new skills, like 3D modeling. She will bring the same curiosity, discipline, and professionalism to future design roles.</blockquote>
+        <figcaption class="tm-author">
+          <span class="tm-av">EM</span>
+          <span><span class="tm-name">Ekaterina Muravevskaia, PhD</span><span class="tm-role">Assistant Professor, SETH Lab · Indiana University</span></span>
+        </figcaption>
+      </figure>
     </div>
-
-    <div class="testimonial-card reveal reveal-d2">
-      <div class="testimonial-mark">“</div>
-      <p class="testimonial-q">Rhea is an extremely hard-working and passionate designer. She involved herself immensely in her work and is also a very good listener which enables her to understand the required content in depth.</p>
-      <div class="testimonial-author">
-        <div class="testimonial-av">GM</div>
-        <div>
-          <div class="testimonial-name">Garv Mulchandani</div>
-          <div class="testimonial-role">CEO, TechGuy</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="testimonial-card reveal reveal-d3">
-      <div class="testimonial-mark">“</div>
-      <p class="testimonial-q">One of Rhea’s strengths is her ability to work closely with engineers and design solutions that are practical to build. She consistently communicated clearly with developers, and translated product requirements into clean, usable interfaces.</p>
-      <div class="testimonial-author">
-        <div class="testimonial-av">RS</div>
-        <div>
-          <div class="testimonial-name">Rob Salerno</div>
-          <div class="testimonial-role">CEO, CliquePrize</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="testimonial-card reveal reveal-d4">
-      <div class="testimonial-mark">“</div>
-      <p class="testimonial-q">Rhea is always eager to learn and contribute, such as adopting new skills, like 3D modeling. She will bring the same curiosity, discipline, and professionalism to future design roles.</p>
-      <div class="testimonial-author">
-        <div class="testimonial-av">EM</div>
-        <div>
-          <div class="testimonial-name">Ekaterina Muravevskaia, PhD</div>
-          <div class="testimonial-role">Assistant Professor, SETH Lab · Indiana University</div>
-        </div>
-      </div>
-    </div>
-
+    <button type="button" class="tm-arrow tm-prev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="tm-arrow tm-next" aria-label="Next testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
 </section>
 </div>
 
-<!-- ══ TOOLS SECTION ══ -->
-<div style="max-width:1240px;margin:0 auto;">
-<section class="tools-section reveal">
-  <h2 class="work-display-title">My tool <em>stack</em></h2>
-  <div class="tools-grid">
-    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/figma.png" alt="Figma logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Figma</div><div class="tool-use">Ideation · Collaborate · Design · Prototype</div></div>
-    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/miro.png" alt="Miro logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Miro</div><div class="tool-use">Iteration · Collaboration · Research synthesis</div></div>
-    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/illustrator.png" alt="Adobe Illustrator logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Illustrator</div><div class="tool-use">Brand design · Visual design · Motion</div></div>
-    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/xd.png" alt="Adobe XD logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Adobe XD</div><div class="tool-use">Design · Prototype</div></div>
-    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/claude.png" alt="Claude logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Claude</div><div class="tool-use">Ideation · PRD writing · Research</div></div>
-    <div class="tool-item"><div class="tool-ico tool-ico--dark"><img src="assets/tools/cursor.png" alt="Cursor logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Cursor</div><div class="tool-use">Vibecoding · Building · Shipping</div></div>
-    <div class="tool-item"><div class="tool-ico tool-ico--dark"><img src="assets/tools/vercel.png" alt="Vercel logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Vercel</div><div class="tool-use">Hosting projects · Deployment</div></div>
-    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/lovable.png" alt="Lovable logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Lovable</div><div class="tool-use">Vibecoding · Wireframe ideation</div></div>
+<!-- ══ PLAYGROUND STRIP — pins while vertical scroll moves the cards sideways (tool stack now lives on about.html) ══ -->
+<section class="pl-pin" id="plPin" aria-labelledby="plTitle">
+  <div class="pl-sticky">
+    <div class="pl-head">
+      <h2 class="work-display-title" id="plTitle">From the <em>playground</em></h2>
+      <a class="pl-all" href="playground.html">See all 20 ↗</a>
+    </div>
+  <div class="pl-track" id="plTrack">
+    <div class="pl-row">
+      <a class="pl-tile" style="--r:0.98;" href="playground.html?open=elevenlabs">
+        <div class="pl-media"><img src="assets/ElevenLabs Hackathon.png" alt="ElevenLabs hackathon win" width="754" height="766" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">ElevenLabs hackathon win</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.64;" href="playground.html?open=draggit">
+        <div class="pl-media"><video aria-label="Shipping Draggit" muted loop playsinline preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video></div>
+        <div class="pl-cap"><span class="pl-title">Shipping Draggit</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.6;" href="playground.html?open=instagram-plan">
+        <div class="pl-media"><img src="assets/instagram-plan-feature.png" alt="Instagram Plan feature" width="1440" height="900" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Instagram Plan feature</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.65;" href="playground.html?open=syncme">
+        <div class="pl-media"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/46b205203874227.669f548f6d24e.png" alt="Syncme" width="1400" height="850" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Syncme</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.78;" href="playground.html?open=smeg-iron">
+        <div class="pl-media"><img src="assets/Smeg Iron image.jpg" alt="Travel iron for Smeg" width="1800" height="1012" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Travel iron for Smeg</span></div>
+      </a>
+      <a class="pl-tile" style="--r:0.71;" href="playground.html?open=illustrations">
+        <div class="pl-media"><img src="assets/Illustratuion pt1.png" alt="Illustrations" width="596" height="843" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Illustrations</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.78;" href="playground.html?open=rug-making">
+        <div class="pl-media"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/b13726203876819.669f5d36560b0.jpg" alt="Rug making" width="1400" height="788" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Rug making</span></div>
+      </a>
+    </div>
+    <div class="pl-row">
+      <a class="pl-tile" style="--r:1.43;" href="playground.html?open=bitrig-duo">
+        <div class="pl-media"><img src="assets/bitrig-duo/cover.webp" alt="Bitrig Duo hackathon app: song lyrics on one half of the folded screen, chords and strum pattern on the other" width="1534" height="1076" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Bitrig hackathon, Duo edition</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.78;" href="playground.html?open=power-rangers">
+        <div class="pl-media"><video aria-label="Power Rangers title sequence" muted loop playsinline preload="none" data-src="assets/Power Rangers Title Sequence_web.mp4" poster="assets/posters/power-rangers-title-sequence-web.jpg"></video></div>
+        <div class="pl-cap"><span class="pl-title">Power Rangers title sequence</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.33;" href="playground.html?open=festival-poster">
+        <div class="pl-media"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/3b7bd5203872243.669f4cc64a5c2.png" alt="Kala Ghoda festival posters" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Kala Ghoda festival posters</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.72;" href="playground.html?open=swiggy">
+        <div class="pl-media"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/065247203865573.669f292712eb2.png" alt="Swiggy app redesign" width="1400" height="815" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Swiggy app redesign</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.73;" href="playground.html?open=book-cover">
+        <div class="pl-media"><img src="assets/Book Design.jpg" alt="Book cover design" width="1600" height="924" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Book cover design</span></div>
+      </a>
+      <a class="pl-tile" style="--r:1.15;" href="playground.html?open=terra-tales">
+        <div class="pl-media"><img src="assets/Terra Tales Card Game.jpg" alt="Terra Tales card game" width="1544" height="1346" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Terra Tales card game</span></div>
+      </a>
+      <a class="pl-tile" style="--r:0.96;" href="playground.html?open=crochet">
+        <div class="pl-media"><img src="assets/Crochet Business.png" alt="Ran a crochet business" width="548" height="570" loading="lazy" decoding="async"></div>
+        <div class="pl-cap"><span class="pl-title">Ran a crochet business</span></div>
+      </a>
+    </div>
+  </div>
   </div>
 </section>
-</div>
 
 <!-- ══ CONTACT SECTION ══ -->
 <div style="max-width:1240px;margin:0 auto;">
@@ -1850,6 +1930,78 @@ const statObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el));
 
 /* ── TOOL CARD STAGGER on hover of grid ── */
+
+/* Testimonials carousel — loops; positions are offsets from the active card */
+(function(){
+  const root=document.getElementById('tmCarousel');
+  if(!root)return;
+  const stage=root.querySelector('.tm-stage');
+  let cards=[...stage.querySelectorAll('.tm-card')];
+  /* repeat the set so both edges always have faded cards to show */
+  if(cards.length<6){ cards.forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.dataset.clone='1';stage.appendChild(d);}); cards=[...stage.querySelectorAll('.tm-card')]; }
+  const n=cards.length; let active=0, timer=0;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function render(){
+    cards.forEach((c,j)=>{
+      let o=((j-active)%n+n)%n; if(o>n/2)o-=n;
+      const d=Math.abs(o);
+      c.style.setProperty('--o',o);
+      c.style.setProperty('--s', d===0?1.04:d===1?1:.96);
+      c.style.setProperty('--a', d===0?1:d===1?1:d===2?.4:0);
+      c.style.zIndex=10-d;
+      c.classList.toggle('is-active',d===0);
+      c.classList.toggle('is-far',d>2);
+      if(!c.dataset.clone) c.setAttribute('aria-hidden', d===0?'false':'true');
+    });
+  }
+  function go(step){ active=(active+step+n)%n; render(); }
+  root.querySelector('.tm-prev').addEventListener('click',()=>{go(-1);restart();});
+  root.querySelector('.tm-next').addEventListener('click',()=>{go(1);restart();});
+  cards.forEach((c,j)=>c.addEventListener('click',()=>{
+    let o=((j-active)%n+n)%n; if(o>n/2)o-=n; if(o){go(o);restart();}
+  }));
+  root.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){go(-1);restart();} if(e.key==='ArrowRight'){go(1);restart();} });
+  /* light swipe on touch */
+  let x0=null;
+  stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){go(dx<0?1:-1);restart();} x0=null; });
+  function restart(){ clearInterval(timer); if(!reduce) timer=setInterval(()=>go(1),6000); }
+  root.addEventListener('mouseenter',()=>clearInterval(timer));
+  root.addEventListener('mouseleave',restart);
+  root.addEventListener('focusin',()=>clearInterval(timer));
+  render(); restart();
+})();
+
+/* Playground strip: pin the section and translate the track as the page scrolls down */
+(function(){
+  const pin=document.getElementById('plPin');
+  const track=document.getElementById('plTrack');
+  if(!pin||!track)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){pin.classList.add('is-static');return;}
+  let shift=0, raf=0;
+  function measure(){
+    shift=Math.max(0, track.scrollWidth - window.innerWidth);
+    pin.style.height=(window.innerHeight + shift)+'px';
+    update();
+  }
+  function update(){
+    raf=0;
+    const range=pin.offsetHeight - window.innerHeight;
+    const p=range>0 ? Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / range)) : 0;
+    track.style.transform='translate3d('+(-p*shift)+'px,0,0)';
+  }
+  window.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(update); },{passive:true});
+  window.addEventListener('resize',measure);
+  window.addEventListener('load',measure);
+  /* keyboard users tabbing to an off-screen tile: scroll the page to where that tile is in view */
+  track.addEventListener('focusin',e=>{
+    const tile=e.target.closest('.pl-tile'); if(!tile||!shift)return;
+    const want=Math.min(shift, Math.max(0, tile.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft)));
+    const range=pin.offsetHeight - window.innerHeight;
+    window.scrollTo({top: pin.getBoundingClientRect().top + window.scrollY + range*(want/shift)});
+  });
+  measure();
+})();
 const toolsGrid = document.querySelector('.tools-grid');
 if (toolsGrid) {
   toolsGrid.addEventListener('mouseenter', () => {

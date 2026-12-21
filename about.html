@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
   --green-bg: rgba(29,168,85,0.08);
   --orange: #E8521A;
   --orange-bg: rgba(232,82,26,0.08);
-  --card-r: 20px;
+  --card-r: 12px;
   --white: #FFFFFF;
 }
 
@@ -243,7 +243,7 @@ body {
 /* Image wrapper — fixed height, clips + zooms on hover */
 .col-img-wrap {
   position: relative; overflow: hidden;
-  border-radius: 16px; height: 260px; flex-shrink: 0;
+  border-radius: 12px; height: 260px; flex-shrink: 0;
   transition: box-shadow .3s ease;
 }
 .col-item:hover .col-img-wrap {
@@ -325,7 +325,7 @@ body {
   justify-content: flex-end;
   padding: 24px;
   opacity: 0; transition: opacity .3s ease;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 .col-item:hover .col-overlay { opacity: 1; }
 
@@ -562,6 +562,43 @@ body {
   margin-bottom: 16px;
 }
 
+
+/* Apple-style continuous corners where supported (Chrome 139+); others keep the plain 12px radius */
+@supports (corner-shape: squircle) {
+  .col-img-wrap, .col-overlay, .beyond-item, .tools-grid { corner-shape: superellipse(1.4); }
+}
+/* ──────────────────────────────────
+   TOOL STACK (moved from homepage)
+────────────────────────────────── */
+.tools-about { padding: 100px 56px 0; max-width: 1240px; margin: 0 auto; --tool-icon-size: 44px; }
+.tools-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  margin-top: 48px;
+}
+.tool-item {
+  padding: 28px 24px; border-right: 1px solid var(--border);
+  background: #FFFFFF;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: background .2s;
+}
+.tool-item:nth-child(4n) { border-right: none; }
+.tool-item:hover { background: #FAF9F6; }
+.tool-ico { width: var(--tool-icon-size); height: var(--tool-icon-size); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.tool-ico img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tool-name { font-family: 'Lato', sans-serif; font-weight: 600; font-size: 14px; }
+.tool-use { font-size: 12px; color: var(--muted); line-height: 1.45; }
+@media (max-width: 900px) {
+  .tools-about { padding: 72px 24px 0; }
+  .tools-grid { grid-template-columns: repeat(2,1fr); }
+  .tool-item:nth-child(2n) { border-right: none; }
+  .tool-item:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+@media (max-width: 640px) {
+  .tools-grid { grid-template-columns: 1fr; }
+  .tool-item:nth-child(n) { border-right: none; }
+}
+
 /* ──────────────────────────────────
    5. BEYOND DESIGN
 ────────────────────────────────── */
@@ -591,12 +628,12 @@ body {
 .beyond-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: 420px 420px;
+  grid-template-rows: 315px 315px;
   gap: 12px;
 }
 
 .beyond-item {
-  border-radius: 16px; overflow: hidden;
+  border-radius: 12px; overflow: hidden;
   position: relative;
   border: 1px solid var(--border);
   transition: transform .3s ease;
@@ -818,7 +855,7 @@ body {
   .q-text { font-size: 16px; }
   .beyond-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .beyond-item:nth-child(1), .beyond-item:nth-child(4) { grid-column: span 1; }
-  .beyond-item { height: 180px; }
+  .beyond-item { height: 135px; }
   .ach-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .ach-sub { text-align: left; max-width: 100%; }
   .beyond-header { grid-template-columns: 1fr; }
@@ -832,7 +869,7 @@ body {
 }
 @media(max-width:640px) {
   .beyond-grid { grid-template-columns: 1fr; }
-  .beyond-item { height: 160px; }
+  .beyond-item { height: 120px; }
   .collage { grid-template-columns: 1fr; grid-template-rows: repeat(6, auto); }
   .col-item:nth-child(1) { grid-column: 1; grid-row: 1; }
   .col-item:nth-child(2) { grid-column: 1; grid-row: 2; }
@@ -1167,6 +1204,23 @@ body {
   <!-- ──────────────────────────────────
        5. BEYOND DESIGN
   ────────────────────────────────── -->
+  <!-- ──────────────────────────────────
+       TOOL STACK
+  ────────────────────────────────── -->
+  <section class="tools-about reveal">
+    <h2 class="beyond-h2">My tool<br><em>stack.</em></h2>
+  <div class="tools-grid">
+    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/figma.png" alt="Figma logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Figma</div><div class="tool-use">Ideation · Collaborate · Design · Prototype</div></div>
+    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/miro.png" alt="Miro logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Miro</div><div class="tool-use">Iteration · Collaboration · Research synthesis</div></div>
+    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/illustrator.png" alt="Adobe Illustrator logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Illustrator</div><div class="tool-use">Brand design · Visual design · Motion</div></div>
+    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/xd.png" alt="Adobe XD logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Adobe XD</div><div class="tool-use">Design · Prototype</div></div>
+    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/claude.png" alt="Claude logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Claude</div><div class="tool-use">Ideation · PRD writing · Research</div></div>
+    <div class="tool-item"><div class="tool-ico tool-ico--dark"><img src="assets/tools/cursor.png" alt="Cursor logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Cursor</div><div class="tool-use">Vibecoding · Building · Shipping</div></div>
+    <div class="tool-item"><div class="tool-ico tool-ico--dark"><img src="assets/tools/vercel.png" alt="Vercel logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Vercel</div><div class="tool-use">Hosting projects · Deployment</div></div>
+    <div class="tool-item"><div class="tool-ico"><img src="assets/tools/lovable.png" alt="Lovable logo" width="44" height="44" decoding="async" loading="lazy"></div><div class="tool-name">Lovable</div><div class="tool-use">Vibecoding · Wireframe ideation</div></div>
+  </div>
+  </section>
+
   <section class="beyond reveal">
     <div class="beyond-header">
       <div>
@@ -1261,6 +1315,22 @@ function toggleAcc(id) {
   document.querySelectorAll('.acc-item').forEach(el => el.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
 }
+
+/* ── EDUCATION: open the Bachelor's the first time the section scrolls into view ── */
+(function(){
+  const acc=document.querySelector('.accordion');
+  if(!acc||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      io.disconnect();
+      if(!document.querySelector('.acc-item.open')){
+        setTimeout(()=>document.getElementById('acc-1').classList.add('open'),250);
+      }
+    });
+  },{threshold:0,rootMargin:'0px 0px -35% 0px'});
+  io.observe(acc);
+})();
 
 /* ── SCROLL REVEAL ── */
 const revealObserver = new IntersectionObserver((entries) => {

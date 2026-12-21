@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; }
   --green-bg: rgba(29,168,85,0.08);
   --orange: #E8521A;
   --orange-bg: rgba(232,82,26,0.08);
-  --card-r: 16px;
+  --card-r: 12px;
   --white: #FFFFFF;
   --shadow-color: 80, 76, 68;
   --card-ease: cubic-bezier(.25, .46, .45, .94);
@@ -60,7 +60,7 @@ body {
 .page-kicker::before{display:none;}
 .page-title{font-family:'Lato',sans-serif;font-weight:600;font-size:clamp(34px, 4.68vw, 62px);line-height:.92;letter-spacing:0;text-transform:none;margin-bottom:24px;color:var(--ink);}
 .page-title em{font-style:normal;font-weight:600;color:var(--green);}
-.page-desc{font-family:'Open Sans',system-ui,sans-serif;font-size:17px;line-height:1.85;color:var(--muted);max-width:560px;}
+.page-desc{font-family:'Open Sans',system-ui,sans-serif;font-size:17px;line-height:1.85;color:var(--muted);max-width:none;text-wrap:pretty;}
 
 /* TABS — match work.html pills */
 .tabs-wrap{max-width:1240px;margin:0 auto;padding:0 56px 32px;border-bottom:none;}
@@ -71,43 +71,52 @@ body {
 .tab-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink);}
 .tab-count{font-family:'Lato',sans-serif;font-weight:600;font-size:11px;margin-left:4px;opacity:0.45;}
 
-/* GRID */
-.pg-content{max-width:1240px;margin:0 auto;padding:48px 56px 120px;}
-.pg-grid{
+/* MASONRY — 3 columns (2 on phones). Each image keeps its true shape (--r = width/height),
+   so nothing is cropped. Cards keep left-to-right priority order; JS sets each card's row span. */
+.pg-content{max-width:1240px;margin:0 auto;padding:16px 56px 120px;}
+.play-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:2px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:4px;
+  column-gap:16px;
+  align-items:start;
 }
-.pg-grid.two-col{grid-template-columns:repeat(2,1fr);}
-
-/* MEDIA CARDS */
-.media-card{
-  position:relative;overflow:hidden;background:var(--panel);
-  border:1px solid var(--border);border-radius:var(--card-r);
-  cursor:pointer;
-  aspect-ratio:16/10;
+.pc{display:flex;flex-direction:column;gap:12px;cursor:pointer;outline:none;min-width:0;}
+.pc.is-hidden{display:none;}
+.pc-media{
+  position:relative;overflow:hidden;border-radius:var(--card-r);
+  border:1px solid var(--border);background:#E9E6E0;
+  aspect-ratio:var(--r,1.6);
+  transition:box-shadow .3s ease;
 }
-.media-card.tall{aspect-ratio:4/5;}
-.media-card.wide{grid-column:span 2;aspect-ratio:16/7;}
-.media-card video,.media-card img{
-  width:100%;height:100%;object-fit:cover;display:block;
+.pc:hover .pc-media,.pc:focus-visible .pc-media{box-shadow:0 16px 48px rgba(0,0,0,.18);}
+.pc:focus-visible .pc-media{outline:2px solid var(--ink);outline-offset:2px;}
+.pc-media video,.pc-media img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;display:block;background:#111;
   transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .4s;
-  filter:brightness(.92);
 }
-.media-card:hover video,.media-card:hover img{transform: scale(1.02);filter:brightness(.78);}
+.pc:hover .pc-media video,.pc:hover .pc-media img{transform:scale(1.02);filter:brightness(.85);}
+.pc-cap{padding:0 4px;}
+.pc-title{font-family:'Lato',sans-serif;font-weight:600;font-size:14px;line-height:1.25;color:var(--ink);}
 
+
+/* Apple-style continuous corners where supported (Chrome 139+); others keep the plain 12px radius */
+@supports (corner-shape: squircle) {
+  .pc-media { corner-shape: superellipse(1.4); }
+}
 /* Hover overlay */
 .card-overlay{
-  position:absolute;inset:0;
+  position:absolute;inset:0;z-index:2;
   background:linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.38) 52%, transparent 100%);
-  padding:28px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:20px;display:flex;flex-direction:column;justify-content:flex-end;
   opacity:0;transform:translateY(8px);
   transition:opacity .35s cubic-bezier(.25,.46,.45,.94),transform .35s;
 }
-.media-card:hover .card-overlay{opacity:1;transform:translateY(0);}
+.pc:hover .card-overlay,.pc:focus-visible .card-overlay{opacity:1;transform:translateY(0);}
 .card-cat{display:none;}
 .card-title{font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(16px, 1.56vw, 22px);letter-spacing: -0.01em;text-transform: none;line-height:1.15;margin-bottom:8px;color:#fff;}
-.card-body{font-size:13px;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card-body{font-size:13px;color:rgba(255,255,255,.82);line-height:1.5;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .card-link{
   display:inline-flex;align-items:center;gap:8px;
   font-size:12px;font-weight:600;text-transform: none;letter-spacing: 0.01em;
@@ -120,7 +129,7 @@ body {
 
 /* Top badge */
 .card-badge{
-  position:absolute;top:16px;left:16px;z-index:2;
+  position:absolute;top:12px;left:12px;z-index:3;
   font-size:12px;font-weight:500;text-transform: none;letter-spacing: 0;
   padding:4px 8px;border-radius:6px;
   background:rgba(0,0,0,.55);backdrop-filter: none;
@@ -140,7 +149,6 @@ body {
   transition:background .2s,border-color .2s;
   opacity:0;
 }
-.media-card:hover .mute-btn{opacity:1;}
 .mute-btn:hover{background:rgba(0,0,0,.75);border-color:rgba(255,255,255,.3);}
 
 /* Placeholder (no media yet) */
@@ -150,7 +158,7 @@ body {
   background:rgba(0,0,0,.04);
 }
 .ph-media-ico{font-size:36px;opacity:.2;}
-.ph-media-label{font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:rgba(0,0,0,.2);}
+.ph-media-label{font-size:12px;font-weight:500;color:var(--muted);text-align:center;padding:0 16px;}
 
 /* ── LIGHTBOX ── */
 .lightbox{
@@ -181,7 +189,8 @@ body {
   transition:background .2s;z-index:10;
 }
 .lb-close:hover{background:rgba(255,255,255,.2);}
-.lb-cat{font-size:11px;font-weight:600;text-transform: none;letter-spacing: 0.01em;color:rgba(255,255,255,.45);margin-bottom:16px;}
+.lb-cat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.lb-chip{font-size:12px;line-height:1;color:rgba(255,255,255,.78);padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:rgba(255,255,255,.06);}
 .lb-title{font-family:'Lato',sans-serif;font-weight: 600;font-size:clamp(22px, 2.34vw, 34px);line-height:.95;letter-spacing: 0;text-transform: none;margin-bottom:20px;color:#fff;}
 .lb-body{font-size:15px;line-height:1.85;color:rgba(255,255,255,.55);margin-bottom:32px;}
 .lb-link{
@@ -201,10 +210,6 @@ body {
 }
 .lb-mute:hover{background:rgba(255,255,255,.2);}
 
-/* TAB PANEL */
-.tab-panel{display:none;}
-.tab-panel.active{display:block;}
-
 /* ── CAROUSEL LIGHTBOX ── */
 .lb-carousel{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
 .lb-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:8px;opacity:0;transition:opacity .5s cubic-bezier(.25,.46,.45,.94);pointer-events:none;}
@@ -216,22 +221,6 @@ body {
 .lb-car-btn:hover{background:rgba(255,255,255,.25);}
 .lb-car-prev{left:16px;}
 .lb-car-next{right:16px;}
-
-/* ── ALL-TAB BENTO GRID ── */
-.play-all-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.play-all-grid .media-card{aspect-ratio:16/10;}
-.play-all-grid .pa-tall{
-  grid-row:span 2;
-  aspect-ratio:unset;
-}
-.play-all-grid .pa-full{
-  grid-column:span 2;
-  aspect-ratio:16/6;
-}
 
 /* EMPTY STATE */
 .empty-state{
@@ -248,10 +237,13 @@ body {
 
 /* FOOTER */
 .pg-footer{border-top:1px solid var(--border);padding:24px 56px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);max-width:100%;flex-wrap:wrap;gap:8px;}
+@media(max-width:767px){
+  .play-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;}
+}
 @media(max-width:900px){
   .page-header{padding:88px 24px 40px;}
   .tabs-wrap{padding:0 24px 24px;}
-  .pg-content{padding:40px 24px 80px;}
+  .pg-content{padding:8px 24px 80px;}
   .pg-footer{padding:20px 24px;flex-direction:column;text-align:center;}
 }
 </style>
@@ -293,516 +285,464 @@ body {
   <p class="page-desc reveal rd1">I’m a transdisciplinary designer with a lot of hobbies. Here’s some of my work as a designer outside of product design.</p>
 </div>
 
-<!-- TABS -->
+<!-- FILTERS: cards can sit in more than one group (data-groups) -->
 <div class="tabs-wrap">
-  <div class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="all" role="tab">All <span class="tab-count">12</span></button>
-    <button class="tab-btn" data-tab="ai" role="tab">AI products</button>
-    <button class="tab-btn" data-tab="motion" role="tab">Motion &amp; visual graphics</button>
-    <button class="tab-btn" data-tab="mediums" role="tab">Exploring design mediums</button>
+  <div class="tabs" role="group" aria-label="Filter projects">
+    <button class="tab-btn active" data-filter="all" aria-pressed="true">All <span class="tab-count">20</span></button>
+    <button class="tab-btn" data-filter="ai" aria-pressed="false">AI builds <span class="tab-count">5</span></button>
+    <button class="tab-btn" data-filter="apps" aria-pressed="false">Apps & interfaces <span class="tab-count">7</span></button>
+    <button class="tab-btn" data-filter="visual" aria-pressed="false">Visual & motion <span class="tab-count">5</span></button>
+    <button class="tab-btn" data-filter="objects" aria-pressed="false">Objects & textiles <span class="tab-count">4</span></button>
+    <button class="tab-btn" data-filter="games" aria-pressed="false">Games <span class="tab-count">3</span></button>
+
   </div>
 </div>
 
 <div class="pg-content">
+  <!-- One list of cards, laid out as a collage. Order = priority. -->
+  <div class="play-grid" id="playGrid">
 
-  <!-- ── ALL TAB — BENTO GRID ── -->
-  <div class="tab-panel active" id="tab-all" style="display:block;">
-    <div class="play-all-grid">
-
-      <!-- 1. ElevenLabs — tall (spans 2 grid rows) -->
-      <div class="media-card pa-tall reveal rd1"
-        data-title="ElevenLabs Hackathon Win"
-        data-cat="Conversational AI · Hackathon winner"
-        data-body="My team won the SF leg of the ElevenLabs Hackathon, where we built StageReady, a conversational AI tool that helps people practice public speaking and build confidence. I worked on the UI, the key features focusing on our target users, and built the pitch deck along with the script. Along with ElevenLabs we also used Gemini, Claude and CodeRabbit for our project."
-        data-link="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH"
-        data-link-label="Learn More"
-        data-media-type="image"
-        data-src="assets/ElevenLabs Hackathon.png">
-        <span class="card-badge live">● 1st place · SF</span>
-        <img src="assets/ElevenLabs Hackathon.png" alt="ElevenLabs Hackathon Win"
-          style="width:100%;height:100%;object-fit:cover;" width="754" height="766" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Conversational AI · Hackathon winner</div>
-          <div class="card-title">ElevenLabs<br>Hackathon win</div>
-          <div class="card-body">1st place, SF leg. StageReady helps people practice public speaking and build confidence.</div>
-          <a href="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH" target="_blank" class="card-link" rel="noopener noreferrer">Learn more ↗</a>
+      <article class="pc reveal" tabindex="0" id="p-elevenlabs" style="--r:0.98;"
+    data-id="elevenlabs"
+    data-groups="ai"
+    data-title="ElevenLabs hackathon win"
+    data-cat="ElevenLabs · Claude Code · Personas &amp; pitch"
+    data-body="My team won the SF leg of the ElevenLabs Hackathon, where we built StageReady, a conversational AI tool that helps people practice public speaking and build confidence. I worked on the UI, the key features focusing on our target users, and built the pitch deck along with the script. Along with ElevenLabs we also used Gemini, Claude and CodeRabbit for our project."
+    data-link="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH"
+    data-link-label="Learn more"
+    data-media-type="image"
+    data-src="assets/ElevenLabs Hackathon.png">
+        <div class="pc-media">
+          <span class="card-badge live">1st place · SF</span>
+          <img src="assets/ElevenLabs Hackathon.png" alt="ElevenLabs hackathon win" width="754" height="766" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">StageReady helps people practice public speaking and build confidence.</div>
+            <a href="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH" target="_blank" class="card-link" rel="noopener noreferrer">Learn more ↗</a>
+          </div>
         </div>
-      </div>
-
-      <!-- 2. Instagram Plan Feature — top right -->
-      <div class="media-card reveal rd2"
-        data-title="Instagram Plan Feature"
-        data-cat="Instagram feature concept · Plan"
-        data-body="I was building an app that maps all the places you see on Reels while participating in hackathons, and started exploring how Instagram could integrate a feature like that to naturally fit the ethos of the product."
-        data-link="https://instagram-version-2.vercel.app/"
-        data-link-label="View Case Study"
-        data-media-type="image"
-        data-src="assets/instagram-plan-feature.png">
-        <span class="card-badge live">● Feature concept</span>
-        <img src="assets/instagram-plan-feature.png" alt="Instagram Plan Feature"
-          style="width:100%;height:100%;object-fit:cover;" width="1440" height="900" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Instagram feature concept · Plan</div>
-          <div class="card-title">Instagram<br>Plan feature</div>
-          <div class="card-body">Exploring how Instagram could map places from Reels in a way that fits the product.</div>
-          <a href="https://instagram-version-2.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
+        <div class="pc-cap">
+          <h3 class="pc-title">ElevenLabs hackathon win</h3>
         </div>
-      </div>
+      </article>
 
-      <!-- 3. Draggit — bottom right (alongside ElevenLabs) -->
-      <div class="media-card reveal rd3"
-        data-title="Shipping Draggit"
-        data-cat="Chrome extension · Solo shipped"
-        data-body="I designed and shipped a Chrome extension with 20+ users, solo. It lets you drag the connection note modal so you never lose profile context while writing."
-        data-link="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf"
-        data-link-label="Get Extension"
-        data-media-type="video"
-        data-src="assets/Draggit_web.mp4">
-        <span class="card-badge live">● Live · 20+ users</span>
-        <video aria-label="Draggit Chrome extension demo" muted loop playsinline preload="none"
-          data-src="assets/Draggit_web.mp4"
-          style="width:100%;height:100%;object-fit:cover;background:#111;" poster="assets/posters/draggit-web.jpg"></video>
-        <div class="card-overlay">
-          <div class="card-cat">Chrome extension · Solo shipped</div>
-          <div class="card-title">Shipping<br>Draggit</div>
-          <div class="card-body">20+ users, shipped solo. Drag the LinkedIn modal, never lose context.</div>
-          <a href="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf" target="_blank" class="card-link" rel="noopener noreferrer">Get extension ↗</a>
+      <article class="pc reveal" tabindex="0" id="p-bitrig-duo" style="--r:1.43;"
+    data-id="bitrig-duo"
+    data-groups="ai apps"
+    data-title="Bitrig hackathon, Duo edition"
+    data-cat="SwiftUI · Bitrig · Designing for folds"
+    data-body="Bitrig&#x27;s hackathon challenge: build a product that is only possible with the new folds of the Duo, something you couldn&#x27;t do before. I designed it and vibe coded it in SwiftUI with Bitrig, the tool that hosted the hackathon."
+    data-link=""
+    data-link-label=""
+    data-media-type="image"
+    data-src="assets/bitrig-duo/cover.webp">
+        <div class="pc-media">
+          <img src="assets/bitrig-duo/cover.webp" alt="Bitrig Duo hackathon app: song lyrics on one half of the folded screen, chords and strum pattern on the other" width="1534" height="1076" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Lyrics on one half of the fold, chords and strum pattern on the other.</div>
+          </div>
         </div>
-      </div>
-
-      <!-- 4. Eye Care -->
-      <div class="media-card reveal rd1"
-        data-title="Shipping For Eye Care"
-        data-cat="Vibe coded · Vercel"
-        data-body="My diopter is literally -5. My optometrist gave me specific instructions on how to take care of my eyes, and in my attempt to take the advice seriously, I built a webpage that runs in the background while I work. It plays me my focus music, reminds me to unglue my eyes and put eyedrops periodically."
-        data-link="https://rheaeye-care-notification.vercel.app/"
-        data-link-label="View Project"
-        data-media-type="video"
-        data-src="assets/Eye Care Notification_web.mp4">
-        <span class="card-badge video">Vibe coded</span>
-        <video aria-label="Eye care notification UI animation" muted loop playsinline preload="none"
-          data-src="assets/Eye Care Notification_web.mp4"
-          style="width:100%;height:100%;object-fit:cover;background:#111;" poster="assets/posters/eye-care-notification-web.jpg"></video>
-        <div class="card-overlay">
-          <div class="card-cat">Vibe coded · Vercel</div>
-          <div class="card-title">Shipping for<br>Eye Care</div>
-          <div class="card-body">A background webpage that reminds me to rest my eyes and use drops while I work.</div>
-          <a href="https://rheaeye-care-notification.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
+        <div class="pc-cap">
+          <h3 class="pc-title">Bitrig hackathon, Duo edition</h3>
         </div>
-      </div>
+      </article>
 
-      <!-- 5. AWS Wander Agent -->
-      <div class="media-card reveal rd2"
-        data-title="Building an AI Agent at AWS Hackathon"
-        data-cat="AWS hackathon · Rocket Ride · Seattle"
-        data-body="Participated in the AWS hackathon in Seattle with Rocket Ride as a sponsor. Our team included a PM, two engineers, and I played the role of the product designer. Responsible for tagline, pitch, visuals, features, and user flows."
-        data-link="https://wander-jade-kappa.vercel.app/"
-        data-link-label="View Project"
-        data-media-type="image"
-        data-src="assets/aws-wander-agent.png">
-        <span class="card-badge live">● AWS hackathon</span>
-        <img src="assets/aws-wander-agent.png" alt="Building an AI Agent at AWS Hackathon, Wander"
-          style="width:100%;height:100%;object-fit:cover;" width="1440" height="900" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">AWS hackathon · Rocket Ride · Seattle</div>
-          <div class="card-title">Building an AI agent<br>at AWS hackathon</div>
-          <div class="card-body">Product designer at the AWS hackathon in Seattle. Tagline, pitch, visuals, features, and user flows.</div>
-          <a href="https://wander-jade-kappa.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
+      <article class="pc reveal" tabindex="0" id="p-instagram-plan" style="--r:1.6;"
+    data-id="instagram-plan"
+    data-groups="apps"
+    data-title="Instagram Plan feature"
+    data-cat="User &amp; market research · Iteration &amp; feedback · Doomscrolling, for research"
+    data-body="I was building an app that maps all the places you see on Reels while participating in hackathons, and started exploring how Instagram could integrate a feature like that to naturally fit the ethos of the product."
+    data-link="https://instagram-version-2.vercel.app/"
+    data-link-label="View case study"
+    data-media-type="image"
+    data-src="assets/instagram-plan-feature.png">
+        <div class="pc-media">
+          <img src="assets/instagram-plan-feature.png" alt="Instagram Plan feature" width="1440" height="900" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">How Instagram could map places from Reels in a way that fits the product.</div>
+            <a href="https://instagram-version-2.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
+          </div>
         </div>
-      </div>
-
-      <!-- 6. Power Rangers -->
-      <div class="media-card reveal rd3"
-        data-title="Power Rangers Title Sequence"
-        data-cat="Motion graphics · After Effects"
-        data-body="A motion graphics coursework project I built in After Effects and Illustrator. I designed title sequences, billboard animations, and cinematic storytelling from scratch. I explored typography, timing, and visual pacing as design tools in their own right."
-        data-link="https://youtu.be/56UhBMKTCLk"
-        data-link-label="Watch on YouTube"
-        data-media-type="video"
-        data-src="assets/Power Rangers Title Sequence_web.mp4">
-        <span class="card-badge video">▶ Motion</span>
-        <video aria-label="Power Rangers title sequence motion design" muted loop playsinline preload="none"
-          data-src="assets/Power Rangers Title Sequence_web.mp4"
-          style="width:100%;height:100%;object-fit:cover;background:#111;" poster="assets/posters/power-rangers-title-sequence-web.jpg"></video>
-        <div class="card-overlay">
-          <div class="card-cat">Motion graphics · After Effects</div>
-          <div class="card-title">Power Rangers<br>Title sequence</div>
-          <div class="card-body">Typography, timing, and visual pacing as design tools.</div>
-          <a href="https://youtu.be/56UhBMKTCLk" target="_blank" class="card-link" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <div class="pc-cap">
+          <h3 class="pc-title">Instagram Plan feature</h3>
         </div>
-      </div>
+      </article>
 
-      <!-- 7. Book Design -->
-      <div class="media-card reveal rd2"
-        data-title="Book Cover Design"
-        data-cat="Print · Typography · Course project"
-        data-body="Redesigned the cover for Nivedita Menon's feminist theory text 'Seeing Like A Feminist'. Concept to final in one week: research, iteration doodles, and a fist holding a magnifying glass that says everything the book does."
-        data-link="https://www.behance.net/gallery/203874031/Book-Cover-Design-Seeing-Like-A-Feminist"
-        data-link-label="View on Behance"
-        data-media-type="image"
-        data-src="assets/Book Design.jpg">
-        <span class="card-badge">Print · Typography</span>
-        <img src="assets/Book Design.jpg" alt="Book Cover Design, Seeing Like A Feminist"
-          style="width:100%;height:100%;object-fit:cover;" width="1600" height="924" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Print · Typography · Course project</div>
-          <div class="card-title">Book cover<br>Design</div>
-          <div class="card-body">Redesigned Nivedita Menon’s feminist theory text. Research, doodles, and a fist. Concept to final in one week.</div>
-          <a href="https://www.behance.net/gallery/203874031/Book-Cover-Design-Seeing-Like-A-Feminist" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+      <article class="pc reveal" tabindex="0" id="p-power-rangers" style="--r:1.78;"
+    data-id="power-rangers"
+    data-groups="visual"
+    data-title="Power Rangers title sequence"
+    data-cat="After Effects · Illustrator · Typography in motion"
+    data-body="A motion graphics coursework project I built in After Effects and Illustrator. I designed title sequences, billboard animations, and cinematic storytelling from scratch. I explored typography, timing, and visual pacing as design tools in their own right."
+    data-link="https://youtu.be/56UhBMKTCLk"
+    data-link-label="Watch on YouTube"
+    data-media-type="video"
+    data-src="assets/Power Rangers Title Sequence_web.mp4">
+        <div class="pc-media">
+          <video aria-label="Power Rangers title sequence" muted loop playsinline preload="none" data-src="assets/Power Rangers Title Sequence_web.mp4" poster="assets/posters/power-rangers-title-sequence-web.jpg"></video>
+          <div class="card-overlay">
+            <div class="card-body">Typography, timing, and visual pacing as design tools.</div>
+            <a href="https://youtu.be/56UhBMKTCLk" target="_blank" class="card-link" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
         </div>
-      </div>
-
-      <!-- 8. Card Game (Terra Tales) -->
-      <div class="media-card reveal rd1"
-        data-title="Terra Tales Card Game"
-        data-cat="Life-centered design · Thesis"
-        data-body="My thesis project. I led field research around Bangalore's lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design."
-        data-link="https://moccasin-questions-214407.framer.app/terra-tales"
-        data-link-label="View Project"
-        data-media-type="image"
-        data-src="assets/Terra Tales Card Game.jpg">
-        <span class="card-badge">Game design · Thesis</span>
-        <img src="assets/Terra Tales Card Game.jpg" alt="Terra Tales Card Game"
-          style="width:100%;height:100%;object-fit:cover;" width="1544" height="1346" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Life-centered design · Thesis</div>
-          <div class="card-title">Terra Tales<br>Card game</div>
-          <div class="card-body">Field research to card game on human-animal conflict. Bangalore’s lakes ecosystem.</div>
-          <a href="https://moccasin-questions-214407.framer.app/terra-tales" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
+        <div class="pc-cap">
+          <h3 class="pc-title">Power Rangers title sequence</h3>
         </div>
-      </div>
+      </article>
 
-      <!-- 9. Board Game -->
-      <div class="media-card reveal rd2"
-        data-title="Board Game Design"
-        data-cat="Game design · Course project"
-        data-body="Repurposed Chowka Bara, a traditional Indian board game, as a course project in game design. Researched the original rules and cultural context, then redesigned the board, pieces, and play experience for a modern audience."
-        data-link="https://www.behance.net/gallery/203877701/Repurposing-Chowka-Bara-Board-Game-Design"
-        data-link-label="View on Behance"
-        data-media-type="image"
-        data-src="assets/boardgame design.png">
-        <span class="card-badge">Game design</span>
-        <img src="assets/boardgame design.png" alt="Board Game Design"
-          style="width:100%;height:100%;object-fit:cover;" width="1600" height="1599" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Game design · Course project</div>
-          <div class="card-title">Board game<br>Design</div>
-          <div class="card-body">Repurposed Chowka Bara, a traditional Indian board game. Redesigned rules, board, and pieces for a modern audience.</div>
-          <a href="https://www.behance.net/gallery/203877701/Repurposing-Chowka-Bara-Board-Game-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+      <article class="pc reveal" tabindex="0" id="p-draggit" style="--r:1.64;"
+    data-id="draggit"
+    data-groups="ai apps"
+    data-title="Shipping Draggit"
+    data-cat="Building &amp; shipping · AI tools · Designing for UX friction"
+    data-body="I designed and shipped a Chrome extension with 20+ users, solo. It lets you drag the connection note modal so you never lose profile context while writing."
+    data-link="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf"
+    data-link-label="Get extension"
+    data-media-type="video"
+    data-src="assets/Draggit_web.mp4">
+        <div class="pc-media">
+          <span class="card-badge live">Live · 20+ users</span>
+          <video aria-label="Shipping Draggit" muted loop playsinline preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video>
+          <div class="card-overlay">
+            <div class="card-body">Drag the LinkedIn modal, never lose context. Shipped solo.</div>
+            <a href="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf" target="_blank" class="card-link" rel="noopener noreferrer">Get extension ↗</a>
+          </div>
         </div>
-      </div>
-
-      <!-- 10. Crochet Business -->
-      <div class="media-card reveal rd1"
-        data-title="Ran a Crochet Business"
-        data-cat="Small business · Making"
-        data-body="While learning textile design, I was exposed to the impact of fast fashion. As a result I looked for sustainable clothing practices, and also began making my own clothes. It took me exactly 5 people to tell me that I should sell these, to start a crochet business with my best friend."
-        data-link=""
-        data-link-label=""
-        data-media-type="image"
-        data-src="assets/Crochet Business.png">
-        <span class="card-badge">Making · Small business</span>
-        <img src="assets/Crochet Business.png" alt="Crochet Business"
-          style="width:100%;height:100%;object-fit:cover;" width="548" height="570" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Small business · Making</div>
-          <div class="card-title">Ran a crochet<br>Business</div>
-          <div class="card-body">From textile class to a crochet business with my best friend.</div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Shipping Draggit</h3>
         </div>
-      </div>
+      </article>
 
-      <!-- 11. SMEG -->
-      <div class="media-card reveal rd2"
-        data-title="Travel Iron for Smeg"
-        data-cat="3D design · Fusion 360"
-        data-body="I designed a compact travel iron in the visual language of SMEG, retro-industrial, considered, and built entirely in Fusion 360. I explored form, proportion, and material thinking as a 3D modelling exercise, and rendered the final product as a full concept brief."
-        data-link="https://www.behance.net/gallery/203875573/Steam-Iron-Product-Design"
-        data-link-label="View on Behance"
-        data-media-type="image"
-        data-src="assets/Smeg Iron image.jpg">
-        <span class="card-badge">3D · Fusion 360</span>
-        <img src="assets/Smeg Iron image.jpg" alt="Travel Iron for Smeg"
-          style="width:100%;height:100%;object-fit:cover;" width="1800" height="1012" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">3D design · Fusion 360</div>
-          <div class="card-title">Travel iron<br>for Smeg</div>
-          <div class="card-body">Retro-industrial form built entirely in Fusion 360. Rendered as a full concept brief.</div>
-          <a href="https://www.behance.net/gallery/203875573/Steam-Iron-Product-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+      <article class="pc reveal" tabindex="0" id="p-swiggy" style="--r:1.72;"
+    data-id="swiggy"
+    data-groups="apps"
+    data-title="Swiggy app redesign"
+    data-cat="Adobe XD · Heuristic evaluation · UX case study"
+    data-body="A UI/UX case study redesigning the Swiggy food delivery app, starting from a heuristic evaluation of the existing flows. The redesign adds group ordering with a shared cart and a map of restaurants nearby."
+    data-link="https://www.behance.net/gallery/203865573/Food-Delivery-App-Redesign"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/065247203865573.669f292712eb2.png">
+        <div class="pc-media">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/065247203865573.669f292712eb2.png" alt="Swiggy app redesign" width="1400" height="815" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Heuristic evaluation into a redesign, with group ordering and a shared cart.</div>
+            <a href="https://www.behance.net/gallery/203865573/Food-Delivery-App-Redesign" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
         </div>
-      </div>
-
-      <!-- 12. Illustrations — full width carousel -->
-      <div class="media-card pa-full reveal rd1"
-        data-title="Illustrations"
-        data-cat="Illustration · Self-expression"
-        data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration."
-        data-link=""
-        data-link-label=""
-        data-media-type="carousel"
-        data-srcs="assets/Illustratuion pt1.png,assets/Illustration pt2.png">
-        <span class="card-badge">Illustration</span>
-        <img src="assets/Illustratuion pt1.png" alt="Illustrations"
-          style="width:100%;height:100%;object-fit:cover;" width="596" height="843" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Illustration · Self-expression</div>
-          <div class="card-title">Illustrations</div>
-          <div class="card-body">Self-expression through art and metaphors. My first time using design for self-exploration.</div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Swiggy app redesign</h3>
         </div>
-      </div>
+      </article>
 
-    </div>
+      <article class="pc reveal" tabindex="0" id="p-aws-wander" style="--r:1.6;"
+    data-id="aws-wander"
+    data-groups="ai"
+    data-title="AI agent at AWS hackathon"
+    data-cat="AI agents · Pitch &amp; storytelling · User flows"
+    data-body="Participated in the AWS hackathon in Seattle with Rocket Ride as a sponsor. Our team included a PM, two engineers, and I played the role of the product designer. Responsible for tagline, pitch, visuals, features, and user flows."
+    data-link="https://wander-jade-kappa.vercel.app/"
+    data-link-label="View project"
+    data-media-type="image"
+    data-src="assets/aws-wander-agent.png">
+        <div class="pc-media">
+          <img src="assets/aws-wander-agent.png" alt="AI agent at AWS hackathon" width="1440" height="900" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Product designer on a team of four. Tagline, pitch, visuals, and flows.</div>
+            <a href="https://wander-jade-kappa.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">AI agent at AWS hackathon</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-illustrations" style="--r:0.71;"
+    data-id="illustrations"
+    data-groups="visual"
+    data-title="Illustrations"
+    data-cat="Illustration · Visual metaphor · Self-expression"
+    data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration."
+    data-link=""
+    data-link-label=""
+    data-media-type="carousel"
+    data-srcs="assets/Illustratuion pt1.png,assets/Illustration pt2.png">
+        <div class="pc-media">
+          <img src="assets/Illustratuion pt1.png" alt="Illustrations" width="596" height="843" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Self-expression through art and metaphors.</div>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Illustrations</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-syncme" style="--r:1.65;"
+    data-id="syncme"
+    data-groups="objects apps"
+    data-title="Syncme"
+    data-cat="Fusion 360 · Blender · Figma"
+    data-body="Syncme is a two-part device, a wearable band and a companion app, that helps caregivers understand the needs of people with Rett syndrome. I modelled the band in Fusion 360 and Blender and designed the app in Figma, with Illustrator and Photoshop for the presentation."
+    data-link="https://www.behance.net/gallery/203874227/Syncme-Product-Design"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/46b205203874227.669f548f6d24e.png">
+        <div class="pc-media">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/46b205203874227.669f548f6d24e.png" alt="Syncme" width="1400" height="850" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">A wearable and app that help caregivers of people with Rett syndrome.</div>
+            <a href="https://www.behance.net/gallery/203874227/Syncme-Product-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Syncme</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-eye-care" style="--r:1.76;"
+    data-id="eye-care"
+    data-groups="ai"
+    data-title="Shipping for eye care"
+    data-cat="Vibe coding · Vercel · Designing for habits"
+    data-body="My diopter is literally -5. My optometrist gave me specific instructions on how to take care of my eyes, and in my attempt to take the advice seriously, I built a webpage that runs in the background while I work. It plays me my focus music, reminds me to unglue my eyes and put eyedrops periodically."
+    data-link="https://rheaeye-care-notification.vercel.app/"
+    data-link-label="View project"
+    data-media-type="video"
+    data-src="assets/Eye Care Notification_web.mp4">
+        <div class="pc-media">
+          <video aria-label="Shipping for eye care" muted loop playsinline preload="none" data-src="assets/Eye Care Notification_web.mp4" poster="assets/posters/eye-care-notification-web.jpg"></video>
+          <div class="card-overlay">
+            <div class="card-body">A background webpage that reminds me to rest my eyes while I work.</div>
+            <a href="https://rheaeye-care-notification.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Shipping for eye care</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-book-cover" style="--r:1.73;"
+    data-id="book-cover"
+    data-groups="visual"
+    data-title="Book cover design"
+    data-cat="Illustrator · Typography · Editorial design"
+    data-body="Redesigned the cover for Nivedita Menon&#x27;s feminist theory text &#x27;Seeing Like A Feminist&#x27;. Concept to final in one week: research, iteration doodles, and a fist holding a magnifying glass that says everything the book does."
+    data-link="https://www.behance.net/gallery/203874031/Book-Cover-Design-Seeing-Like-A-Feminist"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="assets/Book Design.jpg">
+        <div class="pc-media">
+          <img src="assets/Book Design.jpg" alt="Book cover design" width="1600" height="924" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Research, doodles, and a fist. Concept to final in one week.</div>
+            <a href="https://www.behance.net/gallery/203874031/Book-Cover-Design-Seeing-Like-A-Feminist" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Book cover design</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-festival-poster" style="--r:1.33;"
+    data-id="festival-poster"
+    data-groups="visual"
+    data-title="Kala Ghoda festival posters"
+    data-cat="Illustrator · Photoshop · Poster design"
+    data-body="A poster series for the Kala Ghoda Arts Festival, remembering the heritage of Mumbai. The festival&#x27;s black horse stands over the city&#x27;s heritage architecture."
+    data-link="https://www.behance.net/gallery/203872243/Festival-Design-Poster"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/3b7bd5203872243.669f4cc64a5c2.png">
+        <div class="pc-media">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/3b7bd5203872243.669f4cc64a5c2.png" alt="Kala Ghoda festival posters" width="1400" height="1050" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Mumbai&#x27;s heritage architecture under the festival&#x27;s black horse.</div>
+            <a href="https://www.behance.net/gallery/203872243/Festival-Design-Poster" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Kala Ghoda festival posters</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-smeg-iron" style="--r:1.78;"
+    data-id="smeg-iron"
+    data-groups="objects"
+    data-title="Travel iron for Smeg"
+    data-cat="Fusion 360 · Creative Cloud · Industrial design"
+    data-body="I designed a compact travel iron in the visual language of SMEG, retro-industrial, considered, and built entirely in Fusion 360. I explored form, proportion, and material thinking as a 3D modelling exercise, and rendered the final product as a full concept brief."
+    data-link="https://www.behance.net/gallery/203875573/Steam-Iron-Product-Design"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="assets/Smeg Iron image.jpg">
+        <div class="pc-media">
+          <img src="assets/Smeg Iron image.jpg" alt="Travel iron for Smeg" width="1800" height="1012" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Retro-industrial form built entirely in Fusion 360.</div>
+            <a href="https://www.behance.net/gallery/203875573/Steam-Iron-Product-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Travel iron for Smeg</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-saplink" style="--r:1.65;"
+    data-id="saplink"
+    data-groups="apps"
+    data-title="Saplink"
+    data-cat="Figma · Mobile UI · Plant care"
+    data-body="Saplink is a plant app that helps people grow their plants, with planting guides, a profile to track progress, and friends to grow alongside."
+    data-link="https://www.behance.net/gallery/203865351/Saplink-UIUX-Design"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/bfa259203865351.669f27c161c06.png">
+        <div class="pc-media">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/bfa259203865351.669f27c161c06.png" alt="Saplink" width="1400" height="850" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">A plant app that helps people grow their plants.</div>
+            <a href="https://www.behance.net/gallery/203865351/Saplink-UIUX-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Saplink</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-terra-tales" style="--r:1.15;"
+    data-id="terra-tales"
+    data-groups="games"
+    data-title="Terra Tales card game"
+    data-cat="Field research · Playtesting · Life-centered design"
+    data-body="My thesis project. I led field research around Bangalore&#x27;s lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design."
+    data-link="https://moccasin-questions-214407.framer.app/terra-tales"
+    data-link-label="View project"
+    data-media-type="image"
+    data-src="assets/Terra Tales Card Game.jpg">
+        <div class="pc-media">
+          <img src="assets/Terra Tales Card Game.jpg" alt="Terra Tales card game" width="1544" height="1346" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Field research to a card game on human-animal conflict.</div>
+            <a href="https://moccasin-questions-214407.framer.app/terra-tales" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Terra Tales card game</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-eye-tracking" style="--r:1.51;"
+    data-id="eye-tracking"
+    data-groups="apps"
+    data-title="Eye tracking midterm"
+    data-cat="Eye tracking · Interaction design · Video walkthrough"
+    data-body="A course midterm on eye tracking. I walk through gaze detection on an interface, here laid over a phone keyboard, and how the system reads what you&#x27;re looking at."
+    data-link="https://www.youtube.com/watch?v=rF1x6gL9M4c"
+    data-link-label="Watch on YouTube"
+    data-media-type="youtube"
+    data-src="rF1x6gL9M4c">
+        <div class="pc-media">
+          <img src="assets/eye-tracking-midterm.jpg" alt="Eye tracking midterm" width="1084" height="720" style="object-position:center 42%;" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">Gaze detection on an interface, walked through over a phone keyboard.</div>
+            <a href="https://www.youtube.com/watch?v=rF1x6gL9M4c" target="_blank" class="card-link" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Eye tracking midterm</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-card-pack" style="--r:1.78;"
+    data-id="card-pack"
+    data-groups="visual games"
+    data-title="Body and context card pack"
+    data-cat="Illustrator · Photoshop · Team of 6"
+    data-body="An A to Z card pack for a pictionary assignment, made with a team of six, exploring the body and the context it sits in."
+    data-link="https://www.behance.net/gallery/203871227/Card-Design"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/7a7fd7203871227.669f484224c9a.jpg">
+        <div class="pc-media">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/7a7fd7203871227.669f484224c9a.jpg" alt="Body and context card pack" width="1400" height="788" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">An A to Z pictionary card pack about the body and its context.</div>
+            <a href="https://www.behance.net/gallery/203871227/Card-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Body and context card pack</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-chowka-bara" style="--r:1.0;"
+    data-id="chowka-bara"
+    data-groups="games"
+    data-title="Repurposing Chowka Bara"
+    data-cat="Figma · Game design · Cultural research"
+    data-body="Repurposed Chowka Bara, a traditional Indian board game, as a course project in game design. Researched the original rules and cultural context, then redesigned the board, pieces, and play experience for a modern audience."
+    data-link="https://www.behance.net/gallery/203877701/Repurposing-Chowka-Bara-Board-Game-Design"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="assets/boardgame design.png">
+        <div class="pc-media">
+          <img src="assets/boardgame design.png" alt="Repurposing Chowka Bara" width="1600" height="1599" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">A traditional Indian board game, redesigned for a modern audience.</div>
+            <a href="https://www.behance.net/gallery/203877701/Repurposing-Chowka-Bara-Board-Game-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Repurposing Chowka Bara</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-rug-making" style="--r:1.78;"
+    data-id="rug-making"
+    data-groups="objects"
+    data-title="Rug making"
+    data-cat="Handloom weaving · Textile design · Tessellation"
+    data-body="A weaving exploration on a handloom, working out pattern and tessellation in colour, thread by thread."
+    data-link="https://www.behance.net/gallery/203876819/Rug-Making-Product-Design"
+    data-link-label="View on Behance"
+    data-media-type="image"
+    data-src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/b13726203876819.669f5d36560b0.jpg">
+        <div class="pc-media">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/b13726203876819.669f5d36560b0.jpg" alt="Rug making" width="1400" height="788" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">A weaving exploration on a handloom.</div>
+            <a href="https://www.behance.net/gallery/203876819/Rug-Making-Product-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Rug making</h3>
+        </div>
+      </article>
+
+      <article class="pc reveal" tabindex="0" id="p-crochet" style="--r:0.96;"
+    data-id="crochet"
+    data-groups="objects"
+    data-title="Ran a crochet business"
+    data-cat="Crochet · Sustainable fashion · Small business"
+    data-body="While learning textile design, I was exposed to the impact of fast fashion. As a result I looked for sustainable clothing practices, and also began making my own clothes. It took me exactly 5 people to tell me that I should sell these, to start a crochet business with my best friend."
+    data-link=""
+    data-link-label=""
+    data-media-type="image"
+    data-src="assets/Crochet Business.png">
+        <div class="pc-media">
+          <img src="assets/Crochet Business.png" alt="Ran a crochet business" width="548" height="570" loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <div class="card-body">From textile class to a crochet business with my best friend.</div>
+          </div>
+        </div>
+        <div class="pc-cap">
+          <h3 class="pc-title">Ran a crochet business</h3>
+        </div>
+      </article>
+
+
   </div>
-
-  <!-- ── MOTION & VISUAL GRAPHICS ── -->
-  <div class="tab-panel" id="tab-motion">
-    <div class="pg-grid two-col">
-
-      <div class="media-card wide reveal rd1"
-        data-title="Power Rangers Title Sequence"
-        data-cat="Motion graphics · After Effects"
-        data-body="A motion graphics coursework project I built in After Effects and Illustrator. I designed title sequences, billboard animations, and cinematic storytelling from scratch. I explored typography, timing, and visual pacing as design tools in their own right."
-        data-link="https://youtu.be/56UhBMKTCLk"
-        data-link-label="Watch on YouTube"
-        data-media-type="video"
-        data-src="assets/Power Rangers Title Sequence_web.mp4">
-        <span class="card-badge video">▶ Motion</span>
-        <video aria-label="Power Rangers title sequence motion design" muted loop playsinline preload="none"
-          data-src="assets/Power Rangers Title Sequence_web.mp4"
-          style="width:100%;height:100%;object-fit:cover;background:#111;" poster="assets/posters/power-rangers-title-sequence-web.jpg"></video>
-        <div class="card-overlay">
-          <div class="card-cat">Motion graphics · After Effects</div>
-          <div class="card-title">Power Rangers<br>Title sequence</div>
-          <div class="card-body">Typography, timing, and visual pacing as design tools, title sequences and billboard animations built from scratch.</div>
-          <a href="https://youtu.be/56UhBMKTCLk" target="_blank" class="card-link" rel="noopener noreferrer">Watch on YouTube ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd2"
-        data-title="Book Cover Design"
-        data-cat="Print · Typography · Course project"
-        data-body="Redesigned the cover for Nivedita Menon's feminist theory text 'Seeing Like A Feminist'. Concept to final in one week: research, iteration doodles, and a fist holding a magnifying glass that says everything the book does."
-        data-link="https://www.behance.net/gallery/203874031/Book-Cover-Design-Seeing-Like-A-Feminist"
-        data-link-label="View on Behance"
-        data-media-type="image"
-        data-src="assets/Book Design.jpg">
-        <span class="card-badge">Print · Typography</span>
-        <img src="assets/Book Design.jpg" alt="Book Cover Design, Seeing Like A Feminist"
-          style="width:100%;height:100%;object-fit:cover;" width="1600" height="924" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Print · Typography · Course project</div>
-          <div class="card-title">Book cover<br>Design</div>
-          <div class="card-body">Redesigned Nivedita Menon’s feminist theory text. Research, doodles, and a fist. Concept to final in one week.</div>
-          <a href="https://www.behance.net/gallery/203874031/Book-Cover-Design-Seeing-Like-A-Feminist" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd3"
-        data-title="Illustrations"
-        data-cat="Illustration · Self-expression"
-        data-body="I got the opportunity to do self-expression through art and metaphors. It was my first time using design for self-exploration."
-        data-link=""
-        data-link-label=""
-        data-media-type="carousel"
-        data-srcs="assets/Illustratuion pt1.png,assets/Illustration pt2.png">
-        <span class="card-badge">Illustration</span>
-        <img src="assets/Illustratuion pt1.png" alt="Illustrations"
-          style="width:100%;height:100%;object-fit:cover;" width="596" height="843" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Illustration · Self-expression</div>
-          <div class="card-title">Illustrations</div>
-          <div class="card-body">Self-expression through art and metaphors. My first time using design for self-exploration.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ── AI PRODUCTS ── -->
-  <div class="tab-panel" id="tab-ai">
-    <div class="pg-grid two-col">
-
-      <div class="media-card reveal rd1"
-        data-title="ElevenLabs Hackathon Win"
-        data-cat="Conversational AI · Hackathon winner"
-        data-body="My team won the SF leg of the ElevenLabs Hackathon, where we built StageReady, a conversational AI tool that helps people practice public speaking and build confidence. I worked on the UI, the key features focusing on our target users, and built the pitch deck along with the script. Along with ElevenLabs we also used Gemini, Claude and CodeRabbit for our project."
-        data-link="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH"
-        data-link-label="Learn More"
-        data-media-type="image"
-        data-src="assets/ElevenLabs Hackathon.png">
-        <span class="card-badge live">● 1st place · SF</span>
-        <img src="assets/ElevenLabs Hackathon.png" alt="ElevenLabs Hackathon Win"
-          style="width:100%;height:100%;object-fit:cover;" width="754" height="766" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Conversational AI · Hackathon winner</div>
-          <div class="card-title">ElevenLabs<br>Hackathon win</div>
-          <div class="card-body">1st place, SF leg. StageReady helps people practice public speaking and build confidence.</div>
-          <a href="https://www.linkedin.com/posts/rhea-mittal_hackathon-conversationalai-productdesign-activity-7406411717783519232-PkbH" target="_blank" class="card-link" rel="noopener noreferrer">Learn more ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd2"
-        data-title="Building an AI Agent at AWS Hackathon"
-        data-cat="AWS hackathon · Rocket Ride · Seattle"
-        data-body="Participated in the AWS hackathon in Seattle with Rocket Ride as a sponsor. Our team included a PM, two engineers, and I played the role of the product designer. Responsible for tagline, pitch, visuals, features, and user flows."
-        data-link="https://wander-jade-kappa.vercel.app/"
-        data-link-label="View Project"
-        data-media-type="image"
-        data-src="assets/aws-wander-agent.png">
-        <span class="card-badge live">● AWS hackathon</span>
-        <img src="assets/aws-wander-agent.png" alt="Building an AI Agent at AWS Hackathon, Wander"
-          style="width:100%;height:100%;object-fit:cover;" width="1440" height="900" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">AWS hackathon · Rocket Ride · Seattle</div>
-          <div class="card-title">Building an AI agent<br>at AWS hackathon</div>
-          <div class="card-body">Product designer at the AWS hackathon in Seattle. Tagline, pitch, visuals, features, and user flows.</div>
-          <a href="https://wander-jade-kappa.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd3"
-        data-title="Instagram Plan Feature"
-        data-cat="Instagram feature concept · Plan"
-        data-body="I was building an app that maps all the places you see on Reels while participating in hackathons, and started exploring how Instagram could integrate a feature like that to naturally fit the ethos of the product."
-        data-link="https://instagram-version-2.vercel.app/"
-        data-link-label="View Case Study"
-        data-media-type="image"
-        data-src="assets/instagram-plan-feature.png">
-        <span class="card-badge live">● Feature concept</span>
-        <img src="assets/instagram-plan-feature.png" alt="Instagram Plan Feature"
-          style="width:100%;height:100%;object-fit:cover;" width="1440" height="900" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Instagram feature concept · Plan</div>
-          <div class="card-title">Instagram<br>Plan feature</div>
-          <div class="card-body">Exploring how Instagram could map places from Reels in a way that fits the product.</div>
-          <a href="https://instagram-version-2.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View case study ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd2"
-        data-title="Shipping Draggit"
-        data-cat="Building &amp; Shipping a LinkedIn Chrome Extension"
-        data-body="I designed and shipped a Chrome extension with 20+ users, solo. It lets you drag the connection note modal so you never lose profile context while writing."
-        data-link="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf"
-        data-link-label="Get Extension"
-        data-media-type="video"
-        data-src="assets/Draggit_web.mp4">
-        <span class="card-badge live">● Live · 20+ users</span>
-        <video aria-label="Draggit Chrome extension demo" muted loop playsinline preload="none"
-          data-src="assets/Draggit_web.mp4"
-          style="width:100%;height:100%;object-fit:cover;background:#111;" poster="assets/posters/draggit-web.jpg"></video>
-        <div class="card-overlay">
-          <div class="card-cat">Chrome extension · Solo shipped</div>
-          <div class="card-title">Shipping<br>Draggit</div>
-          <div class="card-body">20+ users, shipped solo. Drag the LinkedIn modal, never lose context writing a note.</div>
-          <a href="https://chromewebstore.google.com/detail/camjmipgnifjhidhbjpabpniojioeojf" target="_blank" class="card-link" rel="noopener noreferrer">Get extension ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd3"
-        data-title="Shipping For Eye Care"
-        data-cat="Building a Webapp for Eye Care"
-        data-body="My diopter is literally -5. My optometrist gave me specific instructions on how to take care of my eyes, and in my attempt to take the advice seriously, I built a webpage that runs in the background while I work. It plays me my focus music, reminds me to unglue my eyes and put eyedrops periodically."
-        data-link="https://rheaeye-care-notification.vercel.app/"
-        data-link-label="View Project"
-        data-media-type="video"
-        data-src="assets/Eye Care Notification_web.mp4">
-        <span class="card-badge video">Vibe coded</span>
-        <video aria-label="Eye care notification UI animation" muted loop playsinline preload="none"
-          data-src="assets/Eye Care Notification_web.mp4"
-          style="width:100%;height:100%;object-fit:cover;background:#111;" poster="assets/posters/eye-care-notification-web.jpg"></video>
-        <div class="card-overlay">
-          <div class="card-cat">Vibe coded · Vercel</div>
-          <div class="card-title">Shipping for<br>Eye Care</div>
-          <div class="card-body">A background webpage that reminds me to rest my eyes and use drops while I work.</div>
-          <a href="https://rheaeye-care-notification.vercel.app/" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ── EXPLORING DESIGN MEDIUMS ── -->
-  <div class="tab-panel" id="tab-mediums">
-    <div class="pg-grid">
-
-      <div class="media-card reveal rd1"
-        data-title="Ran a Crochet Business"
-        data-cat="Small business · Making"
-        data-body="While learning textile design, I was exposed to the impact of fast fashion. As a result I looked for sustainable clothing practices, and also began making my own clothes. It took me exactly 5 people to tell me that I should sell these, to start a crochet business with my best friend."
-        data-link=""
-        data-link-label=""
-        data-media-type="image"
-        data-src="assets/Crochet Business.png">
-        <span class="card-badge">Making · Small business</span>
-        <img src="assets/Crochet Business.png" alt="Crochet Business"
-          style="width:100%;height:100%;object-fit:cover;" width="548" height="570" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Small business · Making</div>
-          <div class="card-title">Ran a crochet<br>Business</div>
-          <div class="card-body">From textile class to a crochet business with my best friend.</div>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd2"
-        data-title="Terra Tales, Game Design"
-        data-cat="Designing for Bangalore's Lake Ecosystem"
-        data-body="My thesis project. I led field research around Bangalore's lakes, moved through ideation and playtesting, and designed a card and board game exploring human-animal conflict through life-centered design."
-        data-link="https://moccasin-questions-214407.framer.app/terra-tales"
-        data-link-label="View Project"
-        data-media-type="image"
-        data-src="assets/Terra Tales Card Game.jpg">
-        <span class="card-badge">Game design · Thesis</span>
-        <img src="assets/Terra Tales Card Game.jpg" alt="Terra Tales Card Game"
-          style="width:100%;height:100%;object-fit:cover;" width="1544" height="1346" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Life-centered design · Thesis</div>
-          <div class="card-title">Terra Tales<br>Game design</div>
-          <div class="card-body">Card & board game on human-animal conflict. Field research in Bangalore.</div>
-          <a href="https://moccasin-questions-214407.framer.app/terra-tales" target="_blank" class="card-link" rel="noopener noreferrer">View project ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd3"
-        data-title="Travel Iron for Smeg"
-        data-cat="Designed a Travel Iron for SMEG in Fusion 360"
-        data-body="I designed a compact travel iron in the visual language of SMEG, retro-industrial, considered, and built entirely in Fusion 360. I explored form, proportion, and material thinking as a 3D modelling exercise, and rendered the final product as a full concept brief."
-        data-link="https://www.behance.net/gallery/203875573/Steam-Iron-Product-Design"
-        data-link-label="View on Behance"
-        data-media-type="image"
-        data-src="assets/Smeg Iron image.jpg">
-        <span class="card-badge">3D · Fusion 360</span>
-        <img src="assets/Smeg Iron image.jpg" alt="Travel Iron for Smeg"
-          style="width:100%;height:100%;object-fit:cover;" width="1800" height="1012" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">3D design · Fusion 360</div>
-          <div class="card-title">Travel iron<br>for Smeg</div>
-          <div class="card-body">Retro-industrial form built entirely in Fusion 360. Rendered as a full concept brief.</div>
-          <a href="https://www.behance.net/gallery/203875573/Steam-Iron-Product-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
-        </div>
-      </div>
-
-      <div class="media-card reveal rd4"
-        data-title="Board Game Design"
-        data-cat="Game design · Course project"
-        data-body="Repurposed Chowka Bara, a traditional Indian board game, as a course project in game design. Researched the original rules and cultural context, then redesigned the board, pieces, and play experience for a modern audience."
-        data-link="https://www.behance.net/gallery/203877701/Repurposing-Chowka-Bara-Board-Game-Design"
-        data-link-label="View on Behance"
-        data-media-type="image"
-        data-src="assets/boardgame design.png">
-        <span class="card-badge">Game design</span>
-        <img src="assets/boardgame design.png" alt="Board Game Design"
-          style="width:100%;height:100%;object-fit:cover;" width="1600" height="1599" loading="lazy" decoding="async">
-        <div class="card-overlay">
-          <div class="card-cat">Game design · Course project</div>
-          <div class="card-title">Board game<br>Design</div>
-          <div class="card-body">Repurposed Chowka Bara, a traditional Indian board game. Redesigned rules, board, and pieces for a modern audience.</div>
-          <a href="https://www.behance.net/gallery/203877701/Repurposing-Chowka-Bara-Board-Game-Design" target="_blank" class="card-link" rel="noopener noreferrer">View on Behance ↗</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
 </div>
 
 <!-- ── LIGHTBOX ── -->
@@ -812,8 +752,8 @@ body {
   </div>
   <div class="lb-info">
     <button class="lb-close" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close">✕</button>
-    <div class="lb-cat" id="lb-cat"></div>
     <h2 class="lb-title" id="lb-title"></h2>
+    <div class="lb-cat" id="lb-cat" aria-label="Tools and skills"></div>
     <p class="lb-body" id="lb-body"></p>
     <a href="#" target="_blank" class="lb-link" id="lb-link" rel="noopener noreferrer">View project ↗</a>
   </div>
@@ -821,8 +761,8 @@ body {
 
 <footer class="pg-footer">
   <span>© 2026 Rhea Mittal</span>
-  <a href="mailto:rheamittal0401@gmail.com" style="color:var(--muted);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='var(--ink)'" onmouseleave="this.style.color='var(--muted)'">rheamittal0401@gmail.com</a>
-  <a href="work.html" style="color:var(--muted);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='var(--ink)'" onmouseleave="this.style.color='var(--muted)'">← Back to Work</a>
+  <span>Made with love and energy drinks</span>
+  <a href="work.html" style="color:inherit;text-decoration:none;">← Back to Work</a>
 </footer>
 
 <script>
@@ -834,23 +774,36 @@ const SOUND_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
 const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
-/* ── TABS ── */
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click',function(){
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    this.classList.add('active');
-    document.querySelectorAll('.tab-panel').forEach(p=>{p.classList.remove('active');p.style.display='none';});
-    const panel=document.getElementById('tab-'+this.dataset.tab);
-    if(panel){
-      panel.classList.add('active');
-      panel.style.display='block';
-      panel.querySelectorAll('.reveal').forEach((el,i)=>{
-        setTimeout(()=>el.classList.add('visible'), i*60);
-      });
-      // Cards never autoplay — video plays only in lightbox
-    }
+const playGrid=document.getElementById('playGrid');
+/* masonry: each card spans as many 4px rows as its height (+ gap) needs */
+function layoutGrid(){
+  if(!playGrid)return;
+  const row=4, gap=window.innerWidth<768?20:28;
+  playGrid.querySelectorAll('.pc:not(.is-hidden)').forEach(c=>{
+    c.style.gridRowEnd='auto';
+    c.style.gridRowEnd='span '+Math.ceil((c.getBoundingClientRect().height+gap)/row);
   });
-});
+}
+let layoutRaf;
+window.addEventListener('resize',()=>{cancelAnimationFrame(layoutRaf);layoutRaf=requestAnimationFrame(layoutGrid);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutGrid);
+layoutGrid();
+
+/* ── FILTERS ── */
+const FILTER_ALIASES={motion:'visual',mediums:'objects'};
+function applyFilter(key){
+  key=FILTER_ALIASES[key]||key;
+  const btn=document.querySelector(`.tab-btn[data-filter="${key}"]`);
+  if(!btn)return;
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn?'true':'false');});
+  playGrid.querySelectorAll('.pc').forEach(c=>{
+    const show=key==='all'||c.dataset.groups.split(' ').includes(key);
+    c.classList.toggle('is-hidden',!show);
+    if(show)c.classList.add('visible');
+  });
+  layoutGrid();
+}
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.filter)));
 
 /* ── LIGHTBOX ── */
 let lbVideo=null;
@@ -870,7 +823,7 @@ let lbCarouselImgs=[];
       v.load();
     });
   },{rootMargin:'200px',threshold:0.01});
-  document.querySelectorAll('.media-card video[data-src]').forEach(v=>obs.observe(v));
+  document.querySelectorAll('.pc video[data-src]').forEach(v=>obs.observe(v));
 })();
 
 function carouselGo(idx){
@@ -892,7 +845,8 @@ function openLightbox(card){
   const muteBtn=document.getElementById('lb-mute-btn');
 
   // fill info panel
-  document.getElementById('lb-cat').textContent=card.dataset.cat||'';
+  const lbCat=document.getElementById('lb-cat');
+  lbCat.replaceChildren(...(card.dataset.cat||'').split(' · ').filter(Boolean).map(t=>{const c=document.createElement('span');c.className='lb-chip';c.textContent=t;return c;}));
   document.getElementById('lb-title').innerHTML=card.dataset.title||'';
   document.getElementById('lb-body').textContent=card.dataset.body||'';
   const lnk=document.getElementById('lb-link');
@@ -905,7 +859,7 @@ function openLightbox(card){
   }
 
   // clear old media
-  lbMedia.querySelectorAll('video,img,.lb-carousel').forEach(el=>el.remove());
+  lbMedia.querySelectorAll('video,img,.lb-carousel,iframe,a').forEach(el=>el.remove());
   lbVideo=null;lbCarouselImgs=[];clearInterval(lbCarouselTimer);
   muteBtn.style.display='none';
 
@@ -936,6 +890,32 @@ function openLightbox(card){
     lbMedia.insertBefore(wrap,muteBtn);
     lbCarouselIdx=0;
     startCarouselAutoplay();
+  } else if(card.dataset.mediaType==='youtube' && card.dataset.src){
+    const id=encodeURIComponent(card.dataset.src);
+    if(location.protocol==='http:'||location.protocol==='https:'){
+      /* YouTube needs to know the embedding site (error 153 "video player configuration error" otherwise) */
+      const frame=document.createElement('iframe');
+      frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);
+      frame.title=card.dataset.title||'YouTube video';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen=true;
+      frame.style.cssText='width:min(960px,78vw);aspect-ratio:16/9;height:auto;border:0;border-radius:8px;background:#000;';
+      lbMedia.insertBefore(frame,muteBtn);
+    } else {
+      /* opened from disk: YouTube refuses to play, so show the still and link out */
+      const wrap=document.createElement('a');
+      wrap.href='https://www.youtube.com/watch?v='+id; wrap.target='_blank'; wrap.rel='noopener noreferrer';
+      wrap.style.cssText='position:relative;display:block;width:min(960px,78vw);';
+      const still=document.createElement('img');
+      still.src=card.querySelector('img')?.src||''; still.alt=card.dataset.title||'';
+      still.style.cssText='width:100%;border-radius:8px;display:block;';
+      const play=document.createElement('span');
+      play.textContent='Watch on YouTube ↗';
+      play.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#0C0C0C;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;';
+      wrap.append(still,play);
+      lbMedia.insertBefore(wrap,muteBtn);
+    }
   } else if(card.dataset.src){
     if(card.dataset.mediaType==='video'){
       const v=document.createElement('video');
@@ -953,7 +933,7 @@ function openLightbox(card){
   } else {
     const ph=document.createElement('div');
     ph.style.cssText='width:100%;height:400px;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(240,239,233,.2);letter-spacing:.1em;text-transform:none;';
-    ph.textContent='Add media to show here';
+    ph.textContent='Screenshots and demo video coming soon';
     lbMedia.insertBefore(ph,muteBtn);
   }
 
@@ -971,6 +951,7 @@ function closeLightbox(){
     lbVideo.load();
     lbVideo=null;
   }
+  document.querySelectorAll('#lb-media iframe').forEach(f=>{f.src='';f.remove();});
   clearInterval(lbCarouselTimer);lbCarouselImgs=[];
 }
 
@@ -981,10 +962,13 @@ function toggleLbMute(){
 }
 
 // click card to open lightbox
-document.querySelectorAll('.media-card').forEach(card=>{
+document.querySelectorAll('.pc').forEach(card=>{
   card.addEventListener('click',function(e){
     if(e.target.closest('.card-link'))return;
     openLightbox(this);
+  });
+  card.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target===this){e.preventDefault();openLightbox(this);}
   });
 });
 
@@ -1003,14 +987,19 @@ document.getElementById('navMobileClose').addEventListener('click', () => {
   document.getElementById('navMobile').classList.remove('open');
 });
 
-/* ── DEEP-LINK: activate tab from URL param ── */
+/* ── DEEP-LINKS: ?tab=ai filters, ?open=<id> opens a project (used by the homepage strip) ── */
 (function(){
-  const urlTab = new URLSearchParams(window.location.search).get('tab');
+  const q=new URLSearchParams(window.location.search);
+  const urlTab=q.get('tab');
   if(urlTab){
-    const btn = document.querySelector(`.tab-btn[data-tab="${urlTab}"]`);
-    if(btn) btn.click();
-    // scroll past nav so the tabs are in view
+    applyFilter(urlTab);
     setTimeout(()=>{ document.querySelector('.tabs-wrap')?.scrollIntoView({behavior:'smooth',block:'start'}); }, 200);
+  }
+  const open=q.get('open');
+  const card=open&&document.getElementById('p-'+open);
+  if(card){
+    card.classList.add('visible');
+    setTimeout(()=>{ card.scrollIntoView({block:'center'}); openLightbox(card); }, 150);
   }
 })();
 </script>

@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; }
   --green-bg: rgba(29,168,85,0.08);
   --orange: #E8521A;
   --orange-bg: rgba(232,82,26,0.08);
-  --card-r: 20px;
+  --card-r: 12px;
   --white: #FFFFFF;
   --shadow-color: 80, 76, 68;
   --card-ease: cubic-bezier(.25, .46, .45, .94);
@@ -77,6 +77,11 @@ body {
   max-width: 560px; margin: 0 0 40px;
 }
 
+
+/* Apple-style continuous corners where supported (Chrome 139+); others keep the plain 12px radius */
+@supports (corner-shape: squircle) {
+  .wk-card { corner-shape: superellipse(1.4); }
+}
 /* FILTER TABS */
 .work-tabs { display:flex; gap:8px; margin-bottom:32px; flex-wrap:wrap; align-items:center; }
 .work-tab { padding:8px 16px; border-radius:10px; font-size:13px; font-weight:500; border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer; transition:background .2s,color .2s,border-color .2s; font-family:inherit; }
@@ -91,7 +96,7 @@ body {
 
 /* GRID */
 .work-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; row-gap:24px; }
-.wk-card { background:#fff; border:1px solid rgba(0,0,0,.07); border-radius:20px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform var(--card-duration) var(--card-ease),box-shadow var(--card-duration) var(--card-ease),border-color var(--card-duration) var(--card-ease); text-decoration:none; box-shadow:var(--card-shadow-rest); }
+.wk-card { background:#fff; border:1px solid rgba(0,0,0,.07); border-radius:12px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform var(--card-duration) var(--card-ease),box-shadow var(--card-duration) var(--card-ease),border-color var(--card-duration) var(--card-ease); text-decoration:none; box-shadow:var(--card-shadow-rest); }
 .wk-card:hover { transform:translateY(-3px); box-shadow:var(--card-shadow-hover); border-color:rgba(0,0,0,.10); }
 .wk-card:active { transform:translateY(-1px); box-shadow:var(--card-shadow-active); transition-duration:.15s; }
 .wk-card.wk-hidden { display:none !important; }
@@ -377,8 +382,9 @@ body {
 </div>
 
 <footer class="work-footer">
-  <span>Rhea Mittal · 2025</span>
-  <a href="mailto:rheamittal0401@gmail.com" style="color:var(--muted);text-decoration:none;">rheamittal0401@gmail.com</a>
+  <span>© 2026 Rhea Mittal</span>
+  <span>Made with love and energy drinks</span>
+  <a href="portfolio-v2.html" style="color:inherit;text-decoration:none;">← Back to Home</a>
 </footer>
 
 <script>
