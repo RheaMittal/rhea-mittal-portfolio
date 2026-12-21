@@ -365,7 +365,7 @@ body.c4-curtain.c4-revealed nav {
 .p-card:active { transform: translateY(-1px); box-shadow: var(--card-shadow-active); transition-duration: .15s; }
 
 /* Visual top */
-.pc-visual { width: 100%; aspect-ratio: 16/10; overflow: hidden; position: relative; flex-shrink: 0; }
+.pc-visual { width: 100%; aspect-ratio: 16/9; overflow: hidden; position: relative; flex-shrink: 0; }
 .pc-visual video, .pc-visual img:not(.pc-logo) {
   width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform var(--card-duration) var(--card-ease);
@@ -419,7 +419,7 @@ body.c4-curtain.c4-revealed nav {
 .pl-all { margin-bottom: 36px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; font-weight: 500; color: var(--ink); text-decoration: none; transition: border-color .2s; white-space: nowrap; }
 .pl-all:hover { border-color: rgba(12,12,12,.25); }
 .pl-track {
-  --pl-media-h: clamp(128px, calc((100svh - 380px) / 2), 230px);
+  --pl-media-h: clamp(160px, calc((100svh - 320px) / 2), 280px);
   display: flex; flex-direction: column; gap: 24px;
   width: max-content; padding: 0 var(--pl-inset);
   will-change: transform;
@@ -491,7 +491,7 @@ body.c4-curtain.c4-revealed nav {
    white, hairline border, 12px corners, site card shadows. Brand colour only on the initials. ─── */
 .testimonials-section { padding: 80px 56px 80px; }
 .tm-carousel { --tm-w: 560px; --tm-h: 320px; --tm-gap: 20px; --tm-half: min(690px, 50vw); position: relative; margin-top: 8px; width: 100vw; margin-left: calc(50% - 50vw); }
-.tm-stage { position: relative; height: calc(var(--tm-h) * 1.04 + 48px); overflow: hidden; width: calc(var(--tm-half) * 2); margin: 0 auto; }
+.tm-stage { position: relative; height: calc(var(--tm-h) + 48px); overflow: hidden; width: calc(var(--tm-half) * 2); margin: 0 auto; }
 .tm-card {
   position: absolute; top: 50%; left: 50%;
   width: var(--tm-w); height: var(--tm-h); margin: 0;
@@ -1191,6 +1191,22 @@ body.locked { overflow: hidden; }
   pointer-events: none;
   z-index: 10;
 }
+
+/* Selected work cards match the Work page: picture, name with plain tags, one line */
+.cards-stack { column-gap:32px; row-gap:56px; }
+.p-card, .p-card.reveal.visible { background:none; border:0 !important; border-radius:0; box-shadow:none; overflow:visible; }
+.p-card:hover, .p-card.reveal.visible:hover, .p-card.reveal.visible:active { transform:none; box-shadow:none; }
+.p-card.reveal { transition-delay:0s !important; }
+.pc-visual { border-radius:12px; border:1px solid rgba(12,12,12,.06); transition:box-shadow .3s ease; }
+.p-card:hover .pc-visual { box-shadow:var(--card-shadow-hover); }
+.pc-body, .pc-body { padding:16px 0 0; background:none; }
+.pc-meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.pc-name { font-family:'Lato',sans-serif; font-size:16px; font-weight:600; color:var(--ink); }
+.pc-meta .pc-pills { margin:0; justify-content:flex-start; }
+.pc-meta .pc-pill { background:transparent; color:var(--ink); border:1px solid var(--border); }
+.pc-title { font-size:18px; font-weight:500; line-height:1.35; letter-spacing:0; margin:8px 0 0; }
+.pc-desc { display:none; }
+@media(max-width:900px){ .cards-stack{ row-gap:40px; } .pc-body{ padding:14px 0 0; } .pc-title{ font-size:17px; } }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
 </head>
@@ -1281,10 +1297,10 @@ body.locked { overflow: hidden; }
           <img class="pc-logo" src="assets/salesforce/logos/salesforce-logo-card.png" alt="Salesforce" width="728" height="534" loading="lazy" decoding="async">
         </div>
         <div class="pc-body">
-          <div class="pc-pills">
+          <div class="pc-meta"><span class="pc-name">Salesforce</span><div class="pc-pills">
             <span class="pc-pill pc-pill--desktop">Desktop</span>
             <span class="pc-pill pc-pill--b2b">Enterprise</span>
-          </div>
+          </div></div>
           <div class="pc-title">AI Features within Salesforce Trailhead</div>
           <p class="pc-desc">Researched point of adoption and abandonment with the platform specifically for power users and demoed solutions to the Salesforce Trailhead design team.</p>
         </div>
@@ -1293,13 +1309,13 @@ body.locked { overflow: hidden; }
       <!-- DRAGGIT CARD -->
       <a href="draggit.html" class="p-card card-d reveal card-col-right">
         <div class="pc-visual pc-visual--logo" style="background:#0A66C2;">
-          <img class="pc-logo" src="assets/Draggit/linkedin-logo-card.png" alt="LinkedIn" width="900" height="233" loading="lazy" decoding="async">
+          <img class="pc-logo" src="assets/draggit/linkedin-logo-card.png" alt="LinkedIn" width="900" height="233" loading="lazy" decoding="async">
         </div>
         <div class="pc-body">
-          <div class="pc-pills">
+          <div class="pc-meta"><span class="pc-name">Draggit</span><div class="pc-pills">
             <span class="pc-pill pc-pill--shipped">Shipped</span>
             <span class="pc-pill pc-pill--play">Play</span>
-          </div>
+          </div></div>
           <div class="pc-title">Feature I’d love to see on LinkedIn</div>
           <p class="pc-desc">Shipped a Chrome extension that makes the LinkedIn connection modal draggable, making the content behind visible.</p>
         </div>
@@ -1308,14 +1324,14 @@ body.locked { overflow: hidden; }
       <!-- CLIQUEPRIZE CARD -->
       <a href="cliqueprize.html" class="p-card card-c reveal card-col-left">
         <div class="pc-visual pc-visual--logo" style="background:#FFFFFF;">
-          <img class="pc-logo" src="assets/CliquePrize/cliqueprize-logo-card.png" alt="CliquePrize" width="1744" height="259" loading="lazy" decoding="async">
+          <img class="pc-logo" src="assets/cliqueprize/cliqueprize-logo-card.png" alt="CliquePrize" width="1744" height="259" loading="lazy" decoding="async">
         </div>
         <div class="pc-body">
-          <div class="pc-pills">
+          <div class="pc-meta"><span class="pc-name">CliquePrize</span><div class="pc-pills">
             <span class="pc-pill pc-pill--desktop">Desktop</span>
             <span class="pc-pill pc-pill--shipped">Shipped</span>
             <span class="pc-pill pc-pill--b2b">B2B</span>
-          </div>
+          </div></div>
           <div class="pc-title">Redesigned and rewrote the landing page</div>
           <p class="pc-desc">Researched the core users, SMBs, and redesigned the company website to fit client expectations.</p>
         </div>
@@ -1324,14 +1340,14 @@ body.locked { overflow: hidden; }
       <!-- SPOTIFY CARD -->
       <a href="spotify.html" class="p-card card-sp reveal card-col-right">
         <div class="pc-visual pc-visual--logo" style="background:#1DB954;">
-          <img class="pc-logo" src="assets/Spotify/spotify-logo.png" alt="Spotify" width="553" height="553" loading="lazy" decoding="async">
+          <img class="pc-logo" src="assets/spotify/spotify-logo.png" alt="Spotify" width="553" height="553" loading="lazy" decoding="async">
         </div>
         <div class="pc-body">
-          <div class="pc-pills">
+          <div class="pc-meta"><span class="pc-name">Spotify</span><div class="pc-pills">
             <span class="pc-pill pc-pill--mobile">Mobile</span>
             <span class="pc-pill pc-pill--uxr">UXR</span>
             <span class="pc-pill pc-pill--b2c">Consumer</span>
-          </div>
+          </div></div>
           <div class="pc-title">A study of Spotify’s playlists, discovery, and social features</div>
           <p class="pc-desc">A UX research study with 12 college students: interviews, affinity mapping, and think-aloud tasks.</p>
         </div>
@@ -1404,15 +1420,15 @@ body.locked { overflow: hidden; }
   <div class="pl-track" id="plTrack">
     <div class="pl-row">
       <a class="pl-tile" style="--r:0.98;" href="playground.html?open=elevenlabs">
-        <div class="pl-media"><img src="assets/ElevenLabs Hackathon.png" alt="ElevenLabs hackathon win" width="754" height="766" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/playground/elevenlabs-hackathon.png" alt="ElevenLabs hackathon win" width="754" height="766" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">ElevenLabs hackathon win</span></div>
       </a>
       <a class="pl-tile" style="--r:1.64;" href="playground.html?open=draggit">
-        <div class="pl-media"><video aria-label="Shipping Draggit" muted loop playsinline preload="none" data-src="assets/Draggit_web.mp4" poster="assets/posters/draggit-web.jpg"></video></div>
+        <div class="pl-media"><video aria-label="Shipping Draggit" muted loop playsinline preload="none" data-src="assets/draggit/draggit-web.mp4" poster="assets/posters/draggit-web.jpg"></video></div>
         <div class="pl-cap"><span class="pl-title">Shipping Draggit</span></div>
       </a>
       <a class="pl-tile" style="--r:1.6;" href="playground.html?open=instagram-plan">
-        <div class="pl-media"><img src="assets/instagram-plan-feature.png" alt="Instagram Plan feature" width="1440" height="900" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/playground/instagram-plan-feature.png" alt="Instagram Plan feature" width="1440" height="900" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Instagram Plan feature</span></div>
       </a>
       <a class="pl-tile" style="--r:1.65;" href="playground.html?open=syncme">
@@ -1420,11 +1436,11 @@ body.locked { overflow: hidden; }
         <div class="pl-cap"><span class="pl-title">Syncme</span></div>
       </a>
       <a class="pl-tile" style="--r:1.78;" href="playground.html?open=smeg-iron">
-        <div class="pl-media"><img src="assets/Smeg Iron image.jpg" alt="Travel iron for Smeg" width="1800" height="1012" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/playground/smeg-iron-image.jpg" alt="Travel iron for Smeg" width="1800" height="1012" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Travel iron for Smeg</span></div>
       </a>
       <a class="pl-tile" style="--r:0.71;" href="playground.html?open=illustrations">
-        <div class="pl-media"><img src="assets/Illustratuion pt1.png" alt="Illustrations" width="596" height="843" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/art/slash-zine-cover.png" alt="Illustrations" width="596" height="843" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Illustrations</span></div>
       </a>
       <a class="pl-tile" style="--r:1.78;" href="playground.html?open=rug-making">
@@ -1434,11 +1450,11 @@ body.locked { overflow: hidden; }
     </div>
     <div class="pl-row">
       <a class="pl-tile" style="--r:1.43;" href="playground.html?open=bitrig-duo">
-        <div class="pl-media"><img src="assets/bitrig-duo/cover.webp" alt="Bitrig Duo hackathon app: song lyrics on one half of the folded screen, chords and strum pattern on the other" width="1534" height="1076" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/playground/bitrig-duo-cover.webp" alt="Bitrig Duo hackathon app: song lyrics on one half of the folded screen, chords and strum pattern on the other" width="1534" height="1076" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Bitrig hackathon, Duo edition</span></div>
       </a>
       <a class="pl-tile" style="--r:1.78;" href="playground.html?open=power-rangers">
-        <div class="pl-media"><video aria-label="Power Rangers title sequence" muted loop playsinline preload="none" data-src="assets/Power Rangers Title Sequence_web.mp4" poster="assets/posters/power-rangers-title-sequence-web.jpg"></video></div>
+        <div class="pl-media"><video aria-label="Power Rangers title sequence" muted loop playsinline preload="none" data-src="assets/playground/power-rangers-title-sequence-web.mp4" poster="assets/posters/power-rangers-title-sequence-web.jpg"></video></div>
         <div class="pl-cap"><span class="pl-title">Power Rangers title sequence</span></div>
       </a>
       <a class="pl-tile" style="--r:1.33;" href="playground.html?open=festival-poster">
@@ -1450,15 +1466,15 @@ body.locked { overflow: hidden; }
         <div class="pl-cap"><span class="pl-title">Swiggy app redesign</span></div>
       </a>
       <a class="pl-tile" style="--r:1.73;" href="playground.html?open=book-cover">
-        <div class="pl-media"><img src="assets/Book Design.jpg" alt="Book cover design" width="1600" height="924" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/playground/book-design.jpg" alt="Book cover design" width="1600" height="924" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Book cover design</span></div>
       </a>
       <a class="pl-tile" style="--r:1.15;" href="playground.html?open=terra-tales">
-        <div class="pl-media"><img src="assets/Terra Tales Card Game.jpg" alt="Terra Tales card game" width="1544" height="1346" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/playground/terra-tales-card-game.jpg" alt="Terra Tales card game" width="1544" height="1346" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Terra Tales card game</span></div>
       </a>
       <a class="pl-tile" style="--r:0.96;" href="playground.html?open=crochet">
-        <div class="pl-media"><img src="assets/Crochet Business.png" alt="Ran a crochet business" width="548" height="570" loading="lazy" decoding="async"></div>
+        <div class="pl-media"><img src="assets/about/beyond-design/crochet-business.png" alt="Ran a crochet business" width="548" height="570" loading="lazy" decoding="async"></div>
         <div class="pl-cap"><span class="pl-title">Ran a crochet business</span></div>
       </a>
     </div>
@@ -1809,9 +1825,10 @@ document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el)
     cards.forEach((c,j)=>{
       let o=((j-active)%n+n)%n; if(o>n/2)o-=n;
       const d=Math.abs(o);
-      c.style.setProperty('--o',o);
-      c.style.setProperty('--s', d===0?1.04:d===1?1:.96);
-      c.style.setProperty('--a', d===0?1:d===1?1:d===2?.4:0);
+      const pos=[0,.94,1.7,2.35][Math.min(d,3)]; /* centre distances keep a 40px gap between the scaled cards */
+      c.style.setProperty('--o',Math.sign(o)*pos);
+      c.style.setProperty('--s', [1,.8,.64,.56][Math.min(d,3)]);
+      c.style.setProperty('--a', d<=1?1:d===2?.5:0);
       c.style.zIndex=10-d;
       c.classList.toggle('is-active',d===0);
       c.classList.toggle('is-far',d>2);

@@ -23,7 +23,7 @@ Document notable changes with every GitHub commit. Newest first.
 ### 2026-09-07 — Open Doors hover + lightbox screenshot
 
 - About **Communities & Milestones** Open Doors card stays the logo by default.
-- Hover and lightbox now use `assets/About Me/Thingspart of./Open Doors — Junior Portfolio Showcase.png` — Florian Bölter’s Junior Portfolio Showcase article (no cookie banner).
+- Hover and lightbox now use `assets/about/communities/open-doors-junior-portfolio-showcase.png` — Florian Bölter’s Junior Portfolio Showcase article (no cookie banner).
 - Same logo-then-photo pattern as SIGCHI, SETH Lab, and the other milestone cards.
 
 ### 2026-09-07 — About milestone logos, hover photos, SETH blue
@@ -36,7 +36,7 @@ Document notable changes with every GitHub commit. Newest first.
 ### 2026-09-07 — SETH Lab logo on About collage
 
 - Replaced the SETH Lab photo on the About **Communities & Milestones** card with the lab logo, using the same cream-tile / `object-fit: contain` treatment as the other milestone logos.
-- Logo saved at `assets/About Me/Thingspart of./SETH Lab logo.png` (cropped from a screenshot to the mark). Card and lightbox both use this file.
+- Logo saved at `assets/about/communities/seth-lab-logo.png` (cropped from a screenshot to the mark). Card and lightbox both use this file.
 
 ### 2026-09-07 — Logo tiles on About collage
 
@@ -48,7 +48,7 @@ Document notable changes with every GitHub commit. Newest first.
 
 - Added an **Open Doors Junior Portfolio Showcase** card to the About page **Communities & Milestones** collage (`about.html`).
 - Card sits first in the grid, with collage lightbox copy and a live CTA to the [newsletter feature](https://blog.opendoorscareers.com/p/junior-portfolio-showcase-rhea-mittal).
-- Card image is a screenshot of the article hero, saved at `assets/About Me/Thingspart of./Open Doors — Junior Portfolio Showcase.png`.
+- Card image is a screenshot of the article hero, saved at `assets/about/communities/open-doors-junior-portfolio-showcase.png`.
 - Collage grid updated from 5 to 6 cards (3×2 on desktop).
 
 ### 2026-09-07 — Restore About Communities & Milestones
