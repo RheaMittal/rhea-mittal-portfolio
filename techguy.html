@@ -436,6 +436,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
 }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
+<link rel="stylesheet" href="styles/responsive.css?v=1">
 </head>
 <body class="cs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -698,7 +699,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', syste
         <button class="flow-btn" id="flowReset">Reset</button>
         <button class="flow-btn" id="flowZoomOut">- Zoom out</button>
       </div>
-      <p class="flow-viewer-hint">Drag to pan &middot; Scroll to zoom</p>
+      <p class="flow-viewer-hint">Zoom in, then drag to look around</p>
     </div>
   </div>
 
@@ -1008,6 +1009,8 @@ document.getElementById('navMobileClose').addEventListener('click', () => docume
     }
   }, { passive: true });
   viewer.addEventListener('touchmove', function(e) {
+    // One finger scrolls the page until the diagram has been zoomed in
+    if (e.touches.length === 1 && scale <= 1) { isDragging = false; return; }
     e.preventDefault();
     if (e.touches.length === 2) {
       var d = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
@@ -1053,6 +1056,7 @@ document.getElementById('navMobileClose').addEventListener('click', () => docume
 <script src="scripts/nav-pill.js" defer></script>
 </main>
 <script src="scripts/case-study-toc.js" defer></script>
+<script src="scripts/responsive.js?v=1" defer></script>
 <script src="scripts/a11y.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,151 @@
+/* Phone and tablet layer. Linked last on every page so it wins over page styles.
+   Desktop (901px and up) is not touched here.
+   !important is needed because many layouts are set in inline styles and nav.css. */
+
+/* ─── MENU (shared, burger shows at 900px and below) ─── */
+.nav-mobile { overscroll-behavior: contain; gap: 8px; padding: 88px 24px 40px; overflow-y: auto; }
+.nav-mobile a { padding: 12px 24px; }
+.nav-mobile a[aria-current="page"] { color: var(--green, #12793A); }
+.nav-mobile-close { top: 12px; right: 20px; width: 48px; height: 48px; color: #0C0C0C; }
+html.menu-open, html.menu-open body { overflow: hidden; }
+
+@media (max-width: 900px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, video, iframe { max-width: 100%; }
+  a, button, [role="button"] { -webkit-tap-highlight-color: rgba(12, 12, 12, .08); touch-action: manipulation; }
+
+  .nav-burger { width: 44px !important; height: 44px !important; align-items: center !important; justify-content: center !important; }
+  .nav-logo { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
+
+  /* Sections are readable straight away; a fast flick never lands on a blank screen */
+  .reveal, .cs-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+  /* Comfortable minimum text size */
+  [style*="font-size:9px"], [style*="font-size:10px"], [style*="font-size:11px"],
+  [style*="font-size: 11px"], .cs-ov-label, .cs-onemin-label, .cs-sec-label, .cs-more-label, .cs-eyebrow, .cs-takeaway-eyebrow,
+  .sol-feat-label, .sol-feat-badge, .sol-tag, .code-group-name, .svo-user-tag, .svo-col-label, .tool-use, .tab-count,
+  .work-label, .page-kicker, .tm-role, .tm-av, .col-ov-tag, .q-num,
+  .cs-hero-kicker, .cs-hs-l, .hero-kicker, .col-caption-tag, .col-lb-tag, .flow-viewer-hint,
+  .sheet thead th { font-size: 12px !important; }
+
+  /* Finger-sized links */
+  .cs-more-all, .cs-contact-back, .dk-cta, .contact-email, .prototype-link, .footer-bar a, .work-footer a, .pg-footer a {
+    display: inline-flex !important; align-items: center; min-height: 44px;
+  }
+  a[style*="mailto"], .cs-hero-band a[href^="mailto:"] { padding: 12px 0; margin: -12px 0; }
+  .dk-cta, .contact-email { border-bottom: 0 !important; padding: 0 !important; text-decoration: underline !important; text-underline-offset: 6px; text-decoration-thickness: 1px !important; }
+  .contact-right, .contact-socials { justify-content: flex-start !important; }
+
+  /* Numbers on the coloured heroes stay readable outdoors */
+  .cs-hs-l { color: rgba(255, 255, 255, .72) !important; }
+
+  /* A row of three result cards never leaves one hanging */
+  .impact-row:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+
+  /* Tables slide sideways inside their own frame, first column stays put */
+  .sheet-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+  /* ─── Project viewers on Play and About: picture on top, text below ─── */
+  .lightbox, .col-lb { flex-direction: column !important; overscroll-behavior: contain; }
+  .lb-media, .col-lb-media {
+    flex: 0 0 52vh !important; flex-basis: 52svh !important; width: 100%; min-height: 0;
+    padding: 64px 16px 16px !important; border-right: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  }
+  .lb-info, .col-lb-info {
+    width: 100% !important; flex: 1 1 0 !important; min-height: 0;
+    padding: 24px 24px 40px !important; justify-content: flex-start !important; overflow-y: auto;
+  }
+  .lb-title, .col-lb-title { line-height: 1.15 !important; }
+  .lb-body, .col-lb-body { line-height: 1.65 !important; color: rgba(255, 255, 255, .72) !important; }
+  .lb-close, .col-lb-close { position: fixed !important; top: 12px !important; right: 16px !important; width: 44px !important; height: 44px !important; background: rgba(20, 20, 20, .85) !important; }
+  .lb-mute, .lb-car-btn { width: 44px !important; height: 44px !important; }
+  .lb-mute { bottom: 12px !important; right: 12px !important; }
+
+  /* Carousel dots keep their look but get a bigger touch area */
+  .solve-dot, .lb-car-dot { position: relative; }
+  .solve-dot::after, .lb-car-dot::after { content: ''; position: absolute; inset: -16px -4px; }
+
+  /* Case-study heroes clear the fixed menu bar */
+  .cs-hero-band { padding-top: 104px !important; }
+
+  /* About */
+  .hero-left { padding: 104px 24px 32px !important; }
+  .hero-bio { max-width: 60ch !important; margin-bottom: 0 !important; }
+  .hero-right { padding: 16px 24px 56px !important; min-height: 0 !important; }
+}
+
+/* ─── TABLET ─── */
+@media (min-width: 601px) and (max-width: 900px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 24px !important; row-gap: 40px !important; }
+
+  /* About: text beside photo, like desktop */
+  .hero-about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .hero-left { padding: 120px 16px 48px 24px !important; }
+  .hero-right { padding: 120px 32px 48px 24px !important; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .cs-hero-inner > img[style*="margin:-80px"] { margin-top: -48px !important; }
+}
+@media (min-width: 601px) and (max-width: 899px) {
+  /* Homepage: tilted poster left, words right, like desktop */
+  .dk-left { display: grid !important; grid-template-columns: 224px minmax(0, 1fr); gap: 48px; align-items: center; padding: 16px 0 24px 12px; }
+  .dk-poster-slot { width: 224px !important; transform: rotate(-4deg); }
+  .dk-intro { margin-top: 0 !important; }
+  .dk-h1 { font-size: clamp(48px, 7.4vw, 64px) !important; }
+  .dk-desc { font-size: 16px !important; }
+  .dk-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px !important; }
+}
+
+/* ─── PHONE ─── */
+@media (max-width: 600px) {
+  /* Homepage: words first, then a small poster peeking above the work */
+  .dk { padding: 96px 20px 8px !important; }
+  .dk-left { display: flex; flex-direction: column; }
+  .dk-intro { order: -1; margin-top: 0 !important; }
+  .dk-h1 { font-size: clamp(40px, 13vw, 56px) !important; }
+  .dk-hi { font-size: 16px !important; }
+  .dk-desc { font-size: 16px !important; }
+  .dk-poster-slot { width: 160px !important; margin: 24px 0 0 8px; transform: rotate(-4deg); }
+  .dk-right { padding-top: 48px !important; }
+
+  /* Project facts and every side-by-side block become one readable column */
+  .cs-overview, .cs-overview:has(> .cs-ov-cell:nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 20px !important; margin: 40px 0 56px !important; }
+  .learnings-grid,
+  .cs-main [style*="grid-template-columns:1fr 1"], .cs-content [style*="grid-template-columns:1fr 1"],
+  .cs-main [style*="grid-template-columns:repeat(3"], .cs-content [style*="grid-template-columns:repeat(3"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .learnings-grid { gap: 28px !important; }
+  [style*="gap:48px"] { gap: 24px !important; }
+  .cs-main [style*="grid-template-columns:repeat(4"], .cs-content [style*="grid-template-columns:repeat(4"],
+  .cs-main [style*="grid-template-columns:repeat(2"]:not(.learnings-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 20px !important; }
+  .cs-main [style*="grid-template-columns:1fr 1fr 1fr"] > [style*="border-right:1px"] { border-right: 0 !important; border-bottom: 1px solid var(--border); }
+
+  .sheet:has(th:nth-child(4)) { min-width: 480px; }
+  .sheet-detect { min-width: 620px; }
+  .sheet-detect th:first-child, .sheet-detect td:first-child { position: sticky; left: 0; z-index: 1; background: #F5F4F0; }
+
+  /* Tools: compact two-up grids */
+  .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tool-item { padding: 16px !important; border-right: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; }
+  .tool-item:nth-child(2n) { border-right: 0 !important; }
+  .tool-item:nth-last-child(-n+2) { border-bottom: 0 !important; }
+  .tools-about { --tool-icon-size: 32px !important; }
+
+  /* About: community cards two-up */
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 24px 12px !important; }
+  .col-item { grid-column: auto !important; grid-row: auto !important; min-width: 0; }
+  .col-img-wrap { height: 150px !important; }
+  .hero-photo-wrap { max-width: 300px !important; }
+  .beyond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .beyond-item { grid-column: auto !important; }
+
+  /* Case-study heroes */
+  .cs-hero-inner > img[style*="margin:-80px"] { margin-top: 8px !important; }
+  .cs-hero-band :has(> .cs-hs) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 12px !important; margin-bottom: 32px !important; }
+  .cs-hs { padding: 0 !important; border: 0 !important; }
+  .impact-row:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr) !important; }
+  .impact-card { padding: 24px 20px !important; }
+
+  .footer-bar { flex-direction: column !important; gap: 4px !important; padding: 20px !important; text-align: center; }
+}

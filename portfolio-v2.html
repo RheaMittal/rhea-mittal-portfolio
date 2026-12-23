@@ -1235,6 +1235,7 @@ body.locked { overflow: hidden; }
 }
 </style>
 <link rel="stylesheet" href="styles/nav.css">
+<link rel="stylesheet" href="styles/responsive.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1818,7 +1819,8 @@ document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el)
   let shift=0, raf=0;
   function measure(){
     shift=Math.max(0, track.scrollWidth - window.innerWidth);
-    pin.style.height=(window.innerHeight + shift)+'px';
+    /* phones and tablets: a little less scrolling to get through the same strip */
+    pin.style.height=(window.innerHeight + shift*(window.innerWidth<=900 ? .6 : 1))+'px';
     update();
   }
   function update(){
@@ -1828,7 +1830,9 @@ document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el)
     track.style.transform='translate3d('+(-p*shift)+'px,0,0)';
   }
   window.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(update); },{passive:true});
-  window.addEventListener('resize',measure);
+  /* phones resize the window whenever the address bar slides away; only a width change needs a re-measure */
+  let lastW=window.innerWidth;
+  window.addEventListener('resize',()=>{ if(window.innerWidth===lastW && window.innerWidth<=900) return; lastW=window.innerWidth; measure(); });
   window.addEventListener('load',measure);
   /* keyboard users tabbing to an off-screen tile: scroll the page to where that tile is in view */
   track.addEventListener('focusin',e=>{
@@ -1987,6 +1991,7 @@ if (toolsGrid) {
 </script>
 <script src="scripts/nav-pill.js" defer></script>
 </main>
+<script src="scripts/responsive.js?v=1" defer></script>
 <script src="scripts/a11y.js" defer></script>
 </body>
 </html>
